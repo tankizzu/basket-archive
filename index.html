@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- CSP: solo file dell'app. data:/blob: per le immagini (anteprime, PNG e GIF del Drawing tool);
+     'unsafe-inline' negli stili perche' il modello HTML del Drawing tool usa attributi style="".
+     Google Fonts (Barlow, come l'app attuale): foglio di stile da fonts.googleapis.com, caratteri da fonts.gstatic.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4f8c">
+<title>Basket Archive</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<!-- stesso indirizzo di Index.html e di FONT_CSS in sw.js (il service worker lo tiene in cache per l'uso offline);
+     senza rete e senza cache restano i caratteri di sistema indicati in drawing.css -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap">
+<!-- drawing.css e' generato da Index.html (variabili colore, tema, Drawing tool): va caricato per primo -->
+<link rel="stylesheet" href="drawing/drawing.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app"></main>
+<dialog id="cfm"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="drawing/adattatore.js"></script>
+<script src="drawing/opt.js"></script>
+<script src="drawing/drawing.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

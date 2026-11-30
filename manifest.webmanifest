@@ -1,0 +1,14 @@
+{
+  "name": "Basket Archive",
+  "short_name": "Basket Archive",
+  "description": "Archivio di esercizi di basket con Drawing tool, utilizzabile offline.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f4f6",
+  "theme_color": "#1d4f8c",
+  "icons": [
+    { "src": "icona.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
