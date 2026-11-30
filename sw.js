@@ -1,18 +1,20 @@
-// Service worker: mette in cache i file dell'app per l'uso offline.
+// Service worker: mette in cache i file dell'app.
 // File dell'app (FILES) e pagine: "prima la cache". In un caricamento arrivano tutti dalla stessa cache, riempita
-// in blocco all'installazione (addAll: o tutti o nessuno), quindi mai app.js nuovo con db.js vecchio.
+// in blocco all'installazione (addAll: o tutti o nessuno), quindi mai index.html nuovo con ponte.js vecchio.
 // Aggiornamento: il browser ricontrolla sw.js; se e' cambiato installa il nuovo service worker con una cache nuova
-// completa, che prende il controllo; la pagina si ricarica (controllerchange in app.js) con la nuova versione.
-// QUINDI: a ogni modifica di un file dell'app cambiare CACHE, altrimenti l'app installata non si aggiorna.
-// Se si aggiungono file all'app, aggiungerli a FILES. Gli altri file dello stesso sito: prima la rete (3 secondi).
+// completa, che prende il controllo; la pagina si ricarica (controllerchange, codice aggiunto in fondo a index.html
+// da costruisci_web.py) con la nuova versione.
+// QUINDI: a ogni modifica di un file dell'app (anche index.html rigenerato) cambiare CACHE, altrimenti l'app
+// installata non si aggiorna. Se si aggiungono file all'app, aggiungerli a FILES.
+// Gli altri file dello stesso sito (vecchia app in vecchia\, collegamento.html): prima la rete (3 secondi).
+// I dati arrivano dal ponte (POST a script.google.com) e le immagini da Drive (altri domini): non passano di qui.
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v6';
+const CACHE = PREFISSO + 'v7';
 const ATTESA = 3000;
-const FILES = ['./', 'index.html', 'app.css', 'app.js', 'db.js', 'manifest.webmanifest', 'icona.svg',
-  'drawing/drawing.css', 'drawing/drawing.js', 'drawing/opt.js', 'drawing/adattatore.js'];
+const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg'];
 
 // Caratteri Google (Barlow): cache a parte, che resta tra una versione e l'altra dell'app.
-// FONT_CSS deve essere identico all'indirizzo del <link> in index.html.
+// FONT_CSS deve essere identico all'indirizzo del <link> in Index.html (e in vecchia\index.html).
 const CACHE_FONT = PREFISSO + 'font-v1';
 const FONT_HOST = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap';
