@@ -1,0 +1,127 @@
+/* Stile della nuova app, stesso linguaggio "sportivo parquet" dell'app attuale (Index.html).
+   Variabili colore (--ink, --paper, --card, --lane, --wood, --line, --mute, --on-lane, --on-wood, --danger,
+   --ok, --tag-*), tema chiaro/scuro, --fcond, token --motion-*/--ease-* e font di base del body arrivano da
+   drawing/drawing.css, estratto da Index.html: cosi' i colori restano quelli dell'app attuale senza copiarli a mano. */
+html{color-scheme:light dark}
+main#app{max-width:980px;margin:0 auto;padding:0 12px calc(96px + env(safe-area-inset-bottom,0px))}
+main#app.w-form{max-width:700px}
+main#app.w-cr{max-width:none;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 24px}
+.offline[hidden],.chips[hidden],.ddmenu[hidden],.ddi[hidden],#toast[hidden]{display:none}
+
+/* Movimento come in Index.html: solo transform e opacity, entrata 200ms ease-out, nessuna animazione in chiusura.
+   I keyframes servono anche alle regole del Drawing tool in drawing.css, che li usano ma non li contengono. */
+@keyframes mvUp8{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mvUp6{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mvUpX{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes mvFade{from{opacity:0}to{opacity:1}}
+button{transition:opacity var(--motion-100) var(--ease-out),border-color var(--motion-150) var(--ease-out)}
+button:not(:disabled):active{opacity:.75}
+
+/* pulsanti: bordo 2px e angoli 4px come nell'app attuale; almeno 44px per il tocco */
+.btn{min-height:44px;padding:8px 14px;border:2px solid var(--lane);border-radius:4px;background:var(--card);color:var(--lane);font:inherit;font-weight:700;cursor:pointer;line-height:1.2}
+.btn.go,.btn[aria-pressed=true]{background:var(--lane);color:var(--on-lane)}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn.danger.go,dialog .btn.danger{background:var(--danger);color:var(--on-lane)}
+.btn.ico{min-width:44px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem}
+.btn:disabled{opacity:.5;cursor:default}
+
+.hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;background:var(--paper)}
+/* titolo come h1 dell'app attuale, ridotto perche' sta in una barra fissa con i pulsanti */
+.hdr h1{flex:1;margin:0;font-family:var(--fcond);font-size:clamp(1.8rem,7vw,2.4rem);line-height:1;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.hdr h1 span{color:var(--wood)}
+/* striscia parquet sotto "Basket Archive", come .hometitle::after di Index.html */
+.hdr h1::after{content:"";display:block;height:6px;margin:8px 0 0;background:repeating-linear-gradient(90deg,#c99a63 0 24px,#b9864f 24px 48px)}
+.hdr h2{flex:1;margin:0;font-family:var(--fcond);font-size:1.5rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}
+.offline{padding:2px 8px;border-radius:4px;background:var(--wood);color:var(--on-wood);font-size:.8rem;font-weight:700}
+
+/* menu ⋮ */
+.ddwrap{position:relative}
+.ddmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:4px;min-width:220px;padding:6px;background:var(--card);border:2px solid var(--lane);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ddmenu:not([hidden]){animation:mvUp6 var(--motion-200) var(--ease-out)}
+.ddi{display:block;width:100%;min-height:44px;text-align:left;padding:10px 12px;border:0;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-weight:600}
+.ddi:hover,.ddi:focus-visible{background:var(--paper)}
+
+/* ricerca, filtri, viste */
+.cerca{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px}
+.cerca input[type=search]{flex:1 1 220px;min-height:44px;width:auto}
+.viste{display:flex;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+/* filtri attivi: colori delle etichette per categoria (Fondamentale blu, Eta' arancio, Fase neutra) */
+.chip{display:inline-flex;align-items:center;gap:2px;padding:0 0 0 10px;border:2px solid var(--line);border-radius:4px;background:var(--tag-p-bg);color:var(--ink);font-weight:600;font-size:.9rem}
+.chip.tf{background:var(--tag-f-bg);border-color:var(--tag-f-bg);color:var(--tag-f-fg)}
+.chip.te{background:var(--tag-e-bg);border-color:var(--tag-e-bg);color:var(--tag-e-fg)}
+.chip button{min-width:36px;min-height:36px;border:0;background:transparent;color:inherit;font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer;border-radius:4px}
+.conta{margin:0 0 8px;color:var(--mute);font-size:.9rem}
+.msg{padding:12px;border-radius:4px;background:var(--card);border:2px solid var(--line)}
+.msg.err{border-color:var(--danger);color:var(--danger)}
+
+/* elenco: 3 viste */
+.es{display:block;width:100%;padding:0;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:4px;cursor:pointer;overflow:hidden}
+.es b{display:block;overflow-wrap:anywhere;font-family:var(--fcond);font-size:1.1rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.2}
+/* etichette rettangolari, non maiuscole, come .tag di Index.html (Fase = neutra) */
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 6px;margin:6px 4px 0 0;border-radius:3px;background:var(--tag-p-bg);border:0;color:var(--mute)}
+.tag.tf{background:var(--tag-f-bg);color:var(--tag-f-fg)}
+.tag.te{background:var(--tag-e-bg);color:var(--tag-e-fg)}
+/* stati di sincronizzazione: "Da sincronizzare" contornata arancio, "In conflitto" piena rossa */
+.tag.sync{background:var(--card);color:var(--wood);box-shadow:inset 0 0 0 2px var(--wood);font-weight:700}
+.tag.sync.conf{background:var(--danger);color:var(--on-lane);box-shadow:none}
+.punto{color:var(--wood)}
+.punto.conf{color:var(--danger)}
+.noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--paper);color:var(--mute);font-size:.85rem;text-align:center;padding:8px}
+.v-schede{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.v-schede .es img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:2px solid var(--line)}
+.v-schede .es .noimg{border-bottom:2px solid var(--line)}
+.v-schede .es .txt{display:block;padding:8px 10px 10px}
+.v-schede .es b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.v-schede .es small{display:block;color:var(--mute);font-size:.8rem}
+.v-compatta{display:grid;gap:8px}
+.v-compatta .es{min-height:56px;padding:10px 12px}
+.v-compatta .es .tag{margin-top:4px}
+.v-obiettivi{display:grid;background:var(--card);border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.v-obiettivi .es{min-height:44px;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;white-space:nowrap;text-overflow:ellipsis}
+.v-obiettivi .es:last-child{border-bottom:0}
+.v-obiettivi .msg{border:0}
+
+/* pulsante "+" rotondo, arancio come "Nuovo" nella Home dell'app attuale */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:60px;height:60px;border-radius:50%;border:2px solid var(--wood);background:var(--wood);color:var(--on-wood);font-size:2rem;line-height:1;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+
+/* pannello Filtri dal basso */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);animation:mvFade var(--motion-200) var(--ease-out)}
+.foglio{position:fixed;left:0;right:0;bottom:0;z-index:41;display:flex;flex-direction:column;max-height:85vh;max-height:85dvh;margin:0 auto;max-width:640px;background:var(--card);color:var(--ink);border:2px solid var(--lane);border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.35);animation:mvUp8 var(--motion-200) var(--ease-out)}
+.ftesta{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0}
+.ftesta h2{margin:0;font-family:var(--fcond);font-size:1.5rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}
+.fcorpo{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 12px}
+.fgr h3,.campo h3{margin:14px 0 6px;font-family:var(--fcond);font-size:1.1rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.2}
+.scelte{display:flex;flex-wrap:wrap;gap:6px}
+.scelta{min-height:40px;padding:6px 12px;border:2px solid var(--lane);border-radius:4px;background:var(--card);color:var(--lane);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.scelta[aria-pressed=true]{background:var(--lane);color:var(--on-lane)}
+.date{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.date label{display:flex;align-items:center;gap:6px;flex:1 1 140px;font-weight:600}
+.fpiede{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+.fpiede .btn{flex:1}
+
+/* scheda esercizio */
+.campo{margin-top:4px}
+.campo textarea{min-height:3em;resize:vertical;overflow:hidden}
+.diag img{display:block;width:100%;max-height:380px;object-fit:contain;background:#fff;border:2px solid var(--line);border-radius:4px;margin-bottom:8px}
+.diag .noimg{border:2px dashed var(--line);border-radius:4px;margin-bottom:8px;max-height:200px;aspect-ratio:auto;min-height:120px}
+.altro{display:flex;gap:6px;margin-top:8px}
+.altro input{flex:1;min-width:0;min-height:44px;width:auto}
+.elimina{margin-top:28px;padding-top:16px;border-top:2px solid var(--line)}
+
+/* conferme e messaggi */
+dialog{max-width:420px;width:92%;border:0;border-radius:4px;background:var(--card);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog[open]{animation:mvUp6 var(--motion-200) var(--ease-out)}
+dialog[open]::backdrop{animation:mvFade var(--motion-200) var(--ease-out)}
+.cfmbox{padding:18px}
+.cfmbox p{margin:0 0 14px;white-space:pre-wrap}
+.riga{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+/* sopra il Drawing tool in modalita' telefono (z-index 45); l'entrata (mvUpX) e' in drawing.css */
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;max-width:92vw;padding:10px 16px;border-radius:4px;background:var(--ink);color:var(--paper);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#toast.err{background:var(--danger);color:var(--on-lane)}
+
+@media (hover:hover){
+.btn:not(:disabled):not(.danger):hover,.scelta:hover,.es:hover{border-color:var(--wood)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
