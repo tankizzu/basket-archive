@@ -6,7 +6,7 @@
 // QUINDI: a ogni modifica di un file dell'app cambiare CACHE, altrimenti l'app installata non si aggiorna.
 // Se si aggiungono file all'app, aggiungerli a FILES. Gli altri file dello stesso sito: prima la rete (3 secondi).
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v5';
+const CACHE = PREFISSO + 'v6';
 const ATTESA = 3000;
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'db.js', 'manifest.webmanifest', 'icona.svg',
   'drawing/drawing.css', 'drawing/drawing.js', 'drawing/opt.js', 'drawing/adattatore.js'];
@@ -73,12 +73,13 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (FONT_HOST.includes(u.hostname)) { e.respondWith(daFont(r)); return; }
   if (u.origin !== self.location.origin) return;
-  if (r.mode === 'navigate' || APP.has(u.origin + u.pathname)) { e.respondWith(daApp(r)); return; }
+  // solo i file dell'app dalla cache; le altre pagine del sito (es. collegamento.html) prima dalla rete
+  if (APP.has(u.origin + u.pathname)) { e.respondWith(daApp(r)); return; }
   e.respondWith(new Promise(fine => {
     let fatto = false;
     const usaCache = () => dallaCache(r).then(m => m || null);
-    const timer = setTimeout(() => {   // rete lenta: se c'e' una copia in cache si usa quella
-      usaCache().then(m => { if (m && !fatto) { fatto = true; fine(m); } });
+    const timer = setTimeout(() => {   // rete lenta: se c'e' una copia in cache di questa pagina si usa quella (non l'app al suo posto)
+      caches.match(r, { ignoreSearch: true }).then(m => { if (m && !fatto) { fatto = true; fine(m); } });
     }, ATTESA);
     // cache: 'no-cache' = il browser ricontrolla sempre col server invece di usare la sua cache HTTP
     // per le pagine (mode "navigate") si riparte dall'indirizzo, cosi' l'opzione si applica in tutti i browser

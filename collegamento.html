@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Prova collegamento – Basket Archive</title>
+<style>
+/* Pagina di prova temporanea (fase F0): autonoma, nessuna libreria o font esterno.
+   Colori copiati da drawing/drawing.css (estratto da Index.html), tema chiaro/scuro di sistema. */
+:root{--ink:#1a1410;--paper:#f4efe6;--card:#ffffff;--lane:#1e3a5f;--wood:#c2410c;--line:#e2d6c4;--mute:#6b5d4f;--on-lane:#fff;--danger:#b91c1c;--ok:#15803d;--fcond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+:root{--ink:#f3ece2;--paper:#14110e;--card:#1f1a15;--lane:#7fb0e6;--wood:#fb923c;--line:#3a3128;--mute:#a89c8e;--on-lane:#14110e;--danger:#f87171;--ok:#4ade80}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(32px + env(safe-area-inset-bottom,0px))}
+a.torna{display:inline-flex;align-items:center;min-height:44px;color:var(--lane);font-weight:700;text-decoration:none}
+h1{margin:4px 0 16px;font-family:var(--fcond);font-size:clamp(1.7rem,7vw,2.2rem);line-height:1;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+h1 span{color:var(--wood)}
+/* striscia parquet come nell'app */
+h1::after{content:"";display:block;height:6px;margin:8px 0 0;background:repeating-linear-gradient(90deg,#c99a63 0 24px,#b9864f 24px 48px)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:14px;margin:0 0 14px}
+label.campo{display:block;font-weight:700;margin:0 0 6px}
+.nota{color:var(--mute);font-size:.9rem;margin:4px 0 12px}
+input[type=url],input[type=password],input[type=text]{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
+.riga{display:flex;gap:8px;align-items:center}
+.riga input{flex:1;min-width:0}
+.spunta{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.spunta input{width:22px;height:22px;margin:0;accent-color:var(--lane)}
+.btn{min-height:44px;padding:8px 14px;border:2px solid var(--lane);border-radius:4px;background:var(--card);color:var(--lane);font:inherit;font-weight:700;cursor:pointer;line-height:1.2}
+.btn.go{background:var(--lane);color:var(--on-lane)}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+.azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.azioni .go{flex:1 1 200px}
+.msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+.msg.errore{color:var(--danger)}
+.msg.ok{color:var(--ok)}
+#esito{font-family:var(--fcond);font-size:1.5rem;font-weight:800;text-transform:uppercase;margin:0 0 8px}
+#esito.ok{color:var(--ok)}
+#esito.errore{color:var(--danger)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+dt{color:var(--mute)}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:2px solid var(--line);border-radius:4px;padding:8px;margin:8px 0 0;font-size:.85rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <a class="torna" href="./index.html">← Torna all'app</a>
+  <h1>Prova <span>collegamento</span></h1>
+
+  <form class="card" id="modulo" novalidate autocomplete="off">
+    <label class="campo" for="url">Indirizzo del ponte</label>
+    <input type="url" id="url" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://script.google.com/macros/s/.../exec">
+    <p class="nota">Si trova in Apps Script, progetto del ponte: Esegui il deployment &gt; Gestisci deployment &gt; URL dell'app web.</p>
+
+    <label class="campo" for="chiave">Chiave</label>
+    <div class="riga">
+      <input type="password" id="chiave" spellcheck="false" autocapitalize="off" autocomplete="off">
+      <button type="button" class="btn" id="mostra" aria-pressed="false" aria-controls="chiave">Mostra</button>
+    </div>
+
+    <label class="spunta"><input type="checkbox" id="ricorda" checked> Ricorda su questo dispositivo</label>
+
+    <div class="azioni">
+      <button type="submit" class="btn go" id="prova">Prova collegamento</button>
+      <button type="button" class="btn danger" id="dimentica">Dimentica</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="card" id="risultato" hidden aria-live="polite">
+    <p id="esito"></p>
+    <dl>
+      <dt>Messaggio</dt><dd id="r-msg">–</dd>
+      <dt>Esercizi</dt><dd id="r-esercizi">–</dd>
+      <dt>Tempo del server</dt><dd id="r-ms">–</dd>
+      <dt>Tempo totale</dt><dd id="r-tot">–</dd>
+      <dt>Ora del server</dt><dd id="r-ora">–</dd>
+      <dt>Ora della prova</dt><dd id="r-qui">–</dd>
+    </dl>
+    <pre id="r-testo" hidden></pre>
+  </section>
+
+  <section class="card">
+    <p class="campo">Dispositivo</p>
+    <p id="dispositivo" style="margin:0;font-weight:600"></p>
+    <p class="nota" id="ua" style="margin:6px 0 0;overflow-wrap:anywhere"></p>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  const K_URL = 'ba_ponte_url', K_CHIAVE = 'ba_ponte_chiave';
+  // indirizzo di un deployment App web: https://script.google.com/macros/s/<ID>/exec
+  const RE_URL = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+  const $ = id => document.getElementById(id);
+  const el = { url: $('url'), chiave: $('chiave'), mostra: $('mostra'), ricorda: $('ricorda'), prova: $('prova'),
+    dimentica: $('dimentica'), msg: $('msg'), ris: $('risultato'), esito: $('esito'), rMsg: $('r-msg'),
+    rEs: $('r-esercizi'), rMs: $('r-ms'), rTot: $('r-tot'), rOra: $('r-ora'), rQui: $('r-qui'), rTesto: $('r-testo') };
+
+  function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function scrivi(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function togli(k) { try { localStorage.removeItem(k); } catch (e) { /* memoria non disponibile */ } }
+
+  function messaggio(testo, tipo) { el.msg.textContent = testo; el.msg.className = 'msg' + (tipo ? ' ' + tipo : ''); }
+
+  // dati salvati
+  const urlSalvato = leggi(K_URL), chiaveSalvata = leggi(K_CHIAVE);
+  if (urlSalvato) el.url.value = urlSalvato;
+  if (chiaveSalvata) el.chiave.value = chiaveSalvata;
+
+  el.mostra.addEventListener('click', () => {
+    const vedi = el.chiave.type === 'password';
+    el.chiave.type = vedi ? 'text' : 'password';
+    el.mostra.textContent = vedi ? 'Nascondi' : 'Mostra';
+    el.mostra.setAttribute('aria-pressed', String(vedi));
+  });
+
+  el.dimentica.addEventListener('click', () => {
+    togli(K_URL); togli(K_CHIAVE);
+    el.url.value = ''; el.chiave.value = '';
+    messaggio('Indirizzo e chiave cancellati da questo dispositivo.', 'ok');
+  });
+
+  function controllaUrl(u) {
+    if (!u) return 'Inserisci l\'indirizzo del ponte.';
+    if (!u.startsWith('https://script.google.com/macros/s/')) return 'L\'indirizzo deve iniziare con https://script.google.com/macros/s/';
+    if (!u.endsWith('/exec')) return 'L\'indirizzo deve finire con /exec (non /dev: quello funziona solo per chi modifica il progetto).';
+    if (!RE_URL.test(u)) return 'L\'indirizzo contiene caratteri non validi: copialo di nuovo da Gestisci deployment.';
+    return '';
+  }
+
+  function azzeraRisultato() {
+    [el.rMsg, el.rEs, el.rMs, el.rTot, el.rOra, el.rQui].forEach(d => { d.textContent = '–'; });
+    el.rTesto.hidden = true; el.rTesto.textContent = '';
+  }
+
+  function mostraEsito(ok, testo) {
+    el.ris.hidden = false;
+    el.esito.textContent = ok ? 'Collegamento riuscito' : 'Collegamento non riuscito';
+    el.esito.className = ok ? 'ok' : 'errore';
+    el.rMsg.textContent = testo;
+  }
+
+  el.url.addEventListener('input', () => messaggio(''));
+
+  $('modulo').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const url = el.url.value.trim(), chiave = el.chiave.value.trim();
+    const errUrl = controllaUrl(url);
+    if (errUrl) { messaggio(errUrl, 'errore'); el.url.focus(); return; }
+    if (!chiave) { messaggio('Inserisci la chiave.', 'errore'); el.chiave.focus(); return; }
+
+    if (el.ricorda.checked) {
+      if (!scrivi(K_URL, url) || !scrivi(K_CHIAVE, chiave)) messaggio('Non riesco a salvare su questo dispositivo (memoria del browser non disponibile).', 'errore');
+      else messaggio('');
+    } else { togli(K_URL); togli(K_CHIAVE); messaggio(''); }
+
+    azzeraRisultato();
+    el.ris.hidden = true;
+    el.prova.disabled = true;
+    el.prova.textContent = 'Prova in corso…';
+    const t0 = performance.now();
+    try {
+      // Solo Content-Type text/plain: e' una richiesta "semplice" per CORS, quindi niente richiesta preliminare (OPTIONS),
+      // che Apps Script non gestisce. Apps Script risponde con un reindirizzamento a script.googleusercontent.com.
+      let res;
+      try {
+        res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ fn: 'ping', args: [], chiave }), redirect: 'follow' });
+      } catch (e) {
+        const tot = Math.round(performance.now() - t0);
+        mostraEsito(false, (e && e.name === 'TypeError')
+          ? 'Il browser ha bloccato la risposta o non ha raggiunto il ponte. Cause probabili: indirizzo sbagliato, '
+            + 'deployment non impostato su accesso "Chiunque", problema CORS, oppure rete assente.'
+          : 'Errore imprevisto: ' + String(e && e.message || e));
+        el.rTot.textContent = tot + ' ms';
+        el.rQui.textContent = new Date().toLocaleString('it-IT');
+        return;
+      }
+      const testo = await res.text();
+      const tot = Math.round(performance.now() - t0);
+      el.rTot.textContent = tot + ' ms';
+      el.rQui.textContent = new Date().toLocaleString('it-IT');
+      let r = null;
+      try { r = JSON.parse(testo); } catch (e) { r = null; }
+      if (!r || typeof r !== 'object' || Array.isArray(r)) {
+        mostraEsito(false, 'Il ponte non ha risposto in JSON (codice HTTP ' + res.status + '). Inizio della risposta:');
+        el.rTesto.textContent = testo.slice(0, 200) || '(risposta vuota)';
+        el.rTesto.hidden = false;
+        return;
+      }
+      if (r.ok !== true) {
+        mostraEsito(false, 'Il ponte risponde: ' + String(r.errore || 'errore senza messaggio'));
+        return;
+      }
+      mostraEsito(true, 'Ponte raggiunto' + (r.versione ? ' (versione ' + String(r.versione) + ')' : '') + '.');
+      el.rEs.textContent = r.esercizi != null ? String(r.esercizi) : '–';
+      el.rMs.textContent = r.ms != null ? String(r.ms) + ' ms' : '–';
+      el.rOra.textContent = r.ora != null ? String(r.ora) : '–';
+    } catch (e) {
+      mostraEsito(false, 'Errore durante la lettura della risposta: ' + String(e && e.message || e));
+    } finally {
+      el.prova.disabled = false;
+      el.prova.textContent = 'Prova collegamento';
+    }
+  });
+
+  // dispositivo e navigatore, in breve, per il resoconto
+  function dispositivo() {
+    const ua = navigator.userAgent || '';
+    let so = 'sistema sconosciuto', m;
+    if ((m = ua.match(/Android\s([\d.]+)/))) so = 'Android ' + m[1];
+    else if (/Android/.test(ua)) so = 'Android';
+    else if ((m = ua.match(/Windows NT ([\d.]+)/))) so = 'Windows (NT ' + m[1] + ')';
+    else if (/iPhone|iPad/.test(ua)) so = 'iOS';
+    else if (/Mac OS X/.test(ua)) so = 'macOS';
+    else if (/Linux/.test(ua)) so = 'Linux';
+    let nav = 'navigatore sconosciuto';
+    if ((m = ua.match(/EdgA?\/(\d+)/))) nav = 'Edge ' + m[1];
+    else if ((m = ua.match(/SamsungBrowser\/(\d+)/))) nav = 'Samsung Internet ' + m[1];
+    else if ((m = ua.match(/OPR\/(\d+)/))) nav = 'Opera ' + m[1];
+    else if ((m = ua.match(/Firefox\/(\d+)/))) nav = 'Firefox ' + m[1];
+    else if ((m = ua.match(/Chrome\/(\d+)/))) nav = 'Chrome ' + m[1] + (/; wv\)/.test(ua) ? ' (WebView)' : '');
+    else if ((m = ua.match(/Version\/(\d+).*Safari/))) nav = 'Safari ' + m[1];
+    let modo = 'nel navigatore';
+    try { if (window.matchMedia('(display-mode: standalone)').matches) modo = 'app installata'; } catch (e) { /* non supportato */ }
+    return so + ' · ' + nav + ' · ' + modo + ' · schermo ' + window.innerWidth + '×' + window.innerHeight;
+  }
+  $('dispositivo').textContent = dispositivo();
+  $('ua').textContent = navigator.userAgent || '';
+})();
+</script>
+</body>
+</html>
