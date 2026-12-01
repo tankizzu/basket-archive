@@ -1,4 +1,4 @@
-// Service worker: mette in cache i file dell'app.
+﻿// Service worker: mette in cache i file dell'app.
 // File dell'app (FILES) e pagine: "prima la cache". In un caricamento arrivano tutti dalla stessa cache, riempita
 // in blocco all'installazione (addAll: o tutti o nessuno), quindi mai index.html nuovo con ponte.js vecchio.
 // Aggiornamento: il browser ricontrolla sw.js; se e' cambiato installa il nuovo service worker con una cache nuova
@@ -13,7 +13,7 @@
 // Le cache dei caratteri, dei dati e delle immagini restano tra una versione e l'altra dell'app;
 // dati e immagini si cancellano con "Scollega questo dispositivo" (ponte.js).
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v8';
+const CACHE = PREFISSO + 'v9';
 // stessi nomi usati in ponte.js
 const CACHE_DATI = PREFISSO + 'dati';
 const CACHE_IMG = PREFISSO + 'img-v1';

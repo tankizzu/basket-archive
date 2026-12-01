@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 18f2fa0f14dd...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 ca42111c6143...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -934,7 +934,7 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   const dl = h('datalist', { id: 'sugg' }, [...set].sort((x, y) => x.localeCompare(y, 'it')).slice(0, 800).map(v => h('option', { value: v })));
   // ricerca libera: si escludono le colonne tecniche (link, ID, JSON delle variabili); delle variabili si cercano solo i nomi
   const NOSRC = new Set(['Variabili', 'Immagine', 'Video', 'Diagramma', 'ID', 'Sostituisce', 'Stato', 'Approvato', 'ImmagineId', 'HaDiagramma', 'Data', '__kind', 'Programma']);
-  const srcText = d => Object.keys(d).filter(k => !NOSRC.has(k)).map(k => d[k]).concat(parseVars(d['Variabili']).map(v => v.nome)).join(' ');
+  const srcText = d => Object.keys(d).filter(k => !NOSRC.has(k)).map(k => d[k]).concat(parseVars(d['Variabili']).map(v => [v.nome, v.testo].filter(Boolean).join(' '))).join(' ');
   const draw = () => {
     const t = norm(q.value), r = range(), sg = ord.value === 'asc' ? 1 : -1;
     drow.style.display = per.value === 'date' ? '' : 'none';
@@ -1024,7 +1024,8 @@ function varsBlock(d) {
   const vs = parseVars(d['Variabili']);
   if (!vs.length) return '';
   return h('div', { class: 'varshow' }, h('h3', {}, 'Variabili'), vs.map((v, i) => h('div', { class: 'varitem' },
-    h('h4', {}, v.nome || ('Variabile ' + (i + 1))), v.vid ? h('div', { class: 'anim' }, animImg(v.vid, 'Animazione della variabile')) : '', galleryOf(v.img || []))));
+    h('h4', {}, v.nome || ('Variabile ' + (i + 1))),
+    v.testo ? h('p', {}, String(v.testo).split(/(\s+)/).map(w => /^https?:\/\/\S+$/.test(w) ? h('a', { href: w, target: '_blank', rel: 'noopener' }, w) : w)) : '', v.vid ? h('div', { class: 'anim' }, animImg(v.vid, 'Animazione della variabile')) : '', galleryOf(v.img || []))));
 }
 // ro: solo lettura (aperto sopra il modulo dall avviso dei doppioni), senza Elimina, Duplica e Modifica
 function detail(d, ro) {
@@ -3614,7 +3615,7 @@ function newForm(ed, draft, kind0) {
   const get = {}, ctl = [], keep = draft ? draft.keep : new Set(ed ? imgTokens(ed['Immagine']) : []), pending = draft ? draft.pending : [], dg = draft && draft.dg ? draft.dg : { json: null, old: [], dirty: false }, vid = draft && draft.vid ? draft.vid : { cur: ed ? String(ed['Video'] || '') : '', pending: null, drop: false };
   const collect = () => { const d = {}; Object.keys(get).forEach(k => d[k] = get[k]()); return d; };
   const total = () => keep.size + pending.length;
-  const vars = draft && draft.vars ? draft.vars : (ed ? parseVars(ed['Variabili']).map(v => ({ nome: v.nome || '', cur: v.img || [], keep: new Set(v.img || []), dimg: v.dimg || [], pending: [], vid: { cur: v.vid || '', pending: null, drop: false }, dg: { json: null, id: v.dg || '', dirty: false } })) : []);
+  const vars = draft && draft.vars ? draft.vars : (ed ? parseVars(ed['Variabili']).map(v => ({ nome: v.nome || '', testo: v.testo || '', cur: v.img || [], keep: new Set(v.img || []), dimg: v.dimg || [], pending: [], vid: { cur: v.vid || '', pending: null, drop: false }, dg: { json: null, id: v.dg || '', dirty: false } })) : []);
   const svo = draft && draft.svo ? draft.svo : { on: null };   // stato dell interruttore Svolgimento dal diagramma per questa sessione del modulo
   const snapState = () => ({ kind, vals: collect(), keep, pending, dg, vid, vars, svo });
   const mainDiag = async () => {   // dg.big: diagramma nuovo troppo grande, il vecchio del server non vale piu; il diagramma letto dal server resta in dg.json (come nel pulsante del diagramma)
@@ -3627,7 +3628,7 @@ function newForm(ed, draft, kind0) {
     if (type === 'variants') {   // VARIABILI: altre versioni dello schema, ognuna con immagini e/o GIF
       const box = h('div', { class: 'vars' });
       const draw = () => box.replaceChildren(...vars.map((v, i) => varCard(v, i, draw)),
-        h('button', { type: 'button', class: 'dbtn', onclick: () => { if (vars.length >= 10) return; vars.push({ nome: '', cur: [], keep: new Set(), dimg: [], pending: [], vid: { cur: '', pending: null, drop: false }, dg: { json: null, id: '', dirty: false } }); draw(); } }, '+ Aggiungi variabile'));
+        h('button', { type: 'button', class: 'dbtn', onclick: () => { if (vars.length >= 10) return; vars.push({ nome: '', testo: '', cur: [], keep: new Set(), dimg: [], pending: [], vid: { cur: '', pending: null, drop: false }, dg: { json: null, id: '', dirty: false } }); draw(); } }, '+ Aggiungi variabile'));
       ctl.push(h('div', { class: 'fld' }, h('span', {}, label), h('small', {}, 'Altre versioni ' + K.of + ' (massimo 10). Ogni variabile ha immagini o una GIF; “Disegna la variabile” parte dal diagramma principale.'), box));
       draw(); return;
     }
@@ -3735,6 +3736,7 @@ function newForm(ed, draft, kind0) {
     const msg = h('small', { 'aria-live': 'polite' }), thumbs = h('div', { class: 'thumbs' });
     const name = h('input', { type: 'text', placeholder: 'Nome della variabile (facoltativo)', 'aria-label': 'Nome della variabile ' + (i + 1) });
     name.value = v.nome; name.addEventListener('input', () => { v.nome = name.value; });
+    const txt = growArea(v.testo, 'Svolgimento della variabile (facoltativo)', 'Svolgimento della variabile ' + (i + 1), x => { v.testo = x; }); txt.maxLength = 3000;
     const drawT = () => thumbs.replaceChildren(
       ...v.cur.map(u => { const on = v.keep.has(u), b = h('button', { type: 'button', class: 'rm' }, on ? 'Rimuovi' : 'Ripristina');
         b.onclick = () => { if (v.keep.has(u)) v.keep.delete(u); else if (vtotal() < MAXI) v.keep.add(u); drawT(); };
@@ -3766,7 +3768,7 @@ function newForm(ed, draft, kind0) {
     };
     const rmv = h('button', { type: 'button', class: 'rm', onclick: () => { vars.splice(i, 1); redraw(); } }, 'Rimuovi variabile');
     drawT();
-    return h('div', { class: 'varcard' }, h('div', { class: 'row2' }, h('b', {}, 'Variabile ' + (i + 1)), name, rmv), thumbs, h('div', { class: 'row2' }, file, dr), msg);
+    return h('div', { class: 'varcard' }, h('div', { class: 'row2' }, h('b', {}, 'Variabile ' + (i + 1)), name, rmv), txt, thumbs, h('div', { class: 'row2' }, file, dr), msg);
   }
   const btn = h('button', { class: 'big', type: 'button' }, ed ? 'Salva modifiche' : 'Salva ' + K.noun);
   btn.onclick = async () => {
@@ -3798,7 +3800,7 @@ function newForm(ed, draft, kind0) {
     try {
       const imgs = pending.map(p => ({ mime: p.mime, data: p.data, diag: !!p.diag }));
       const vp = vid.pending ? { mime: vid.pending.mime, data: vid.pending.data } : null;
-      const vpay = F.some(f => f[2] === 'variants') ? vars.map(v => ({ nome: v.nome, keep: [...v.keep], imgs: v.pending.map(p => ({ mime: p.mime, data: p.data, diag: !!p.diag })),
+      const vpay = F.some(f => f[2] === 'variants') ? vars.map(v => ({ nome: v.nome, testo: v.testo || '', keep: [...v.keep], imgs: v.pending.map(p => ({ mime: p.mime, data: p.data, diag: !!p.diag })),
         video: v.vid.pending ? { mime: v.vid.pending.mime, data: v.vid.pending.data } : null, keepVideo: v.vid.drop ? '' : v.vid.cur, diag: v.dg.dirty ? v.dg.json : null, dgId: v.dg.id })) : null;
       let newId = null;
       if (ed) await server('replaceExercise', ed.ID, d, imgs, [...keep], vp, vid.drop && !vp, kind, vpay); else newId = await server('addExercise', d, imgs, vp, kind, vpay);
@@ -3953,7 +3955,9 @@ function varOf(it, e, all) {   // all = voci del programma: la riserva per indic
 const varLabel = (v, i) => String(v.nome || '').trim() ? ' – variabile: ' + String(v.nome).trim() : ' – Variabile ' + (i + 1);
 const varImgs = v => (v.img || []).concat(v.dimg || []).filter((u, k, a) => u && a.indexOf(u) === k);
 const exTitle = (it, e, all) => { if (!isVarIt(it)) return e ? title(e) : (it.tit || 'Esercizio'); const f = varOf(it, e, all); return f ? title(e) + varLabel(f.v, f.i) : (it.tit || 'Esercizio'); };
-const exSvo = (it, e) => it.testo || (e && !isVarIt(it) ? String(e['Svolgimento'] || '') : '');
+// svolgimento di partenza della voce: quello dell esercizio, o quello della variabile per una voce variabile
+const exOrig = (it, e, all) => { if (!e) return ''; if (!isVarIt(it)) return String(e['Svolgimento'] || ''); const f = varOf(it, e, all); return f ? String(f.v.testo || '') : ''; };
+const exSvo = (it, e, all) => it.testo || exOrig(it, e, all);
 const exImgs = (it, e, all) => { if (!isVarIt(it)) return e ? imgTokens(e['Immagine']) : (it.img ? [it.img] : []); const f = varOf(it, e, all); return f ? varImgs(f.v) : (it.img ? [it.img] : []); };
 // Variabili solo scritta scelte per una voce: it.vt = [nome, o '#'+indice se senza nome]. Vanno nel titolo della riga del loro esercizio:
 // nella parte centrale solo quelle senza immagini (le altre sono voci), nella attivazione tutte (att = true). Quelle non piu nell esercizio non si mostrano
@@ -4061,7 +4065,7 @@ async function newTraining(ed, draft) {
     const att = h('div', { class: 'trow2 tfine tatt' }, timeCol(0, prog.inizio.min), h('div', { class: 'tbody' }, h('div', { class: 'thead' }, h('div', {}, h('b', {}, 'Attivazione')), h('label', { class: 'tminl' }, 'Minuti', amin)), atxt, ...arows, attAdd));
     let t = +prog.inizio.min || 0;
     const rows = prog.items.map((it, i) => {
-      const e = exOf(it.id), orig = e && !isVarIt(it) ? String(e['Svolgimento'] || '') : '';
+      const e = exOf(it.id), orig = exOrig(it, e, prog.items);
       const min = h('input', { type: 'number', min: '0', step: '1', value: String(it.min || 0), 'aria-label': 'Minuti dell’esercizio ' + (i + 1), class: 'tmin' });
       min.addEventListener('input', () => { it.min = Math.max(0, Math.round(+min.value || 0)); drawTimes(); });
       const ta = h('textarea', { 'aria-label': 'Svolgimento per questo allenamento' }); ta.value = it.testo || orig;
@@ -4177,7 +4181,7 @@ function trainData(d, sess) {
   const ax = attEx(p).map(it => { const e = exOf(it.id); return { title: exTitle(it, e) + vtNote(it, e, true), svo: exSvo(it, e) }; });
   const inizio = (+p.inizio.min || p.inizio.testo || ax.length) ? { time: tLabel(0, s0), span: span(0, +p.inizio.min || 0), min: (+p.inizio.min || 0) + '′', title: 'Attivazione', svo: p.inizio.testo || '', ex: ax, imgs: [] } : null;
   t = +p.inizio.min || 0;
-  const items = p.items.map((it, i) => { const e = exOf(it.id), m = +it.min || 0, r = { num: i + 1, time: tLabel(t, s0), span: span(t, m), min: m + '′', title: exTitle(it, e, p.items) + vtNote(it, e, false, p.items), svo: exSvo(it, e), imgs: exImgs(it, e, p.items).slice(0, SHEET_MAXIMG) }; t += m; return r; });
+  const items = p.items.map((it, i) => { const e = exOf(it.id), m = +it.min || 0, r = { num: i + 1, time: tLabel(t, s0), span: span(t, m), min: m + '′', title: exTitle(it, e, p.items) + vtNote(it, e, false, p.items), svo: exSvo(it, e, p.items), imgs: exImgs(it, e, p.items).slice(0, SHEET_MAXIMG) }; t += m; return r; });
   const fine = (+p.fine.min || p.fine.testo) ? { time: tLabel(t, s0), span: span(t, +p.fine.min || 0), min: (+p.fine.min || 0) + '′', title: 'Fine allenamento', svo: p.fine.testo || '', imgs: [] } : null;
   return { title: trainTitle(d), meta, inizio, items, fine };
 }
@@ -4484,7 +4488,7 @@ async function trainView(d, o) {
     h('div', { class: 'tbody' }, h('h3', {}, 'Attivazione'), p.inizio.testo ? h('p', { class: 'tsvo' }, p.inizio.testo) : '', ...aex)) : '';
   t = +p.inizio.min || 0;
   const rows = p.items.map((it, i) => {
-    const e = exOf(it.id), imgs = exImgs(it, e, p.items), svo = exSvo(it, e);
+    const e = exOf(it.id), imgs = exImgs(it, e, p.items), svo = exSvo(it, e, p.items);
     const row = h('section', { class: 'trow2 tprint' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, (+it.min || 0) + '′')),
       h('div', { class: 'tbody' }, h('h3', {}, (i + 1) + '. ' + exTitle(it, e, p.items) + vtNote(it, e, false, p.items)),
         imgs.length ? h('div', { class: 'timgs' }, imgs.slice(0, 6).map((u, k) => h('button', { type: 'button', class: 'gth', onclick: () => lightbox(imgs, k) }, h('img', { src: thumb(u, 600), alt: 'Diagramma' })))) : '',
