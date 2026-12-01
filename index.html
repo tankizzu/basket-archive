@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 896b691d50f7...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 46c1c9f7128c...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -792,6 +792,17 @@ function codeField(ctl, set) {
   const fill = () => { const l = mk(); if (l) slot.replaceWith(l); };
   configReady().then(fill);
   return fill;
+}
+// PULSANTE SALVA IN ALTO: copia del pulsante in fondo al modulo (stesso clic, stesso stato bloccato, stesso testo).
+// I messaggi restano in fondo (out): dopo un clic dall alto, il primo messaggio che compare viene portato sullo schermo
+function topSave(btn, out) {
+  const t = h('button', { type: 'button', class: btn.className }, btn.textContent);
+  let fromTop = false;
+  t.onclick = () => { if (btn.disabled) return; fromTop = true; btn.click(); };
+  new MutationObserver(() => { t.disabled = btn.disabled; t.textContent = btn.textContent; }).observe(btn, { attributes: true, childList: true, characterData: true, subtree: true });
+  new MutationObserver(() => { if (t.disabled !== btn.disabled) t.disabled = btn.disabled; }).observe(t, { attributes: true, attributeFilter: ['disabled'] });   // chi riattiva i campi del modulo non lo riattiva mentre il pulsante in fondo e bloccato
+  new MutationObserver(() => { if (fromTop && out.isConnected && out.textContent.trim()) { fromTop = false; out.scrollIntoView({ block: 'center' }); } }).observe(out, { childList: true, subtree: true, characterData: true });
+  return t;
 }
 function show(...nodes) {   // la larghezza della colonna centrale dipende dalla pagina: moduli stretti, impaginazioni medie, archivi larghi
   app.replaceChildren(...nodes);
@@ -3817,7 +3828,7 @@ function newForm(ed, draft, kind0) {
     } catch (e) { dropList(kind); btn.disabled = false; out.replaceChildren(h('p', { class: 'msg err' }, 'Non salvato: ' + e.message)); }
   };
   const fromPick = !ed && kind === 'esercizi' && PICKRET;
-  show(fromPick ? h('button', { class: 'back', onclick: () => PICKRET.cancel() }, '\u2190 Torna alla scelta degli esercizi') : back(), h('h2', {}, (ed ? 'Modifica ' : 'Nuovo ') + K.noun), fromPick ? h('p', { class: 'msg' }, 'Dopo il salvataggio torni alla scelta degli esercizi, con questo gi\u00e0 selezionato.') : '', h('form', { onsubmit: e => e.preventDefault() }, ctl, out, btn));
+  show(fromPick ? h('button', { class: 'back', onclick: () => PICKRET.cancel() }, '\u2190 Torna alla scelta degli esercizi') : back(), h('h2', {}, (ed ? 'Modifica ' : 'Nuovo ') + K.noun), fromPick ? h('p', { class: 'msg' }, 'Dopo il salvataggio torni alla scelta degli esercizi, con questo gi\u00e0 selezionato.') : '', h('form', { onsubmit: e => e.preventDefault() }, topSave(btn, out), ctl, out, btn));
   if (draft && draft.varAt != null) {   // ritorno dal disegno di una variabile: la pagina riparte da quella variabile, non dall inizio
     const vc = app.querySelectorAll('.varcard')[draft.varAt]; draft.varAt = null;
     const vm = vc && vc.querySelector(':scope > small');
@@ -4211,7 +4222,7 @@ async function newTraining(ed, draft) {
   };
   const cats = h('datalist', { id: 'tcat' }, OPT['Età/Categoria'].map(x => h('option', { value: x })));
   show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'),
-    h('form', { onsubmit: e => e.preventDefault() }, ctl, cats,
+    h('form', { onsubmit: e => e.preventDefault() }, h('div', { class: 'actions' }, topSave(btn, out)), ctl, cats,
       h('div', { class: 'fld' }, h('span', {}, 'Esercizi'), h('small', {}, 'A sinistra i minuti dall’inizio dell’allenamento. Gli orari veri si calcolano quando stampi, dall’ora d’inizio.'), addB, list, sum),
       out, h('div', { class: 'actions' }, btn, printB, dlB)));
   drawList();
