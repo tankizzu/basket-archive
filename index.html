@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 ca42111c6143...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 d3de3bbeebbe...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1320,7 +1320,7 @@ function zoneTxt(z, m) {
 }
 // frase automatica del frame f: solo azioni dell attacco, frecce e simboli in ordine di creazione
 function describeFrame(f) {
-  const lab = e => e.role || (e.n != null && e.n !== '' ? String(e.n) : 'un giocatore'), MOV = ['dribble', 'cut', 'screen', 'slide'], ends = new Map(), out = [];
+  const lab = e => e.role || (e.n != null && e.n !== '' ? (e.t === 'att' ? 'A' : e.t === 'dif' ? 'D' : '') + e.n : 'un giocatore'), MOV = ['dribble', 'cut', 'screen', 'slide'], ends = new Map(), out = [];
   const near = (e, x, y) => { const r = rs(e, f); let d = Math.hypot(r.x - x, r.y - y); (ends.get(e.id) || []).forEach(q => { d = Math.min(d, Math.hypot(q.x - x, q.y - y)); }); return d; };
   const best = (x, y, lim, ok) => { let b = null, bd = lim; st.els.forEach(e => { if (!ok(e)) return; const d = near(e, x, y); if (d < bd) { bd = d; b = e; } }); return b; };
   const list = st.arrows.filter(a => a.f === f);
