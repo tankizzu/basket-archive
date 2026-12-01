@@ -7,9 +7,16 @@
 // QUINDI: a ogni modifica di un file dell'app (anche index.html rigenerato) cambiare CACHE, altrimenti l'app
 // installata non si aggiorna. Se si aggiungono file all'app, aggiungerli a FILES.
 // Gli altri file dello stesso sito (vecchia app in vecchia\, collegamento.html): prima la rete (3 secondi).
-// I dati arrivano dal ponte (POST a script.google.com) e le immagini da Drive (altri domini): non passano di qui.
+// Dati: arrivano dal ponte (POST a script.google.com) e non passano di qui; li salva ponte.js nella cache CACHE_DATI
+// (prima la rete, la copia salvata solo senza rete).
+// Immagini di Drive (miniature e GIF): passano di qui e restano nella cache CACHE_IMG (vedi daImmagine).
+// Le cache dei caratteri, dei dati e delle immagini restano tra una versione e l'altra dell'app;
+// dati e immagini si cancellano con "Scollega questo dispositivo" (ponte.js).
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v7';
+const CACHE = PREFISSO + 'v8';
+// stessi nomi usati in ponte.js
+const CACHE_DATI = PREFISSO + 'dati';
+const CACHE_IMG = PREFISSO + 'img-v1';
 const ATTESA = 3000;
 const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg'];
 
@@ -42,8 +49,9 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  // solo le cache di questa app (altre app sullo stesso indirizzo restano intatte); quella dei caratteri resta
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith(PREFISSO) && n !== CACHE && n !== CACHE_FONT).map(n => caches.delete(n)))).then(() => self.clients.claim()));
+  // solo le cache di questa app (altre app sullo stesso indirizzo restano intatte); caratteri, dati e immagini restano
+  const restano = [CACHE, CACHE_FONT, CACHE_DATI, CACHE_IMG];
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith(PREFISSO) && !restano.includes(n)).map(n => caches.delete(n)))).then(() => self.clients.claim()));
 });
 
 // Caratteri: prima la cache (gli indirizzi dei file di Google cambiano a ogni nuova versione dei caratteri).
@@ -60,6 +68,92 @@ function daFont(r) {
   ]).then(res => res || ripiego(), ripiego))).catch(ripiego);
 }
 
+// ------------------------------------------------------------------ immagini di Drive
+// Indirizzi usati da Index.html: thumb() = drive.google.com/thumbnail?id=<ID>&sz=w<larghezza>,
+// gifSrc() = lh3.googleusercontent.com/d/<ID> oppure drive.google.com/uc?export=view&id=<ID>.
+// Il contenuto di un ID Drive non cambia (una nuova immagine ha un ID nuovo): prima la cache, poi la rete.
+// Oltre alla copia sotto l'indirizzo esatto, per ogni ID si tiene un indice (chiave __img/<ID> di questo sito,
+// mai richiesta dalla rete) con gli indirizzi salvati: senza rete, se manca la larghezza chiesta,
+// si cerca la copia piu' grande dello stesso ID senza scorrere tutta la cache.
+const RE_ID_IMG = /^[-\w]{25,}$/;
+function idImmagine(u) {
+  let id = '';
+  if (u.hostname === 'drive.google.com' && (u.pathname === '/thumbnail' || u.pathname === '/uc')) id = u.searchParams.get('id') || '';
+  else if (u.hostname === 'lh3.googleusercontent.com' && u.pathname.startsWith('/d/')) id = u.pathname.slice(3);
+  return RE_ID_IMG.test(id) ? id : '';
+}
+const indiceImg = id => new URL('__img/' + id, self.registration.scope).href;
+// larghezza della copia: le miniature hanno sz=w<numero>, gli originali (GIF) valgono come "piu' grandi"
+function misura(k) {
+  try {
+    const u = new URL(k);
+    if (u.pathname !== '/thumbnail') return Infinity;
+    const m = /\d+/.exec(u.searchParams.get('sz') || '');
+    return m ? Number(m[0]) : 0;
+  } catch (e) { return 0; }
+}
+
+// Risposte "opache" (senza CORS): Chrome le conta nella quota con un'aggiunta fissa di diversi MB ciascuna.
+// drive.google.com/thumbnail non concede CORS, lh3.googleusercontent.com/d/<ID> si' (prova del 2026-12-01):
+// il tentativo CORS (senza cookie: file condivisi con "chiunque abbia il link") va sempre all'equivalente lh3.
+//   thumbnail ...&sz=w<N>  ->  lh3 /d/<ID>=w<N>   (se l'originale e' piu' piccolo lh3 da' l'originale)
+//   uc ...id=<ID> e lh3 /d/<ID> (GIF)  ->  lh3 /d/<ID> senza suffisso: con =w<N> la GIF perderebbe l'animazione
+// La copia si salva comunque sotto l'indirizzo chiesto dalla pagina. Se lh3 non risponde con un'immagine
+// si ripiega sulla richiesta originale (opaca, con cookie): si mostra ma non si salva (contenuto non
+// verificabile e spazio extra nella quota). Nessun dominio viene escluso dopo un errore:
+// lh3 concede CORS, un errore e' di solito momentaneo e escluderlo renderebbe opache tutte le immagini successive.
+function indirizzoCors(u, id) {
+  const base = 'https://lh3.googleusercontent.com/d/' + id;
+  if (u.pathname !== '/thumbnail') return base;
+  const m = /^w(\d+)$/.exec(u.searchParams.get('sz') || '');
+  return m ? base + '=w' + m[1] : base;
+}
+function scaricaImg(r, u, id) {
+  const opaca = () => fetch(r);
+  return fetch(indirizzoCors(u, id), { mode: 'cors', credentials: 'omit' }).then(res => {
+    if (res.ok && /^image\//i.test(res.headers.get('Content-Type') || '')) return res;
+    return opaca();
+  }, opaca);
+}
+// si salvano solo immagini verificate (CORS, ok, Content-Type image/*); mai le opache
+const salvabile = res => !!res && res.type !== 'opaque' && res.ok && /^image\//i.test(res.headers.get('Content-Type') || '');
+
+// l'indice di un ID si aggiorna leggendo e riscrivendo: una scrittura alla volta, per non perdere indirizzi
+let codaIndice = Promise.resolve();
+function salvaImg(c, k, id, res) {
+  return c.put(k, res).then(() => {
+    codaIndice = codaIndice.then(() => {
+      const ki = indiceImg(id);
+      return c.match(ki).then(m => m ? m.json() : null).catch(() => null).then(x => {
+        const elenco = x && Array.isArray(x.u) ? x.u : [];
+        if (elenco.includes(k)) return;
+        elenco.push(k);
+        return c.put(ki, new Response(JSON.stringify({ u: elenco }), { headers: { 'Content-Type': 'application/json' } }));
+      });
+    }).catch(err => console.warn('Indice immagini non aggiornato:', err));
+    return codaIndice;
+  }).catch(err => console.warn('Immagine non salvata:', err));   // es. spazio esaurito
+}
+// senza rete: la copia piu' grande dello stesso ID (indirizzi dall'indice)
+function altraMisura(c, id) {
+  return c.match(indiceImg(id)).then(m => m ? m.json() : null).then(x => {
+    const elenco = (x && Array.isArray(x.u) ? x.u : []).slice().sort((a, b) => { const ma = misura(a), mb = misura(b); return mb > ma ? 1 : mb < ma ? -1 : 0; });
+    return elenco.reduce((p, k) => p.then(t => t || c.match(k)), Promise.resolve(undefined));
+  }).catch(() => undefined);
+}
+
+// Copia in cache (sempre verificata): si usa. Altrimenti rete: CORS da lh3 salvata se valida, ripiego opaco
+// solo mostrato. Rete assente: la copia piu' grande dello stesso ID, se c'e'.
+function daImmagine(e, r, u, id) {
+  return caches.open(CACHE_IMG).then(c => c.match(r.url).then(m => {
+    if (m) return m;
+    return scaricaImg(r, u, id).then(res => {
+      if (salvabile(res)) e.waitUntil(salvaImg(c, r.url, id, res.clone()));
+      return res;
+    }, () => altraMisura(c, id).then(a => a || Response.error()));
+  })).catch(() => fetch(r));
+}
+
 const dallaCache = r => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('index.html') : undefined));
 const APP = new Set(FILES.map(f => new URL(f, self.location.href).href));   // indirizzi dei file dell'app, senza ?parametri
 
@@ -74,6 +168,10 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (FONT_HOST.includes(u.hostname)) { e.respondWith(daFont(r)); return; }
+  // immagini di Drive: solo le richieste senza CORS (come quelle di <img> senza crossorigin, l'unico uso in
+  // Index.html), a cui si puo' rispondere sia con copie CORS sia opache; mai richieste parziali (Range)
+  const idImg = r.mode === 'no-cors' && !r.headers.has('range') ? idImmagine(u) : '';
+  if (idImg) { e.respondWith(daImmagine(e, r, u, idImg)); return; }
   if (u.origin !== self.location.origin) return;
   // solo i file dell'app dalla cache; le altre pagine del sito (es. collegamento.html) prima dalla rete
   if (APP.has(u.origin + u.pathname)) { e.respondWith(daApp(r)); return; }

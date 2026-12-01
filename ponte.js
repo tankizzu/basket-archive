@@ -50,16 +50,148 @@
       .finally(() => clearTimeout(timer));
   }
 
+  // ------------------------------------------------------------------ consultazione offline
+  // Letture: prima la rete; a ogni risposta riuscita il risultato si salva sul dispositivo (Cache API, cache
+  // CACHE_DATI, chiave sintetica di questo sito = funzione + argomenti; mai indirizzo del ponte o chiave).
+  // La copia salvata si usa solo senza rete (navigator.onLine falso, oppure MSG_RETE / MSG_TEMPO).
+  // Scritture: senza rete nessuna chiamata (la coda delle modifiche offline non c'e' ancora).
+  // Nomi delle cache uguali a quelli di sw.js, che non le cancella agli aggiornamenti.
+  const LETTURE = new Set(['getConfig', 'getExercises', 'getDiagram', 'getVarDiagram']);
+  const SOLO_RETE = new Set(['ping', 'checkSimilar', 'findDuplicates', 'trainingPdf', 'esportaPerApp']);   // letture non salvate
+  const CACHE_DATI = 'basket-archive-dati', CACHE_IMG = 'basket-archive-img-v1';
+  const MSG_NON_SALVATI = 'Sei offline e questi dati non sono ancora stati salvati su questo dispositivo: aprili una volta con la rete.';
+  const MSG_SCRITTURA = 'Sei offline: per ora creare e modificare richiede la rete.';
+  const MSG_SOLO_RETE = 'Sei offline: questa funzione richiede la rete.';
+  const MSG_AVVISO = 'Offline: stai vedendo i dati salvati';
+  const MSG_AVVISO_SERVER = 'Server non raggiungibile: stai vedendo i dati salvati';   // rete presente, ponte no
+  const conCache = typeof caches !== 'undefined';   // Cache API: solo su https (GitHub Pages) o localhost (APK)
+  const senzaRete = () => navigator.onLine === false;
+  // epoca: cresce a ogni "Scollega"; i salvataggi partiti prima non scrivono piu'
+  let epoca = 0, codaDati = Promise.resolve();
+
+  function chiaveDati(fn, args) {
+    try { return new URL('__dati/' + encodeURIComponent(fn) + '?a=' + encodeURIComponent(JSON.stringify(args || [])), location.href).href; }
+    catch (e) { return ''; }
+  }
+  // salvataggi in fila: una risposta arrivata prima non sovrascrive una piu' recente
+  function salvaDati(fn, args, r, ep) {
+    const k = conCache ? chiaveDati(fn, args) : '';
+    if (!k) return;
+    let corpo;
+    try { corpo = JSON.stringify({ r }); } catch (e) { return; }
+    codaDati = codaDati.then(() => ep !== epoca ? null : caches.open(CACHE_DATI)
+      .then(c => c.put(k, new Response(corpo, { headers: { 'Content-Type': 'application/json' } }))))
+      .catch(e => console.warn('Dati non salvati su questo dispositivo:', e));
+  }
+  // risultato salvato come { r }, oppure undefined se manca
+  function leggiDati(fn, args) {
+    const k = conCache ? chiaveDati(fn, args) : '';
+    if (!k) return Promise.resolve(undefined);
+    return caches.open(CACHE_DATI).then(c => c.match(k)).then(m => m ? m.json() : undefined)
+      .then(x => x && typeof x === 'object' ? x : undefined, () => undefined);
+  }
+  function daSalvati(fn, args, errore) {
+    return leggiDati(fn, args).then(x => {
+      if (x) { avvisoOffline(true); return x.r; }
+      throw (errore && !senzaRete()) ? errore : new Error(MSG_NON_SALVATI);
+    });
+  }
+  // cancella dati e immagini salvati ("Scollega"): dopo le scritture gia' in fila
+  function cancellaSalvati() {
+    epoca++;
+    codaImg.length = 0; visteImg.clear();
+    if (!conCache) return Promise.resolve();
+    codaDati = codaDati.then(() => Promise.all([caches.delete(CACHE_DATI), caches.delete(CACHE_IMG)]))
+      .catch(e => console.warn('Dati salvati non cancellati:', e));
+    return codaDati;
+  }
+
+  // Avviso discreto in basso, non blocca i tocchi. Regione live gia' presente e vuota: il testo arriva dopo,
+  // cosi' i lettori di schermo lo annunciano. Sparisce alla prima chiamata riuscita in rete.
+  // Il testo dipende da navigator.onLine e si aggiorna agli eventi online/offline.
+  const STILE_AVVISO = '#ba-offline{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;max-width:calc(100% - 24px);padding:6px 12px;border:2px solid var(--wood,#c2410c);border-radius:4px;background:var(--card,#fff);color:var(--ink,#1a1410);font-weight:600;font-size:.9rem;line-height:1.3;text-align:center;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.15)}'
+    + '#ba-offline:empty{padding:0;border:0;box-shadow:none}';
+  let inSalvati = false, avviso = null;
+  function avvisoOffline(si) {
+    inSalvati = si;
+    disegnaAvviso();
+  }
+  function disegnaAvviso() {
+    if (!avviso) {
+      if (!inSalvati) return;
+      if (!document.body) { document.addEventListener('DOMContentLoaded', disegnaAvviso, { once: true }); return; }
+      if (!document.getElementById('ba-offline-stile')) { const s = el('style', { id: 'ba-offline-stile' }); s.textContent = STILE_AVVISO; document.head.appendChild(s); }
+      avviso = el('div', { id: 'ba-offline', role: 'status', 'aria-live': 'polite' });
+      document.body.appendChild(avviso);
+      setTimeout(disegnaAvviso, 100);
+      return;
+    }
+    const t = inSalvati ? (senzaRete() ? MSG_AVVISO : MSG_AVVISO_SERVER) : '';
+    if (avviso.textContent !== t) avviso.textContent = t;   // stesso testo: non si riscrive (niente annunci ripetuti)
+  }
+  window.addEventListener('online', () => { if (avviso) disegnaAvviso(); });
+  window.addEventListener('offline', () => { if (avviso) disegnaAvviso(); });
+
+  // Precaricamento delle immagini statiche (campo Immagine e immagini delle variabili: img, dimg) dopo una
+  // lista arrivata dalla rete: miniatura da 1000 (thumb() predefinito di Index.html), 3 alla volta, qualche
+  // secondo dopo e a pagina ferma. La richiesta passa dal service worker, che la salva in CACHE_IMG.
+  // GIF, video e file JSON dei diagrammi no: le GIF si salvano solo quando si guardano.
+  const RE_ID = /[-\w]{25,}/;   // come thumb() in Index.html
+  const codaImg = [], visteImg = new Set();
+  let attiviImg = 0;
+  function idImmagini(lista) {
+    const ids = new Set();
+    const metti = v => { const m = String(v == null ? '' : v).match(RE_ID); if (m) ids.add(m[0]); };
+    (Array.isArray(lista) ? lista : []).forEach(d => {
+      if (!d || typeof d !== 'object') return;
+      String(d['Immagine'] == null ? '' : d['Immagine']).split(/\s+/).forEach(metti);
+      let vv = d['Variabili'];
+      if (typeof vv === 'string') { try { vv = JSON.parse(vv || '[]'); } catch (e) { vv = []; } }
+      if (Array.isArray(vv)) vv.forEach(v => { if (v && typeof v === 'object') [].concat(v.img || [], v.dimg || []).forEach(metti); });
+    });
+    return [...ids];
+  }
+  function programmaPrecarico(lista, ep) {
+    if (!conCache || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;   // senza service worker non si salverebbe
+    const ids = idImmagini(lista).filter(id => !visteImg.has(id));
+    if (!ids.length) return;
+    ids.forEach(id => visteImg.add(id));
+    setTimeout(() => {
+      if (ep !== epoca) return;
+      codaImg.push(...ids);
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(avantiImg, { timeout: 10000 }); else avantiImg();
+    }, 3000);
+  }
+  function avantiImg() {
+    while (attiviImg < 3 && codaImg.length) {
+      if (senzaRete()) { codaImg.splice(0).forEach(id => visteImg.delete(id)); return; }   // si riprova alla prossima lista
+      const id = codaImg.shift(), u = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1000';
+      attiviImg++;
+      caches.open(CACHE_IMG).then(c => c.match(u))
+        .then(m => m || fetch(u, { mode: 'no-cors', credentials: 'include' }))
+        .catch(() => { visteImg.delete(id); })
+        .finally(() => { attiviImg--; avantiImg(); });
+    }
+  }
+
   // Finche' la chiave non e' confermata da una risposta del ponte, parte una chiamata alla volta:
   // con una chiave revocata si consuma un solo tentativo (il ponte blocca tutto dopo 10 chiavi sbagliate).
   let verificata = false, inProva = null;
   function chiama(fn, args) {
     if (fermo) return new Promise((ok, ko) => { sospese.push({ fn, args, ok, ko }); });
+    // senza rete non si aspetta il ponte (e non si consuma un tentativo di chiave)
+    if (senzaRete()) return LETTURE.has(fn) ? daSalvati(fn, args, null) : Promise.reject(new Error(SOLO_RETE.has(fn) ? MSG_SOLO_RETE : MSG_SCRITTURA));
     if (!verificata && inProva) { const dopo = () => chiama(fn, args); return inProva.then(dopo, dopo); }
+    const ep = epoca;
     const p = posta(fn, args, url, chiave).then(q => {
       const err = String(q.errore || 'Errore del server.');
       if (q.ok === true || !DA_COLLEGARE.has(err)) verificata = true;   // il ponte ha accettato la chiave
-      if (q.ok === true) return q.r;
+      if (q.ok === true) {
+        avvisoOffline(false);
+        if (LETTURE.has(fn) && ep === epoca) salvaDati(fn, args, q.r, ep);
+        if (fn === 'getExercises' && ep === epoca) programmaPrecarico(q.r, ep);
+        return q.r;
+      }
       if (DA_COLLEGARE.has(err)) {
         // chiave revocata o ponte senza chiave: si ferma tutto e si chiede il collegamento;
         // la chiamata resta in attesa e riparte con la chiave nuova (il ponte non ha eseguito nulla)
@@ -70,6 +202,10 @@
         return new Promise((ok, ko) => { sospese.push({ fn, args, ok, ko }); });
       }
       throw new Error(err);
+    }, e => {
+      // rete assente o server muto: per le letture la copia salvata, se c'e'
+      if (LETTURE.has(fn) && e && (e.message === MSG_RETE || e.message === MSG_TEMPO)) return daSalvati(fn, args, e);
+      throw e;
     });
     if (!verificata) { inProva = p; const fine = () => { if (inProva === p) inProva = null; }; p.then(fine, fine); }
     return p;
@@ -232,7 +368,9 @@
       togli(K_URL); togli(K_CHIAVE);
       url = null; chiave = null; fermo = true;
       iUrl.value = ''; iCh.value = '';
-      scrivi_msg('Indirizzo e chiave cancellati da questo dispositivo.', 'bp-ok');
+      avvisoOffline(false);
+      scrivi_msg('Cancellazione in corso…');
+      cancellaSalvati().then(() => scrivi_msg('Indirizzo, chiave, dati e immagini salvati cancellati da questo dispositivo.', 'bp-ok'));
     });
     iUrl.addEventListener('input', () => scrivi_msg(''));
     form.addEventListener('submit', ev => {
@@ -261,11 +399,15 @@
     (iUrl.value ? iCh : iUrl).focus();
   }
 
-  // Svuota indirizzo e chiave di questo dispositivo e riapre la schermata di collegamento.
+  // Svuota indirizzo, chiave, dati e immagini salvati di questo dispositivo e riapre la schermata di collegamento.
   window.baScollega = function () {
     togli(K_URL); togli(K_CHIAVE);
-    location.reload();
+    url = null; chiave = null; fermo = true;   // nessuna chiamata nuova mentre si cancella
+    cancellaSalvati().then(() => location.reload());
   };
 
+  // Avvio senza collegamento (anche subito dopo "Scollega", che ricarica): seconda cancellazione di dati e
+  // immagini, per togliere cio' che il service worker potrebbe aver scritto mentre si cancellava.
+  if (fermo && conCache) Promise.all([caches.delete(CACHE_DATI), caches.delete(CACHE_IMG)]).catch(() => {});
   if (fermo) mostraCollegamento('');
 })();
