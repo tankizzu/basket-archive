@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 d3de3bbeebbe...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 d3f9a3bfdce3...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -3756,7 +3756,7 @@ function newForm(ed, draft, kind0) {
     const clearDiag = () => { v.dimg.forEach(u => v.keep.delete(u)); v.dimg = []; for (let j = v.pending.length - 1; j >= 0; j--) if (v.pending[j].diag) v.pending.splice(j, 1); };
     const dr = h('button', { type: 'button', class: 'dbtn' }, (v.dg.json || v.dg.id) ? 'Modifica la variabile' : 'Disegna la variabile');
     dr.onclick = async () => {
-      const stt = snapState();
+      const stt = snapState(); stt.varAt = i;   // al ritorno (salvando o annullando) la pagina scorre fino a questa variabile
       const freed = () => v.dimg.filter(u => v.keep.has(u)).length + v.pending.filter(p => p.diag).length;
       const done = json => { v.dg.json = json; v.dg.dirty = !!json; if (!json) v.dg.id = ''; stt.notice = json ? '' : 'Il diagramma è molto grande: è stato aggiunto, ma non potrai riaprirlo per modificarlo.'; newForm(ed, stt); };
       const go = load => openCreator({ load, back: () => newForm(ed, stt), backLabel: '← Dati ' + K.noun, to: 'alla variabile', room: () => MAXI - (vtotal() - freed()),
@@ -3813,6 +3813,12 @@ function newForm(ed, draft, kind0) {
   };
   const fromPick = !ed && kind === 'esercizi' && PICKRET;
   show(fromPick ? h('button', { class: 'back', onclick: () => PICKRET.cancel() }, '\u2190 Torna alla scelta degli esercizi') : back(), h('h2', {}, (ed ? 'Modifica ' : 'Nuovo ') + K.noun), fromPick ? h('p', { class: 'msg' }, 'Dopo il salvataggio torni alla scelta degli esercizi, con questo gi\u00e0 selezionato.') : '', h('form', { onsubmit: e => e.preventDefault() }, ctl, out, btn));
+  if (draft && draft.varAt != null) {   // ritorno dal disegno di una variabile: la pagina riparte da quella variabile, non dall inizio
+    const vc = app.querySelectorAll('.varcard')[draft.varAt]; draft.varAt = null;
+    const vm = vc && vc.querySelector(':scope > small');
+    if (vm && out.textContent) vm.textContent = out.textContent;   // l avviso in fondo al modulo non si vedrebbe: si ripete nella scheda della variabile
+    if (vc) window.scrollTo(0, Math.max(0, vc.getBoundingClientRect().top + window.scrollY - 12));
+  }
 }
 
 /* =====================================================================
