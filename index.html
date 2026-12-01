@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 46c1c9f7128c...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 a8b02b7a0f16...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -169,6 +169,8 @@ dialog .simrow img,.simrow .simimg{width:84px;height:63px;flex:none;margin:0;max
 textarea.grow{resize:vertical;min-height:4.5em;overflow:hidden}
 .taex{display:grid;gap:6px;padding:8px 10px;border:2px dashed var(--line);border-radius:4px}.taex h4{margin:0;font-size:1rem}
 .tvars{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.9rem}.tvars>span{font-weight:600}.tvars label{display:flex;gap:6px;align-items:center;font-weight:400}.tvars input[type=checkbox]{width:auto}
+.tvars input[type=radio]{width:auto}.tvpick{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:2px 0 6px 24px}.tvmode{display:flex;flex-wrap:wrap;gap:4px 14px}
+.tvimgs{display:flex;flex-wrap:wrap;gap:6px}.tvimgs label{flex-direction:column;gap:2px}.tvimgs img{width:72px;height:54px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}
 .dbtn-s{padding:7px 12px;font-size:.9rem;justify-self:start;border-color:var(--ok);color:var(--ok)}
 .svsw{display:flex;gap:12px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--card)}
 .svsw .sw{flex:none;position:relative;width:46px;height:26px;padding:0;border:0;border-radius:13px;background:var(--line);cursor:pointer;transition:background .2s}
@@ -249,6 +251,8 @@ dialog.small{max-width:360px}
   .s-att{margin-top:3mm}.s-att .s-top{margin-bottom:2mm}.s-att h3,.s-fine h3{margin:0;font-size:12pt}
   .s-att .s-box{border-color:#27ae60}.s-fine .s-box{border-color:#b9772f}
   .s-fine .s-left{width:40mm}.s-box span{white-space:nowrap}.s-fine .s-txt{height:auto}.s-fine h3{margin-bottom:2mm}
+  .s-band{position:absolute;left:8mm;right:8mm;bottom:2.5mm;box-sizing:border-box;border-top:.3mm solid #9aa5b1;padding-top:1.2mm;display:grid;grid-template-columns:24mm minmax(0,1fr);gap:3mm;overflow:hidden}
+  .s-bl{display:flex;flex-direction:column;align-items:flex-start;gap:1mm}.s-band .s-box{gap:0;height:7mm;padding:0 1mm;border-color:#b9772f}.s-band .s-box b{font-size:12pt}
 }
 @media (max-width:560px){main .zoom{bottom:40px}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:10px 16px;border-radius:4px;background:var(--ink);color:var(--paper);box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -3980,7 +3984,9 @@ const exTitle = (it, e, all) => { if (!isVarIt(it)) return e ? title(e) : (it.ti
 // svolgimento di partenza della voce: quello dell esercizio, o quello della variabile per una voce variabile
 const exOrig = (it, e, all) => { if (!e) return ''; if (!isVarIt(it)) return String(e['Svolgimento'] || ''); const f = varOf(it, e, all); return f ? String(f.v.testo || '') : ''; };
 const exSvo = (it, e, all) => it.testo || exOrig(it, e, all);
-const exImgs = (it, e, all) => { if (!isVarIt(it)) return e ? imgTokens(e['Immagine']) : (it.img ? [it.img] : []); const f = varOf(it, e, all); return f ? varImgs(f.v) : (it.img ? [it.img] : []); };
+// immagini scelte di una variabile: s = indici in varImgs; s assente = tutte (allenamenti salvati prima della scelta)
+const selImgs = (im, s) => Array.isArray(s) ? im.filter((u, j) => s.indexOf(j) >= 0) : im;
+const exImgs = (it, e, all) => { if (!isVarIt(it)) return e ? imgTokens(e['Immagine']) : (it.img ? [it.img] : []); const f = varOf(it, e, all); return f ? selImgs(varImgs(f.v), it.s) : (it.img ? [it.img] : []); };
 // Variabili solo scritta scelte per una voce: it.vt = [nome, o '#'+indice se senza nome]. Vanno nel titolo della riga del loro esercizio:
 // nella parte centrale solo quelle senza immagini (le altre sono voci), nella attivazione tutte (att = true). Quelle non piu nell esercizio non si mostrano
 const vtKey = (v, i) => String(v.nome || '').trim() || '#' + i;
@@ -3989,6 +3995,13 @@ const vtText = (v, att) => !!att || !varImgs(v).length;
 const vtAll = (e, att) => parseVars(e['Variabili']).map((v, i) => vtText(v, att) ? vtKey(v, i) : '').filter(Boolean);
 // all = voci centrali: le variabili si mostrano solo sulla prima copia dell esercizio
 const vtNote = (it, e, att, all) => { if (!e || isVarIt(it) || !Array.isArray(it.vt)) return ''; if (all && all.find(o => !isVarIt(o) && exOf(o.id) === e) !== it) return ''; const n = parseVars(e['Variabili']).map((v, i) => vtText(v, att) && it.vt.indexOf(vtKey(v, i)) >= 0 ? vtName(v, i) : '').filter(Boolean); return n.length ? ' · ' + (n.length === 1 ? 'Variabile: ' : 'Variabili: ') + n.join(', ') : ''; };
+// Variabili con immagini stampate nella striscia del loro esercizio: it.vin = [{ k: vtKey, s: [indici immagini] }] sulla prima copia dell esercizio
+const vinOf = (it, k) => (Array.isArray(it.vin) ? it.vin : []).find(x => x && x.k === k) || null;
+const firstCopy = (it, e, all) => !all || all.find(o => !isVarIt(o) && exOf(o.id) === e) === it;
+const vinVars = (it, e, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const x = !vtText(v, false) && vinOf(it, vtKey(v, i)); return x ? { v, i, imgs: selImgs(varImgs(v), x.s) } : null; }).filter(Boolean); };
+const stripImgs = (it, e, all) => exImgs(it, e, all).concat(...vinVars(it, e, all).map(x => x.imgs));   // immagini della striscia: esercizio, poi variabili interne
+// Variabili da scrivere sotto lo svolgimento: [nome, testo]. Solo scritta scelte in it.vt e, fuori dalla attivazione, quelle interne (it.vin)
+const varNotes = (it, e, att, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const k = vtKey(v, i), on = vtText(v, att) ? Array.isArray(it.vt) && it.vt.indexOf(k) >= 0 : !att && !!vinOf(it, k); return on ? [vtName(v, i), String(v.testo || '').trim()] : null; }).filter(Boolean); };
 // Orario: con l'ora d'inizio (solo in stampa) si vedono gli orari veri, altrimenti i minuti dall'inizio
 const tLabel = (t, s0) => s0 == null ? t + '′' : m2hm(s0 + t);
 
@@ -4078,16 +4091,18 @@ async function newTraining(ed, draft) {
     const i = h(type === 'area' ? 'textarea' : 'input', type === 'area' ? { rows: '2' } : { type: type === 'number' ? 'number' : 'text', min: type === 'number' ? '0' : null, step: type === 'number' ? '5' : null, list: k === 'Età/Categoria' ? 'tcat' : null });
     i.value = String(vals[k] == null ? '' : vals[k]);
     get[k] = () => i.value;
-    if (type === 'number') i.addEventListener('input', () => drawSum());
+    i.addEventListener('input', () => drawSum(true));   // anche titolo e categoria: cambiano lo spazio della attivazione nel foglio
     ctl.push(h('label', {}, lab, i));
   });
   const collect = () => { const d = {}; Object.keys(get).forEach(k => d[k] = get[k]()); return d; };
-  const list = h('div', { class: 'tlist' }), sum = h('p', { class: 'tsum' });
+  const list = h('div', { class: 'tlist' }), sum = h('p', { class: 'tsum' }), fog = h('p', { class: 'tsum' }), fogw = h('div', { class: 'tfogw' });
+  let fitT = 0;   // timer degli avvisi del foglio (vedi drawSum)
   const moveIt = (i, j) => { if (j < 0 || j >= prog.items.length) return; const t = prog.items[i]; prog.items[i] = prog.items[j]; prog.items[j] = t; drawList(); };
   const timeCol = (t0, min) => h('div', { class: 'tcol' }, h('b', {}, tLabel(t0, null)), h('small', {}, 'dura ' + (+min || 0) + '′'));
   // Caselle delle variabili sotto un esercizio (i = posizione della voce). Con immagini: spuntata se la voce variabile esiste in qualsiasi posizione;
   // spuntando si inserisce subito dopo l esercizio, nell ordine delle variabili. Solo scritta (e tutte nella attivazione, att = true): nome in it.vt
   const vtSet = (it, k, on) => { const a = (Array.isArray(it.vt) ? it.vt : []).filter(x => x !== k); if (on) a.push(k); it.vt = a; };
+  let rn = 0;   // nomi dei gruppi di scelta delle variabili (uno nuovo a ogni disegno)
   const varBox = (it, e, i, att) => {
     const vs = e && !isVarIt(it) ? parseVars(e['Variabili']) : [];
     if (!vs.length) return '';
@@ -4096,26 +4111,51 @@ async function newTraining(ed, draft) {
     const blk = att ? [] : prog.items.slice(i + 1, j);   // voci variabile di questo esercizio subito dopo (dove si inserisce)
     const atV = k => att ? -1 : prog.items.findIndex(o => isVarIt(o) && exOf(o.id) === e && (f => f && f.i === k)(varOf(o, e, prog.items)));   // voce variabile in qualsiasi posizione, stessa regola del titolo
     const pos = o => { const n = o.var ? vs.findIndex(v => String(v.nome || '').trim() === o.var) : -1; return n >= 0 ? n : +o.vi || 0; };
+    // variabile con immagini: voce sua (it.var) oppure dentro la striscia dell esercizio (it.vin), mai entrambe
+    const vinSet = (key, x) => { const a = (Array.isArray(it.vin) ? it.vin : []).filter(y => y && y.k !== key); if (x) a.push(x); if (a.length) it.vin = a; else delete it.vin; };
+    const addV = (k, s) => { const x = varItems(e).find(y => y.vi === k), b = blk.findIndex(o => pos(o) > k); if (!x) return; if (Array.isArray(s)) x.s = s.slice(); prog.items.splice(b < 0 ? j : i + 1 + b, 0, x); };
+    const sOf = k => { const b = atV(k); return b >= 0 ? prog.items[b].s : (vinOf(it, vtKey(vs[k], k)) || {}).s; };
+    const sSet = (k, s) => { const b = atV(k), o = b >= 0 ? prog.items[b] : vinOf(it, vtKey(vs[k], k)); if (!o) return; if (s) o.s = s; else delete o.s; };
+    const pick = (v, k) => {   // dove stampare la variabile e quali immagini (tutte spuntate = s assente)
+      const key = vtKey(v, k), inl = atV(k) < 0, nm = 'tvm' + (rn++), im = varImgs(v), s = sOf(k);
+      const mode = (val, lab) => {
+        const r = h('input', { type: 'radio', name: nm, value: val }); r.checked = (val === 'in') === inl;
+        r.addEventListener('change', () => {
+          if (!r.checked) return;
+          const cur = sOf(k);
+          if (val === 'in') { const b = atV(k); if (b >= 0) prog.items.splice(b, 1); vinSet(key, Array.isArray(cur) ? { k: key, s: cur.slice() } : { k: key }); }
+          else { vinSet(key, null); addV(k, cur); }
+          drawList();
+        });
+        return h('label', {}, r, lab);
+      };
+      const imgs = im.map((u, n) => {
+        const c = h('input', { type: 'checkbox', 'aria-label': 'Stampa immagine ' + (n + 1) + ' di ' + vtName(v, k) }); c.checked = !Array.isArray(s) || s.indexOf(n) >= 0;
+        c.addEventListener('change', () => { const cur = sOf(k), a = (Array.isArray(cur) ? cur : im.map((x, y) => y)).filter(y => y !== n); if (c.checked) a.push(n); a.sort((x, y) => x - y); sSet(k, a.length === im.length ? null : a); drawList(); });
+        return h('label', {}, c, h('img', { src: thumb(u, 200), alt: '' }));
+      });
+      return h('div', { class: 'tvpick', role: 'group', 'aria-label': 'Stampa di ' + vtName(v, k) }, h('div', { class: 'tvmode' }, mode('in', 'Nella striscia dell’esercizio'), mode('sua', 'Striscia sua')), h('div', { class: 'tvimgs' }, imgs));
+    };
     return h('div', { class: 'tvars' }, h('span', {}, 'Variabili:'), vs.map((v, k) => {
       const txt = vtText(v, att), cb = h('input', { type: 'checkbox' });
-      cb.checked = txt ? Array.isArray(it.vt) && it.vt.indexOf(vtKey(v, k)) >= 0 : atV(k) >= 0;
+      cb.checked = txt ? Array.isArray(it.vt) && it.vt.indexOf(vtKey(v, k)) >= 0 : atV(k) >= 0 || !!vinOf(it, vtKey(v, k));
       cb.addEventListener('change', () => {
-        if (txt) { vtSet(it, vtKey(v, k), cb.checked); return; }
-        if (cb.checked) { const x = varItems(e).find(y => y.vi === k), b = blk.findIndex(o => pos(o) > k); if (x) prog.items.splice(b < 0 ? j : i + 1 + b, 0, x); }
-        else { const b = atV(k); if (b >= 0) prog.items.splice(b, 1); }
+        if (txt) { vtSet(it, vtKey(v, k), cb.checked); drawSum(); return; }
+        if (cb.checked) addV(k);
+        else { const b = atV(k); if (b >= 0) prog.items.splice(b, 1); vinSet(vtKey(v, k), null); }
         drawList();
       });
-      return h('label', {}, cb, vtName(v, k), att ? '' : h('small', {}, txt ? 'solo scritta' : 'immagini'));
+      return [h('label', {}, cb, vtName(v, k), att ? '' : h('small', {}, txt ? 'solo scritta' : 'immagini')), !att && !txt && cb.checked ? pick(v, k) : ''];
     }));
   };
   function drawList() {
     const amin = h('input', { type: 'number', min: '0', step: '5', value: String(prog.inizio.min || 0), 'aria-label': 'Minuti di attivazione', class: 'tmin' });
     amin.addEventListener('input', () => { prog.inizio.min = Math.max(0, Math.round(+amin.value || 0)); drawTimes(); });
-    const atxt = growArea(prog.inizio.testo, 'Riscaldamento, mobilità, andature…', 'Attività di attivazione', v => { prog.inizio.testo = v; });
+    const atxt = growArea(prog.inizio.testo, 'Riscaldamento, mobilità, andature…', 'Attività di attivazione', v => { prog.inizio.testo = v; drawSum(true); });
     const aex = prog.inizio.ex, moveA = (i, j) => { if (j < 0 || j >= aex.length) return; const x = aex[i]; aex[i] = aex[j]; aex[j] = x; drawList(); };
     const arows = aex.map((it, i) => {
       const e = exOf(it.id), orig = e ? String(e['Svolgimento'] || '') : '', img = e ? imgTokens(e['Immagine'])[0] : it.img;
-      const ta = growArea(it.testo || orig, '', 'Svolgimento per questo allenamento', v => { it.testo = v === orig ? '' : v; });
+      const ta = growArea(it.testo || orig, '', 'Svolgimento per questo allenamento', v => { it.testo = v === orig ? '' : v; drawSum(true); });
       return h('div', { class: 'taex' },
         h('div', { class: 'thead' }, img ? h('img', { src: thumb(img, 300), alt: '' }) : '', h('div', {}, h('b', {}, exTitle(it, e)), e ? '' : h('small', { class: 'hint' }, ' (non più nell’archivio)'))),
         varBox(it, e, i, true),
@@ -4150,7 +4190,7 @@ async function newTraining(ed, draft) {
     });
     const fmin = h('input', { type: 'number', min: '0', step: '5', value: String(prog.fine.min || 0), 'aria-label': 'Minuti di fine allenamento', class: 'tmin' });
     fmin.addEventListener('input', () => { prog.fine.min = Math.max(0, Math.round(+fmin.value || 0)); drawTimes(); });
-    const ftxt = growArea(prog.fine.testo, 'Partita, giochi, defaticamento… (Invio per andare a capo)', 'Attività di fine allenamento', v => { prog.fine.testo = v; });
+    const ftxt = growArea(prog.fine.testo, 'Partita, giochi, defaticamento… (Invio per andare a capo)', 'Attività di fine allenamento', v => { prog.fine.testo = v; drawSum(true); });
     const fine = h('div', { class: 'trow2 tfine' }, timeCol(t, prog.fine.min), h('div', { class: 'tbody' }, h('div', { class: 'thead' }, h('div', {}, h('b', {}, 'Fine allenamento')), h('label', { class: 'tminl' }, 'Minuti', fmin)), ftxt));
     list.replaceChildren(att, ...(rows.length ? rows : [h('p', { class: 'msg' }, 'Nessun esercizio: aggiungili dall’archivio.')]), fine);
     drawSum();
@@ -4164,13 +4204,24 @@ async function newTraining(ed, draft) {
     });
     drawSum();
   }
-  function drawSum() {
+  function drawSum(typing) {
     const tot = progMin(prog), dur = +get['Durata']() || 0;
     sum.className = 'tsum' + (dur && tot > dur ? ' over' : '');
     sum.textContent = 'Totale: ' + tot + ' minuti' + (dur ? (tot > dur ? ' · ' + (tot - dur) + ' minuti oltre la durata prevista (' + dur + ')' : ' · ' + (dur - tot) + ' minuti liberi su ' + dur) : '');
+    // foglio stampato: 1 striscia per titolo e attivazione, 1 per ogni voce; oltre 8 solo avviso, la stampa resta possibile
+    const n = 1 + prog.items.length, pg = Math.ceil(n / 4);
+    fog.className = 'tsum' + (n > 8 ? ' over' : '');
+    fog.textContent = 'Foglio: ' + n + (n === 1 ? ' striscia' : ' strisce') + ' su 8 (' + pg + (pg === 1 ? ' pagina' : ' pagine') + ')' + (n > 8 ? ': oltre le 2 pagine' : '');
+    // avvisi del foglio (misure del testo): subito per i clic, 250 ms dopo l ultimo tasto mentre si scrive (typing = true)
+    const fit = () => { let w = []; try { w = sheetWarn(trainData(Object.assign(collect(), { Programma: progJson() }), null)); } catch (e) { w = []; }
+      fogw.replaceChildren(...w.map(x => h('p', { class: 'msg err' }, x))); };
+    clearTimeout(fitT);
+    if (typing) fitT = setTimeout(fit, 250); else fit();
   }
-  const vtJson = it => Array.isArray(it.vt) && it.vt.length ? { vt: it.vt.slice() } : {};
-  const progJson = () => JSON.stringify({ inizio: { min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? { var: it.var, vi: +it.vi || 0 } : vtJson(it))), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
+  const vtJson = it => Object.assign(Array.isArray(it.vt) && it.vt.length ? { vt: it.vt.slice() } : {},
+    Array.isArray(it.vin) && it.vin.length ? { vin: it.vin.map(x => Array.isArray(x.s) ? { k: x.k, s: x.s.slice() } : { k: x.k }) } : {});   // vin solo sulle voci centrali (in attivazione non si crea)
+  const sJson = it => Array.isArray(it.s) ? { s: it.s.slice() } : {};   // immagini scelte di una voce variabile
+  const progJson = () => JSON.stringify({ inizio: { min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it))), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
   const addB = h('button', { type: 'button', class: 'dbtn' }, '+ Aggiungi esercizi dall’archivio');
   function pickFor(add) {   // scelta dall'archivio esercizi; poi si torna al modulo con gli esercizi aggiunti
     const stt = { vals: collect(), prog };
@@ -4223,7 +4274,7 @@ async function newTraining(ed, draft) {
   const cats = h('datalist', { id: 'tcat' }, OPT['Età/Categoria'].map(x => h('option', { value: x })));
   show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'),
     h('form', { onsubmit: e => e.preventDefault() }, h('div', { class: 'actions' }, topSave(btn, out)), ctl, cats,
-      h('div', { class: 'fld' }, h('span', {}, 'Esercizi'), h('small', {}, 'A sinistra i minuti dall’inizio dell’allenamento. Gli orari veri si calcolano quando stampi, dall’ora d’inizio.'), addB, list, sum),
+      h('div', { class: 'fld' }, h('span', {}, 'Esercizi'), h('small', {}, 'A sinistra i minuti dall’inizio dell’allenamento. Gli orari veri si calcolano quando stampi, dall’ora d’inizio.'), addB, list, sum, fog, fogw),
       out, h('div', { class: 'actions' }, btn, printB, dlB)));
   drawList();
 }
@@ -4242,12 +4293,14 @@ function trainData(d, sess) {
   const meta = (sess ? [['Data', dayIt(sess.day)], ['Luogo', sess.place], ['Orario', s0 == null ? '' : m2hm(s0) + ' – ' + m2hm(s0 + tot)]] : [])
     .concat([['Durata', tot + ' minuti'], ['Categoria', d['Età/Categoria']]]).filter(x => x[1]);
   const span = (a, m) => s0 == null ? 'dal ' + a + '′' : m2hm(s0 + a) + ' – ' + m2hm(s0 + a + m);
-  const ax = attEx(p).map(it => { const e = exOf(it.id); return { title: exTitle(it, e) + vtNote(it, e, true), svo: exSvo(it, e) }; });
+  // attivazione: nel titolo solo i nomi delle variabili senza testo; quelle con testo vanno sotto (nome in grassetto e testo)
+  const ax = attEx(p).map(it => { const e = exOf(it.id), vn = varNotes(it, e, true), bare = vn.filter(n => !n[1]).map(n => n[0]);
+    return { title: exTitle(it, e) + (bare.length ? ' · ' + (bare.length === 1 ? 'Variabile: ' : 'Variabili: ') + bare.join(', ') : ''), svo: exSvo(it, e), vars: vn.filter(n => n[1]) }; });
   const inizio = (+p.inizio.min || p.inizio.testo || ax.length) ? { time: tLabel(0, s0), span: span(0, +p.inizio.min || 0), min: (+p.inizio.min || 0) + '′', title: 'Attivazione', svo: p.inizio.testo || '', ex: ax, imgs: [] } : null;
   t = +p.inizio.min || 0;
-  const items = p.items.map((it, i) => { const e = exOf(it.id), m = +it.min || 0, r = { num: i + 1, time: tLabel(t, s0), span: span(t, m), min: m + '′', title: exTitle(it, e, p.items) + vtNote(it, e, false, p.items), svo: exSvo(it, e, p.items), imgs: exImgs(it, e, p.items).slice(0, SHEET_MAXIMG) }; t += m; return r; });
+  const items = p.items.map((it, i) => { const e = exOf(it.id), m = +it.min || 0, im = stripImgs(it, e, p.items), r = { num: i + 1, time: tLabel(t, s0), span: span(t, m), min: m + '′', title: exTitle(it, e, p.items), svo: exSvo(it, e, p.items), vars: varNotes(it, e, false, p.items), imgs: im.slice(0, SHEET_MAXIMG), nimg: im.length }; t += m; return r; });
   const fine = (+p.fine.min || p.fine.testo) ? { time: tLabel(t, s0), span: span(t, +p.fine.min || 0), min: (+p.fine.min || 0) + '′', title: 'Fine allenamento', svo: p.fine.testo || '', imgs: [] } : null;
-  return { title: trainTitle(d), meta, inizio, items, fine };
+  return sheetFit({ title: trainTitle(d), meta, inizio, items, fine });
 }
 async function downloadTraining(d, sess) {
   toast('Preparo il PDF… (con molte immagini può servire qualche secondo)');
@@ -4467,7 +4520,7 @@ async function syncRun(chk, codeVal) {
 }
 // Impaginazione. o = { notice, sess (dati per la stampa), print (apre subito la stampa), back, backLabel }
 // FOGLIO STAMPATO "A FISARMONICA": A4 verticale diviso in 4 strisce uguali (1/4 di foglio ciascuna).
-// Striscia 1: titolo, dati, attivazione e fine allenamento. Poi un esercizio per striscia.
+// Striscia 1: titolo, dati e attivazione. Poi un esercizio per striscia; la fine allenamento e una fascia in fondo alla ultima.
 // Cosi' il foglio si piega a fisarmonica e si vede sempre un esercizio intero.
 // Immagini di un esercizio (massimo SHEET_MAXIMG): 1-2 grandi in fila; 3 e 5 = la prima grande e le altre piccole accanto;
 // 6, 7, 8 = tutte piccole su 2 righe; 4 = 2 x 2 grandi. A sinistra delle immagini una colonna di 12 mm con numero, minuti e orario, poi una linea.
@@ -4480,8 +4533,7 @@ const SVO_LINES = 13;   // righe di testo che entrano in una striscia (stima)
 // larghezza del testo: 194 mm utili meno colonna (12), spazio (3), immagini e spazio (4)
 const svoCpl = n => Math.floor((194 - 12 - 3 - 4 - imgWidth(n)) / 1.9);   // caratteri per riga (stima, 9pt)
 const svoLines = (t, n) => String(t || '').split('\n').reduce((k, l) => k + Math.max(1, Math.ceil(l.length / svoCpl(n))), 0);
-// Prima striscia: riquadro con i dati dell'allenamento e sotto l'attivazione per intero.
-// Ultima striscia: fine allenamento. Se il loro testo e' lungo occupano 2 o piu' strisce (mai tagliato).
+// Stime e misure del testo (txtLines, extra, attText): non piu usate per le dimensioni dei blocchi, vedi sheetFit qui sotto.
 const STRIP_LINES = 15, ATT_LINES = 8, FINE_LINES = 13;   // righe di testo per striscia (stima)
 function txtLines(t, wmm) {   // righe reali che il testo occupa a quella larghezza (misurate con lo stesso carattere della stampa)
   if (!t) return 0;
@@ -4490,8 +4542,48 @@ function txtLines(t, wmm) {   // righe reali che il testo occupa a quella larghe
 }
 const extra = (lines, first) => Math.max(0, Math.ceil((lines - first) / STRIP_LINES));
 const attText = b => [b.svo].concat((b.ex || []).map(x => x.title + '\n' + x.svo)).filter(Boolean).join('\n\n');   // testo dell'attivazione per misurarlo
-const sheetSizes = td => [Math.min(4, 1 + (td.inizio ? extra(txtLines(attText(td.inizio), 194), ATT_LINES) : 0))]
-  .concat(td.items.map(() => 1), td.fine ? [Math.min(4, 1 + extra(txtLines(td.fine.svo, 149), FINE_LINES))] : []);
+// FOGLIO PIU CORTO: la attivazione sta sempre nella prima striscia, la fine allenamento e una fascia bassa (massimo 16 mm)
+// in fondo alla ultima striscia (alla prima se non ci sono esercizi). Se il testo non entra il carattere scende da 9 a 6,5 pt;
+// se non basta resta 6,5 pt e il modulo e la pagina di stampa avvisano. Il PDF usa le stesse misure (attPt, finePt, fineMm, lastK).
+const PT_MAX = 9, PT_MIN = 6.5, FINE_MM = 16, FINE_TXT = 167;   // FINE_TXT: 194 mm meno colonna dei minuti (24) e spazio (3)
+const OFFS = 'position:absolute;visibility:hidden;left:-9999px;top:0;margin:0;font-family:Inter,Arial,sans-serif;';
+const pSt = f => 'margin:0;font-size:' + f + 'pt;line-height:1.3;white-space:pre-wrap';
+const h4St = f => 'margin:0 0 .5mm;font-size:' + (f + 1) + 'pt;line-height:1.25';
+function mmOf(el) { document.body.append(el); const v = el.offsetHeight * 25.4 / 96; el.remove(); return v; }   // altezza reale in mm
+const notesP = (vars, f) => (vars || []).map(n => h('p', { style: pSt(f) }, h('b', {}, n[0]), n[1] ? ' ' + n[1] : ''));   // variabili: nome in grassetto e testo
+const attBody = (b, f) => [b.svo ? h('p', { style: pSt(f) }, b.svo) : '', (b.ex || []).map(x => h('div', { class: 's-aex', style: 'margin-top:2mm' }, h('h4', { style: h4St(f) }, x.title), x.svo ? h('p', { style: pSt(f) }, x.svo) : '', notesP(x.vars, f)))];
+const fineBody = (b, f) => h('p', { style: pSt(f) }, h('b', {}, b.title), b.svo ? ' ' + b.svo : '');
+function fitPt(make, maxMm) {   // carattere piu grande (da 9 a 6,5 pt, passi di 0,5) con cui il blocco entra in maxMm
+  for (let f = PT_MAX; f >= PT_MIN; f -= 0.5) { const mm = mmOf(make(f)); if (mm <= maxMm) return { pt: f, mm, ok: true }; }
+  return { pt: PT_MIN, mm: maxMm, ok: false };
+}
+function sheetFit(td) {
+  td.attPt = PT_MAX; td.attOk = true; td.finePt = PT_MAX; td.fineMm = 0; td.fineOk = true;
+  if (td.fine) {   // fascia: altezza del testo, almeno 11 mm (colonna dei minuti), piu 1,5 mm di linea e spazio sopra
+    const r = fitPt(f => h('div', { style: OFFS + 'width:' + FINE_TXT + 'mm' }, fineBody(td.fine, f)), FINE_MM - 1.5);
+    td.finePt = r.pt; td.fineOk = r.ok; td.fineMm = Math.round(Math.min(FINE_MM, Math.max(11, r.mm) + 1.5) * 10) / 10;
+  }
+  if (td.inizio) {   // spazio della attivazione: 64,25 mm utili meno riquadro dei dati, spazio (3), riga del titolo (9 + 2) e 1,5 mm di margine
+    const props = mmOf(h('div', { style: OFFS + 'width:194mm;box-sizing:border-box;border:.4mm solid;padding:2.5mm 4mm' },
+      h('h2', { style: 'margin:0 0 1.5mm;font-size:15pt;line-height:1.15;font-family:inherit;text-transform:none;letter-spacing:0' }, td.title),
+      h('ul', { style: 'list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5mm 6mm;font-size:9.5pt;line-height:1.4' }, td.meta.map(([k, v]) => h('li', {}, k + ': ', h('b', {}, v))), h('li', { style: 'margin-left:auto;font-size:7pt;align-self:flex-end' }, '© Ideato da Stefano Tanca'))));
+    const room = 64.25 - props - 3 - 11 - 1.5 - (td.fine && !td.items.length ? td.fineMm + 1 : 0);
+    const r = fitPt(f => h('div', { style: OFFS + 'width:194mm' }, attBody(td.inizio, f)), room);
+    td.attPt = r.pt; td.attOk = r.ok;
+  }
+  td.lastK = td.fine && td.items.length ? (69.25 - td.fineMm - 1) / 69.25 : 1;   // ultima striscia: esercizio rimpicciolito sopra la fascia
+  return td;
+}
+const sheetWarn = td => [].concat(td.attOk ? [] : ['Attivazione troppo lunga per il primo quarto: accorciala.'],
+  td.fineOk ? [] : ['Fine allenamento troppo lunga per la fascia in fondo al foglio: accorciala.'],
+  td.items.filter(it => it.nimg > SHEET_MAXIMG).map(it => 'Esercizio ' + it.num + ': ' + it.nimg + ' immagini, si stampano solo le prime ' + SHEET_MAXIMG + '.'));
+// griglia delle immagini rimpicciolita (k minore di 1) nella ultima striscia: stesse misure della stampa moltiplicate per k
+const imgGrid = (n, k) => { const m = v => (v * k).toFixed(2) + 'mm', l = imgLayout(n);
+  return l === 'big' ? 'grid-template-columns:repeat(var(--c),' + m(56) + ');grid-template-rows:' + m(53)
+    : l === 'mix' ? 'grid-template-columns:' + m(56) + ' repeat(var(--c),' + m(27) + ');grid-template-rows:' + m(25.5) + ' ' + m(25.5)
+    : l === 'g4' ? 'grid-template-columns:repeat(2,' + m(38) + ');grid-template-rows:repeat(2,' + m(34.4) + ')'
+    : 'grid-template-columns:repeat(var(--c),' + m(27) + ');grid-template-rows:' + m(25.5) + ' ' + m(25.5); };
+const sheetSizes = td => [1].concat(td.items.map(() => 1));   // ogni blocco occupa 1 striscia (la fine allenamento non ha striscia sua)
 function sheetFlow(sizes) {   // posizione delle strisce nei fogli: un blocco che non entra nel foglio passa al successivo
   let q = 0;
   const ends = sizes.map(k => { if (q % 4 && q % 4 + k > 4) q += 4 - q % 4; q += k; return q % 4 === 0; });
@@ -4502,23 +4594,24 @@ function sheetView(td) {
   const sizes = sheetSizes(td), flow = sheetFlow(sizes);
   const cls = (c, i) => ({ class: 'strip ' + c + (flow.ends[i] ? ' s-end' : ''), style: sizes[i] > 1 ? 'height:calc(74.25mm * ' + sizes[i] + ')' : null });
   const box = b => h('div', { class: 's-box' }, h('b', {}, b.min), h('span', {}, b.span));
+  const band = b => h('div', { class: 's-band', style: 'height:' + (td.fineMm || FINE_MM) + 'mm' },   // fascia di fine allenamento in fondo alla striscia
+    h('div', { class: 's-bl' }, h('div', { class: 's-box' }, h('b', {}, b.min)), h('small', { class: 's-tm' }, b.span)), h('div', {}, fineBody(b, td.finePt || PT_MAX)));
   const head = h('section', cls('s-head', 0),
     h('div', { class: 's-props' }, h('h2', {}, td.title),
       h('ul', { class: 's-meta' }, td.meta.map(([k, v]) => h('li', {}, k + ': ', h('b', {}, v))), h('li', { class: 's-credit' }, '© Ideato da Stefano Tanca'))),
-    td.inizio ? h('div', { class: 's-att' }, h('div', { class: 's-top' }, box(td.inizio), h('h3', {}, td.inizio.title)), td.inizio.svo ? h('p', {}, td.inizio.svo) : '',
-      td.inizio.ex.map(x => h('div', { class: 's-aex' }, h('h4', {}, x.title), x.svo ? h('p', {}, x.svo) : ''))) : '');
-  const fine = td.fine ? h('section', cls('s-ex s-fine', sizes.length - 1),
-    h('div', { class: 's-left' }, h('div', { class: 's-top' }, box(td.fine))),
-    h('div', { class: 's-txt' }, h('h3', {}, td.fine.title), td.fine.svo ? h('p', {}, td.fine.svo) : '')) : '';
+    td.inizio ? h('div', { class: 's-att' }, h('div', { class: 's-top' }, box(td.inizio), h('h3', {}, td.inizio.title)), attBody(td.inizio, td.attPt || PT_MAX)) : '',
+    td.fine && !td.items.length ? band(td.fine) : '');
   // colonna a sinistra (s-col): numero, minuti e orario, poi la linea; a destra immagini e testo. Con 4 immagini (s-g4) i diagrammi sono grandi
-  const ex = td.items.map((it, i) => { const g4 = imgLayout(it.imgs.length) === 'g4';
+  // ultima striscia con la fascia di fine allenamento: colonna, immagini e testo alti 69,25 x lastK mm
+  const ex = td.items.map((it, i) => { const g4 = imgLayout(it.imgs.length) === 'g4', last = !!td.fine && i === td.items.length - 1, sk = last ? td.lastK || 1 : 1, hh = last ? 'height:' + (69.25 * sk).toFixed(2) + 'mm' : null;
     return h('section', cls('s-ex', i + 1),
-    h('div', { class: 's-col' }, h('b', { class: 's-num' }, String(it.num)), h('div', { class: 's-box' }, h('b', {}, it.min)), h('small', { class: 's-tm' }, it.span)),
-    h('div', { class: 's-left' },
-      it.imgs.length ? h('div', { class: 's-imgs s-' + imgLayout(it.imgs.length), style: '--c:' + imgCols(it.imgs.length) },
+    h('div', { class: 's-col', style: hh }, h('b', { class: 's-num' }, String(it.num)), h('div', { class: 's-box' }, h('b', {}, it.min)), h('small', { class: 's-tm' }, it.span)),
+    h('div', { class: 's-left', style: hh },
+      it.imgs.length ? h('div', { class: 's-imgs s-' + imgLayout(it.imgs.length), style: '--c:' + imgCols(it.imgs.length) + (last ? ';' + imgGrid(it.imgs.length, sk) : ''), 'data-k': last ? String(sk) : null },
         it.imgs.map((u, k) => h('figure', {}, h('img', { src: thumb(u, it.imgs.length > 2 && k && !g4 ? 500 : 900), alt: '', onload: imgLayout(it.imgs.length) === 'big' || (imgLayout(it.imgs.length) === 'mix' && !k) ? tallFig : null }), it.imgs.length > 1 ? h('figcaption', {}, String(k + 1)) : ''))) : ''),
-    h('div', { class: 's-txt' }, h('h3', {}, it.title), it.svo ? h('p', {}, it.svo) : '')); });
-  return h('div', { class: 'sheet', 'aria-hidden': 'true' }, head, ex, fine);
+    h('div', { class: 's-txt', style: hh }, h('h3', {}, it.title), it.svo ? h('p', {}, it.svo) : '', notesP(it.vars, PT_MAX)),
+    last ? band(td.fine) : ''); });
+  return h('div', { class: 'sheet', 'aria-hidden': 'true' }, head, ex);
 }
 // Immagine verticale (altezza almeno 1,3 volte la larghezza) nel layout big o prima del mix: il riquadro diventa alto
 // quanto la altezza utile della striscia (69,25 mm) e largo in proporzione; la colonna del testo si allarga da sola (auto).
@@ -4526,9 +4619,10 @@ function sheetView(td) {
 function tallFig(e) {
   const im = e.currentTarget, f = im.parentNode, g = f && f.parentNode;
   if (!g || !im.naturalWidth || im.naturalHeight < 1.3 * im.naturalWidth) return;
-  Object.assign(f.style, { boxSizing: 'border-box', width: (69.25 * im.naturalWidth / im.naturalHeight).toFixed(2) + 'mm', height: '69.25mm' });
-  const cols = [...g.children].map(x => x.style.width || '56mm');
-  g.style.gridTemplateColumns = g.classList.contains('s-mix') ? cols[0] + ' repeat(var(--c),27mm)' : cols.join(' ');
+  const k = +g.dataset.k || 1, H = 69.25 * k;   // k minore di 1 nella ultima striscia con la fascia di fine allenamento
+  Object.assign(f.style, { boxSizing: 'border-box', width: (H * im.naturalWidth / im.naturalHeight).toFixed(2) + 'mm', height: H.toFixed(2) + 'mm' });
+  const cols = [...g.children].map(x => x.style.width || (56 * k).toFixed(2) + 'mm');
+  g.style.gridTemplateColumns = g.classList.contains('s-mix') ? cols[0] + ' repeat(var(--c),' + (27 * k).toFixed(2) + 'mm)' : cols.join(' ');
 }
 function printWhenReady() {   // stampa quando le immagini del foglio sono caricate (al massimo dopo 5 secondi)
   const imgs = [...document.querySelectorAll('.sheet img')], t0 = Date.now();
@@ -4545,27 +4639,31 @@ async function trainView(d, o) {
   const meta = (sess ? [['Data', dayIt(sess.day)], ['Luogo', sess.place], ['Orario', s0 == null ? '' : m2hm(s0) + ' – ' + m2hm(s0 + tot)]] : [])
     .concat([['Durata', tot + ' minuti' + (+d['Durata'] && +d['Durata'] !== tot ? ' (prevista ' + d['Durata'] + ')' : '')], ['Categoria', d['Età/Categoria']]]).filter(x => x[1]);
   const aex = attEx(p).map(it => { const e = exOf(it.id), imgs = e ? imgTokens(e['Immagine']) : (it.img ? [it.img] : []), svo = exSvo(it, e);
-    return h('div', { class: 'taex' }, h('h4', {}, exTitle(it, e) + vtNote(it, e, true)),
+    const vn = varNotes(it, e, true), bare = vn.filter(n => !n[1]).map(n => n[0]);   // come in stampa: nel titolo solo le variabili senza testo
+    return h('div', { class: 'taex' }, h('h4', {}, exTitle(it, e) + (bare.length ? ' · ' + (bare.length === 1 ? 'Variabile: ' : 'Variabili: ') + bare.join(', ') : '')),
       imgs.length ? h('div', { class: 'timgs' }, imgs.slice(0, 6).map((u, k) => h('button', { type: 'button', class: 'gth', onclick: () => lightbox(imgs, k) }, h('img', { src: thumb(u, 600), alt: 'Diagramma' })))) : '',
-      svo ? h('p', { class: 'tsvo' }, svo) : ''); });
+      svo ? h('p', { class: 'tsvo' }, svo) : '', vn.filter(n => n[1]).map(n => h('p', { class: 'tsvo' }, h('b', {}, n[0]), ' ' + n[1]))); });
   const att = (+p.inizio.min || p.inizio.testo || aex.length) ? h('section', { class: 'trow2 tprint tfine tatt' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(0, s0)), h('small', {}, (+p.inizio.min || 0) + '′')),
     h('div', { class: 'tbody' }, h('h3', {}, 'Attivazione'), p.inizio.testo ? h('p', { class: 'tsvo' }, p.inizio.testo) : '', ...aex)) : '';
   t = +p.inizio.min || 0;
   const rows = p.items.map((it, i) => {
-    const e = exOf(it.id), imgs = exImgs(it, e, p.items), svo = exSvo(it, e, p.items);
+    const e = exOf(it.id), imgs = stripImgs(it, e, p.items), svo = exSvo(it, e, p.items);   // con le immagini delle variabili interne (it.vin)
     const row = h('section', { class: 'trow2 tprint' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, (+it.min || 0) + '′')),
-      h('div', { class: 'tbody' }, h('h3', {}, (i + 1) + '. ' + exTitle(it, e, p.items) + vtNote(it, e, false, p.items)),
+      h('div', { class: 'tbody' }, h('h3', {}, (i + 1) + '. ' + exTitle(it, e, p.items)),   // variabili sotto lo svolgimento, come in stampa
         imgs.length ? h('div', { class: 'timgs' }, imgs.slice(0, 6).map((u, k) => h('button', { type: 'button', class: 'gth', onclick: () => lightbox(imgs, k) }, h('img', { src: thumb(u, 600), alt: 'Diagramma' })))) : '',
-        svo ? h('p', { class: 'tsvo' }, svo) : ''));
+        svo ? h('p', { class: 'tsvo' }, svo) : '', varNotes(it, e, false, p.items).map(n => h('p', { class: 'tsvo' }, h('b', {}, n[0]), n[1] ? ' ' + n[1] : ''))));
     t += +it.min || 0;
     return row;
   });
   const fine = (+p.fine.min || p.fine.testo) ? h('section', { class: 'trow2 tprint tfine' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, (+p.fine.min || 0) + '′')),
     h('div', { class: 'tbody' }, h('h3', {}, 'Fine allenamento'), p.fine.testo ? h('p', { class: 'tsvo' }, p.fine.testo) : '')) : '';
   const reprint = () => askSession(s => trainView(d, Object.assign({}, o, { sess: s, print: true, notice: '' })));
-  const td = trainData(d, sess), pages = sheetPages(td), longs = td.items.filter(it => svoLines(it.svo, it.imgs.length) > SVO_LINES).map(it => it.num + '. ' + it.title);
-  const sheetNote = h('p', { class: 'msg noprint' }, 'Stampa a fisarmonica: 4 strisce per foglio A4, una per esercizio; attivazione e fine allenamento sono stampate per intero (' + pages + (pages === 1 ? ' foglio' : ' fogli') + ').',
-    pages > 2 ? h('b', {}, ' Più di 2 fogli: togli un esercizio o accorcia attivazione e fine allenamento per stare in 2.') : '',
+  const td = trainData(d, sess), pages = sheetPages(td), warn = sheetWarn(td);
+  const itTxt = it => [it.svo].concat(it.vars.map(n => n[0] + ' ' + n[1])).filter(Boolean).join('\n');   // svolgimento e variabili, come in stampa
+  const longs = td.items.filter((it, i) => svoLines(itTxt(it), it.imgs.length) > Math.floor(SVO_LINES * (i === td.items.length - 1 ? td.lastK : 1))).map(it => it.num + '. ' + it.title);
+  const sheetNote = h('p', { class: 'msg noprint' }, 'Stampa a fisarmonica: 4 strisce per foglio A4, nella prima titolo e attivazione, poi una per esercizio; la fine allenamento è una fascia in fondo all’ultima striscia (' + pages + (pages === 1 ? ' foglio' : ' fogli') + ').',
+    pages > 2 ? h('b', {}, ' Più di 2 fogli: togli qualche esercizio per stare in 2.') : '',
+    warn.length ? h('b', {}, ' ' + warn.join(' ')) : '',
     longs.length ? h('span', { class: 'hint' }, ' Svolgimento troppo lungo per la striscia, verrà tagliato: ' + longs.join(', ') + '. Accorcialo da Modifica (vale solo per questo allenamento).') : '');
   show(h('div', { class: 'noprint row2', style: 'justify-content:space-between;margin-bottom:12px' },
       h('button', { class: 'back', style: 'margin:0', onclick: o.back || (() => archive('allenamenti')) }, o.backLabel || '← Archivio allenamenti'),
