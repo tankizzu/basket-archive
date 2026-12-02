@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 29b065a9ecc7...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 f818c368d896...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -568,6 +568,26 @@ button:not(:disabled):active{opacity:.75}
 #crtip{position:fixed;left:0;top:0;z-index:2000;max-width:min(320px,calc(100vw - 8px));padding:4px 8px;border-radius:4px;background:var(--ink);color:var(--paper);font:600 12px/1.3 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
 #crtip[hidden]{display:none}
 #crtip:not([hidden]){animation:mvFade var(--motion-150) var(--ease-out)}
+/* Drawing tool: pulsanti dentro il messaggio (ANNULLA, RIPRENDI, IGNORA); il messaggio sul telefono si tocca solo quando li contiene */
+.cr.ph #msg.mon{pointer-events:auto}
+.cr #msg .mact{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-height:44px;min-width:48px;margin:-10px 0 -10px 8px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:var(--wood);font-family:var(--fcond);font-size:1.05rem;font-weight:800;letter-spacing:.05em;box-shadow:none}
+/* anello di aggancio e numero del frame: elementi della pagina sopra il canvas, quindi mai negli export */
+.cr .snapring{position:absolute;z-index:4;border:3px solid var(--wood);border-radius:50%;pointer-events:none;animation:crRing .25s ease-out forwards}
+@keyframes crRing{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
+.cr .frov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;white-space:nowrap;font-family:var(--fcond);font-weight:800;font-size:clamp(2rem,10vw,4.5rem);letter-spacing:.03em;color:rgba(19,32,44,.4);animation:crFr .8s ease-out forwards}
+@keyframes crFr{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+/* NUOVA GRAFICA DEL DRAWING TOOL (approvata il 2026-12-02): solo aspetto sullo schermo, nessun pulsante spostato; export e stampa invariati */
+.cr #cvwrap{outline:1px solid var(--line);border-radius:6px;box-shadow:0 0 0 6px var(--tag-p-bg),0 0 0 7px var(--line),0 8px 24px rgba(26,20,16,.12)}
+.cr #cvwrap canvas{border:0}
+@media (prefers-color-scheme:dark){.cr #cvwrap{box-shadow:0 0 0 6px var(--tag-p-bg),0 0 0 7px var(--line),0 8px 24px rgba(0,0,0,.5)}.cr #cvwrap canvas{filter:brightness(.88) sepia(.08)}}
+.cr.ph .stage::before{content:"";grid-column:1;grid-row:2/4;background:var(--tag-p-bg);border:1px solid var(--line);border-radius:8px;pointer-events:none}
+.cr.ph #cvwrap,.cr.ph #phsub{position:relative;z-index:1}
+.cr.ph #phsub{padding-left:6px}
+@media (max-height:500px){.cr.ph .stage::before{display:none}}
+.cr button[aria-pressed=true],.cr.ph #phmorebtn[aria-expanded=true],.cr .phtabs [aria-selected=true]{background:var(--tag-e-bg);color:var(--tag-e-fg);border-color:var(--wood);box-shadow:inset 0 -3px 0 var(--wood)}
+.cr.ph #phtools{box-shadow:inset 0 1px 0 var(--line)}
+.cr .col.l,.cr .col.r{background:var(--tag-p-bg);box-shadow:0 0 0 4px var(--tag-p-bg);border-radius:6px}
+.cr #bar #clr{margin-right:20px;background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1310,10 +1330,45 @@ function utxt(t, x, y) { if (!rot) { g.fillText(t, x, y); return; } g.save(); g.
 const px = m => M + m * S;
 const isP = it => it.t === 'att' || it.t === 'dif';
 const isMark = a => MARKS.includes(a.k);
-let sayT = 0;
-const say = t => { msgEl.textContent = t; if (host.classList.contains('ph')) { clearTimeout(sayT); sayT = setTimeout(() => { if (msgEl.textContent === t) msgEl.textContent = ''; }, 4000); } };
+let sayT = 0, actT = 0, actK = 0, dAsk = null, dT = 0, dLast = null, frT = 0, lastTap = null, tap2 = null;   // actK: 1 = ANNULLA nel messaggio, 2 = disegno ritrovato (dAsk)
+const DKEY = OPTS.draftKey ? 'bk_draft_' + OPTS.draftKey : '';   // copia di sicurezza del disegno: una chiave per contesto
+// mentre si chiede se riprendere il disegno ritrovato, gli altri messaggi non lo coprono
+const say = t => { if (dAsk) return; if (actK) actEnd(); msgEl.textContent = t; if (host.classList.contains('ph')) { clearTimeout(sayT); sayT = setTimeout(() => { if (msgEl.textContent === t) msgEl.textContent = ''; }, 4000); } };
 let tourOn = false, ghostP = false, ghostN = false, loop = false, spaceHeld = false;
 const busy = () => { if (play && play.rec) { say('Aspetta: sto creando il video o la GIF.'); return true; } return false; };
+// messaggio con pulsanti: ms = durata (0 = resta finche non si sceglie), k = tipo (actK)
+function sayAct(t, btns, ms, k) {
+  clearTimeout(sayT); clearTimeout(actT); actT = 0;
+  const sp = document.createElement('span'); sp.textContent = t;
+  msgEl.replaceChildren(sp, ...btns); msgEl.classList.add('mon'); actK = k;
+  if (ms) actT = setTimeout(actEnd, ms);
+}
+function actEnd() {
+  clearTimeout(actT); actT = 0; actK = 0;
+  msgEl.classList.remove('mon'); msgEl.querySelectorAll('.mact').forEach(b => b.remove());
+  if (host.classList.contains('ph')) msgEl.textContent = '';
+}
+function mkAct(txt, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mact'; b.textContent = txt; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
+// dopo Svuota, Elimina, Elimina frame: ANNULLA per 5 secondi, esegue una volta Annulla
+function sayUndo(t) { sayAct(t, [mkAct('ANNULLA', () => { actEnd(); $('undo').onclick(); })], 5000, 1); }
+// conferma di aggancio: vibrazione breve (se attiva) e anello arancione sopra il canvas, solo nella vista
+function buzz() { if (!vibOn || !navigator.vibrate) return; try { navigator.vibrate(12); } catch (e) { } }
+function fbSnap(x, y) {
+  buzz();
+  const w = $('cvwrap'), c = fwd(px(x), px(y)), r = cv.getBoundingClientRect(), wr = w.getBoundingClientRect(), k = r.width / cv.width, d = Math.max(36, 64 * k);
+  const o = document.createElement('div'); o.className = 'snapring'; o.setAttribute('aria-hidden', 'true');
+  o.style.width = o.style.height = d + 'px'; o.style.left = (r.left - wr.left + c.x * k - d / 2) + 'px'; o.style.top = (r.top - wr.top + c.y * k - d / 2) + 'px';
+  w.append(o);
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;   // movimento ridotto: anello fermo per mezzo secondo
+  setTimeout(() => o.remove(), still ? 500 : 260);
+}
+// numero del frame al centro del campo per 0,8 secondi (mai durante il play)
+function frFlash() {
+  if (play) return;
+  const w = $('cvwrap'), old = w.querySelector('.frov'); if (old) old.remove(); clearTimeout(frT);
+  const d = document.createElement('div'); d.className = 'frov'; d.setAttribute('aria-hidden', 'true'); d.textContent = 'Frame ' + (cur + 1) + ' / ' + st.nF;
+  w.append(d); frT = setTimeout(() => d.remove(), 800);
+}
 const HOME_URL = ''; 
 
 function updDesc() { const has = !!(st.desc[cur] && st.desc[cur].trim()); $('descbtn').classList.toggle('on', has); if (has) $('fdesc-wrap').hidden = false; }
@@ -1794,7 +1849,7 @@ function releaseHolder(id) {
   });
 }
 const state = () => JSON.stringify({ st, cur, full, nid });
-const snap = () => { hist.push(state()); if (hist.length > 60) hist.shift(); redo = []; };
+const snap = () => { if (dAsk) dIgnore(true); else if (actK === 1) actEnd(); hist.push(state()); if (hist.length > 60) hist.shift(); redo = []; };
 function updateCtxMenus() {
   const isPlayerSel = sel && sel.k === 'el' && st.els.find(e => e.id === sel.id && isP(e));
   $('posbtn').style.display = isPlayerSel ? 'flex' : 'none';
@@ -1908,7 +1963,7 @@ function render(showSel = true, preview) {
 
   if (showSel) drawHandles();
   if (pick && showSel) drawPick();
-  ve(); if (showSel) { updRadial(); updAuto(); }
+  ve(); if (showSel) { updRadial(); updAuto(); dSched(); }
 }
 function frameAt(i, moveProgress = 1) {
   i = Math.max(0, Math.min(i, st.nF - 2));
@@ -1984,7 +2039,7 @@ function injectFrame() {
   st.nF++; cur = st.nF - 1;
 }
 function afterEdit() { buildTl(); render(); }
-function addFrame() { if (st.nF >= MAXF) return; if (busy()) return; if (play) stopPlay(); snap(); injectFrame(); sel = null; updateCtxMenus(); afterEdit(); }
+function addFrame() { if (st.nF >= MAXF) return; if (busy()) return; if (play) stopPlay(); snap(); injectFrame(); sel = null; updateCtxMenus(); afterEdit(); frFlash(); }
 // copia del frame corrente subito dopo: tra i due frame nessun movimento (via tj, sp, pv); il movimento verso il frame seguente segue le frecce copiate
 function dupFrame() {
   if (st.nF >= MAXF) return; if (busy()) return; if (play) stopPlay(); snap();
@@ -1999,7 +2054,7 @@ function dupFrame() {
     norm(el);
   });
   st.desc.splice(j, 0, st.desc[i] || '');
-  st.nF++; cur = j; sel = null; updateCtxMenus(); afterEdit();
+  st.nF++; cur = j; sel = null; updateCtxMenus(); afterEdit(); frFlash();
 }
 // transizione dal frame t-1 al frame t dopo Elimina/Sposta frame: tj deve indicare una freccia del frame t-1, altrimenti si cerca una freccia equivalente (stesso tipo, stessi estremi) o si toglie tj;
 // il giro (sp, pv) resta solo se la posa di partenza non cambia, perche frameAt ruota la posa di partenza attorno al perno: con un altro punto di partenza il giocatore salterebbe a fine movimento
@@ -2028,7 +2083,7 @@ function moveFrame(i, j) {
   st.arrows.forEach(a => { if (a.f === i) a.f = j; else if (a.f === j) a.f = i; });
   T.forEach((t, n) => fixTr(t, null, A0[n])); st.els.forEach(el => { delete el.p[0].tj; delete el.p[0].sp; delete el.p[0].pv; });   // il primo frame non ha transizione
   let temp = st.desc[i]; st.desc[i] = st.desc[j]; st.desc[j] = temp;
-  cur = j; afterEdit();
+  cur = j; afterEdit(); frFlash();
 }
 function delFrame() {
   if (st.nF < 2) return; if (busy()) return; if (play) stopPlay(); snap(); const i = cur;
@@ -2036,7 +2091,7 @@ function delFrame() {
   st.els.forEach(el => { el.p.splice(i, 1); norm(el); });
   st.arrows = st.arrows.filter(a => a.f !== i); st.arrows.forEach(a => { if (a.f > i) a.f--; });
   st.desc.splice(i, 1);
-  st.nF--; fixTr(i, gone, A0); st.els.forEach(el => { delete el.p[0].tj; delete el.p[0].sp; delete el.p[0].pv; }); cur = Math.min(cur, st.nF - 1); sel = null; updateCtxMenus(); afterEdit();
+  st.nF--; fixTr(i, gone, A0); st.els.forEach(el => { delete el.p[0].tj; delete el.p[0].sp; delete el.p[0].pv; }); cur = Math.min(cur, st.nF - 1); sel = null; updateCtxMenus(); afterEdit(); frFlash(); sayUndo('Frame eliminato');
 }
 const mkb = (txt, cls, fn, dis, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls || ''; b.textContent = txt; b.setAttribute('aria-label', label); b.disabled = !!dis; b.onclick = fn; return b; };
 function buildTl() {
@@ -2048,7 +2103,7 @@ function buildTl() {
       w.append(mkb('\u2039', '', () => moveFrame(i, i - 1), i === 0, 'Sposta a sx'), mkb(String(i + 1), 'num', () => {}, false, 'Frame ' + (i + 1)), mkb('\u203a', '', () => moveFrame(i, i + 1), i === st.nF - 1, 'Sposta a dx'));
       wrap.append(w);
       tl.append(wrap);
-    } else tl.append(mkb(String(i + 1), 'fr', () => { if (busy()) return; if (play) stopPlay(); cur = i; sel = null; updateCtxMenus(); afterEdit(); }, false, 'Vai al frame ' + (i + 1)));
+    } else tl.append(mkb(String(i + 1), 'fr', () => { if (busy()) return; if (play) stopPlay(); cur = i; sel = null; updateCtxMenus(); afterEdit(); frFlash(); }, false, 'Vai al frame ' + (i + 1)));
   }
   if (st.nF < MAXF) { tl.append(mkb('+', 'fr', addFrame, false, 'Aggiungi un frame')); const dp = mkb(String.fromCharCode(10697), 'fr', dupFrame, false, 'Duplica il frame'); dp.title = 'Duplica il frame'; tl.append(dp); }
   $('tdel').disabled = st.nF < 2;
@@ -2370,7 +2425,7 @@ cv.addEventListener('pointerdown', e => {
   if (ARR.includes(tool)) {
     const hs = hit(p, true);
     drag = { arrow: true, x: p.x, y: p.y, rx: p.x, ry: p.y, x2: p.x, y2: p.y, k: tool, pend: hs, was: !!(hs && sel && sel.k === hs.k && sel.id === hs.id), movedFar: false, free: false };
-    if (tool === 'shot') { const d0 = drag; d0.holdT = setTimeout(() => { if (drag === d0 && !d0.movedFar) { d0.free = true; say('Direzione libera: trascina per scegliere dove tirare.'); } }, 450); }
+    if (tool === 'shot') { const d0 = drag; d0.holdT = setTimeout(() => { if (drag === d0 && !d0.movedFar) { d0.free = true; say('Direzione libera: trascina per scegliere dove tirare.'); fbSnap(d0.rx, d0.ry); } }, 450); }
     if (!hs) { sel = null; updateCtxMenus(); }
     cv.setPointerCapture(e.pointerId); render(); return;
   }
@@ -2380,7 +2435,9 @@ cv.addEventListener('pointerdown', e => {
       drag = { group: true, sx: p.x, sy: p.y, moved: false, orig: new Map(msel.map(id => { const el = st.els.find(q => q.id === id), r0 = rs(el, cur); return [id, { x: r0.x, y: r0.y }]; })) };
       cv.setPointerCapture(e.pointerId); return;
     }
-    if (!h0) { sel = null; msel = []; updateCtxMenus(); drag = { box: true, x0: p.x, y0: p.y, x1: p.x, y1: p.y }; cv.setPointerCapture(e.pointerId); render(); return; }
+    // doppio tocco su un punto vuoto (solo tocco con il dito): ingrandisce 2x sul punto, di nuovo torna a 1x; niente rettangolo di selezione
+    if (!h0 && e.pointerType === 'touch' && lastTap && Date.now() - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { lastTap = null; sel = null; msel = []; updateCtxMenus(); zTap(e.clientX, e.clientY); render(); return; }
+    if (!h0) { sel = null; msel = []; updateCtxMenus(); drag = { box: true, x0: p.x, y0: p.y, x1: p.x, y1: p.y, tx: e.clientX, ty: e.clientY, t0: Date.now(), touch: e.pointerType === 'touch' }; cv.setPointerCapture(e.pointerId); render(); return; }
     msel = [];
   }
   let s = hit(p, !tool), fresh = false;
@@ -2391,6 +2448,7 @@ cv.addEventListener('pointerdown', e => {
     const ms = markSnap(p.x, p.y, tool); if (ms) placeEnd(mk, ms.ar); else if (tool === 'turn') { const ts = turnSnap(p.x, p.y); if (ts) { mk.x = mk.x2 = ts.x; mk.y = mk.y2 = ts.y; mk.pv = ts.pv; mk.a = ts.a; } }
     st.arrows.push(mk); s = { k: 'ar', id: mk.id }; fresh = true;
     say(ms ? 'Arresto agganciato alla fine della freccia.' : 'Simbolo aggiunto a questo frame. Trascina il pallino arancione per ruotarlo.');
+    if (ms) fbSnap(mk.x, mk.y);
   } else if (!s && tool) {
     const n = (tool === 'att' || tool === 'dif') ? nextN(tool) : 1;
     if (!n) { say('Massimo ' + MAXP + ' giocatori per squadra.'); return; }
@@ -2414,18 +2472,19 @@ cv.addEventListener('pointerdown', e => {
     const el = { id: nid++, t: tool, n, v: tool === 'cono' ? conoV : tool === 'staff' ? staffV : undefined, p: Array.from({ length: st.nF }, (_, f) => ({ x: px0, y: py0, a: a0, o: f === 0, h: holder, hs: side0 })) };
     st.els.push(el); s = { k: 'el', id: el.id }; fresh = true;
     say(isP(el) ? 'Aggiunto in tutti i frame. Trascina il pallino arancione per ruotarlo.' : 'Aggiunto in tutti i frame.');
+    if (holder) fbSnap(px0, py0);   // difensore agganciato al suo attaccante appena messo
   }
   sel = s;
   updateCtxMenus();
   
   if (s && s.k === 'el') { 
      const el = st.els.find(q => q.id === s.id), q = rs(el, cur); 
-     drag = { el, fresh, moved: false, dx: q.x - p.x, dy: q.y - p.y }; 
-     
-     cv.setPointerCapture(e.pointerId); 
-  } else if (s && s.k === 'ar') { 
-     const tm = st.arrows.find(q => q.id === s.id); 
-     if (tm && isMark(tm)) { drag = { mark: tm, fresh, moved: false, dx: tm.x - p.x, dy: tm.y - p.y }; cv.setPointerCapture(e.pointerId); } 
+     drag = { el, fresh, moved: false, dx: q.x - p.x, dy: q.y - p.y, snapA: el.t === 'dif' ? (el.p[fresh ? 0 : cur].h || 0) : 0 };
+
+     cv.setPointerCapture(e.pointerId);
+  } else if (s && s.k === 'ar') {
+     const tm = st.arrows.find(q => q.id === s.id);
+     if (tm && isMark(tm)) { drag = { mark: tm, fresh, moved: false, dx: tm.x - p.x, dy: tm.y - p.y, snapK: tm.at || 0 }; cv.setPointerCapture(e.pointerId); }
   }
   render();
 });
@@ -2460,6 +2519,7 @@ cv.addEventListener('pointermove', e => {
   if (drag.arrow) {
     const o = snapArrow(drag.k, drag.rx, drag.ry, p.x, p.y, drag.free);
     drag.x = o.x; drag.y = o.y; drag.x2 = o.x2; drag.y2 = o.y2;
+    if (drag.k === 'pass' || drag.k === 'screen') { const sn = Math.hypot(o.x2 - p.x, o.y2 - p.y) > 0.01; if (sn && !drag.snE) fbSnap(o.x2, o.y2); drag.snE = sn; }   // punta agganciata a un giocatore: conferma solo quando si aggancia
     render(true, drag); return;
   }
   if (!drag.moved) {
@@ -2500,20 +2560,29 @@ cv.addEventListener('pointermove', e => {
             let d = Math.hypot(z.x - nx, zy - ny);
             if (d < bd) { bd = d; best = {x: z.x, y: zy}; }
         });
-        if (best) { 
-            nx = best.x; ny = best.y; 
+        if (best) {
+            nx = best.x; ny = best.y;
             let bx = 7.5, byy = (full && ny > 14) ? 26.425 : 1.575;
             na = Math.atan2(byy - ny, bx - nx);
         }
+        // conferma solo quando il magnete fissa il giocatore in una zona nuova (al primo movimento si registra la zona di partenza)
+        const mz = best ? best.x + ',' + best.y : '';
+        if (drag.snapZ === undefined) drag.snapZ = mz; else if (mz !== drag.snapZ) { drag.snapZ = mz; if (mz) fbSnap(nx, ny); }
     }
 
     if (drag.el && drag.el.t === 'dif') {
       na = backA(nx, ny);
       const A = attNear(nx, ny, drag.fresh ? 0 : cur, 1.6);
       if (A) { const q = difSlot(A, drag.fresh ? 0 : cur, { x: nx, y: ny }, drag.el.id); nx = q.x; ny = q.y; na = q.a; }
+      if ((A ? A.id : 0) !== drag.snapA) { drag.snapA = A ? A.id : 0; if (A) fbSnap(nx, ny); }   // conferma solo al cambio di attaccante
     }
-    if (drag.mark) { const ms = markSnap(nx, ny, drag.mark.k); if (ms) placeEnd(drag.mark, ms.ar); else { const ts = drag.mark.k === 'turn' ? turnSnap(nx, ny) : null, q = ts || { x: nx, y: ny }; drag.mark.x = drag.mark.x2 = q.x; drag.mark.y = drag.mark.y2 = q.y; if (ts) { drag.mark.pv = ts.pv; drag.mark.a = ts.a; } else delete drag.mark.pv; delete drag.mark.at; } } 
+    if (drag.mark) { const ms = markSnap(nx, ny, drag.mark.k); const k0 = drag.snapK; drag.snapK = ms ? ms.ar.id : 0; if (ms) { placeEnd(drag.mark, ms.ar); if (ms.ar.id !== k0) fbSnap(drag.mark.x, drag.mark.y); } else { const ts = drag.mark.k === 'turn' ? turnSnap(nx, ny) : null, q = ts || { x: nx, y: ny }; drag.mark.x = drag.mark.x2 = q.x; drag.mark.y = drag.mark.y2 = q.y; if (ts) { drag.mark.pv = ts.pv; drag.mark.a = ts.a; } else delete drag.mark.pv; delete drag.mark.at; } } 
     else setPose(drag.el, drag.fresh ? 0 : cur, { x: nx, y: ny, a: na });
+    // giocatore trascinato: nome della zona (etichetta italiana delle Posizioni rapide), aggiornato solo al cambio di zona
+    if (drag.el && isP(drag.el)) {
+      const zb = host.querySelector('[data-ctx="' + zoneAtM(nx, full && ny > 14 ? 28 - ny : ny) + '"]'), zl = zb ? zb.textContent.trim() : '';
+      if (zl && zl !== drag.zl) { drag.zl = zl; say(zl); }
+    }
   }
   render();
 });
@@ -2524,6 +2593,7 @@ cv.addEventListener('pointermove', e => {
     if (ids.length === 1) { sel = { k: 'el', id: ids[0] }; msel = []; }
     else if (ids.length > 1) { msel = ids; sel = null; say(ids.length + ' elementi selezionati: trascinali per spostarli, il cestino li elimina.'); }
     else msel = [];
+    lastTap = drag.touch && !ids.length && x1 - x0 < 0.3 && y1 - y0 < 0.3 && Date.now() - drag.t0 < 300 ? { t: Date.now(), x: drag.tx, y: drag.ty } : null;   // primo tocco breve su un punto vuoto: puo diventare doppio tocco
     updateCtxMenus(); drag = null; render(); return;
   }
   if (drag && drag.group) { drag = null; render(); return; }
@@ -2539,7 +2609,12 @@ cv.addEventListener('pointermove', e => {
     if (Math.hypot(drag.x2 - drag.x, drag.y2 - drag.y) >= 0.8) { snap(); const a = { id: nid++, f: cur, k: drag.k, x: drag.x, y: drag.y, x2: drag.x2, y2: drag.y2 }; st.arrows.push(a); sel = { k: 'ar', id: a.id }; updateCtxMenus(); say('Freccia aggiunta a questo frame. Trascina il pallino arancione per curvarla.'); }
     else say('Trascina per disegnare la freccia.');
     render();
-  } else if (drag && drag.el && (drag.el.t === 'palla' || drag.el.t === 'dif') && (drag.moved || (drag.fresh && !(drag.el.t === 'dif' && drag.el.p[0].h)))) { magnet(drag.el, drag.fresh ? 0 : cur); render(); }
+  } else if (drag && drag.el && (drag.el.t === 'palla' || drag.el.t === 'dif') && (drag.moved || (drag.fresh && !(drag.el.t === 'dif' && drag.el.p[0].h)))) {
+    const f0 = drag.fresh ? 0 : cur, h0 = drag.el.p[f0].h; magnet(drag.el, f0);
+    if (drag.el.t === 'palla' && drag.el.p[f0].h && drag.el.p[f0].h !== h0) { const q = rs(drag.el, f0); fbSnap(q.x, q.y); }   // palla entrata in mano a un giocatore
+    render();
+  }
+  if (drag && drag.zl && msgEl.textContent === drag.zl) say('');   // al rilascio sparisce il nome della zona
   drag = null; updRadial();
 }));
 
@@ -2592,7 +2667,9 @@ const TUT = {
   stop2: 'Arresto a 2 tempi: il piede pi\u00f9 avanti \u00e8 il perno. Ruotalo col pallino arancione; il pallino \u21c4 dietro passa da arresto destro a sinistro. Cliccando vicino alla punta di una freccia si aggancia da solo.',
   screen: 'Movimento con blocco: trascina fino al difensore: la linea si ferma a contatto, senza sovrapporsi.' + AT
 };
-const showTut = () => { const b = document.createElement('strong'); b.textContent = 'Tutorial: '; tutEl.replaceChildren(b, document.createTextNode(TUT[tool])); };
+const showTut = () => { const b = document.createElement('strong'); b.textContent = 'Tutorial: '; tutEl.replaceChildren(b, document.createTextNode(TUT[tool]));
+  if (isTouch()) tutEl.append(document.createElement('br'), document.createTextNode('Gesti: tocca con due dita per annullare; con Sposta, doppio tocco su un punto vuoto per ingrandire (di nuovo per tornare a 1' + String.fromCharCode(215) + ').')); };   // riga dei gesti nella spiegazione (?) solo su telefono e touch
+const isTouch = () => host.classList.contains('ph') || !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
 const amenu = $('amenu'), arrbtn = $('arrbtn'), mmenu = $('mmenu'), macrobtn = $('macrobtn'), cmenu = $('cmenu'), fmenu = $('fmenu'), formbtn = $('formbtn'), smenu = $('smenu'), stopsbtn = $('stopsbtn'), pmenu = $('pmenu'), posbtn = $('posbtn');
 const CARET = '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5 5 7 8 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const closeMenu = () => { 
@@ -2714,6 +2791,14 @@ if (narrow.addEventListener) narrow.addEventListener('change', zMode);
 zMode();
 zr.onclick = () => { Z.s = 1; Z.x = Z.y = 0; zApply(); };
 window.zoomReset = zr.onclick;
+// doppio tocco con Sposta: da 1x a 2x tenendo fermo il punto toccato; se il campo e gia ingrandito torna a 1x
+function zTap(clx, cly) {
+  if (Z.s > 1) { zr.onclick(); return; }
+  const r = zw.getBoundingClientRect(), x = clx - r.left, y = cly - r.top;
+  Z.s = 2; Z.x = -x; Z.y = -y; zApply();
+}
+// tocco con due dita = Annulla: entrambe le dita giu meno di 300 ms, spostamento sotto 10 px, zoom invariato; non durante il play, con il menu a cerchio o un pannello aperto
+const panelOpen = () => tourOn || !$('expanel').hidden || !!host.querySelector('[role=menu]:not([hidden])') || (phMore.isConnected && !phMore.hidden) || (phPop.isConnected && !phPop.hidden);
 // Telefono (classe ph): i pulsanti originali vengono spostati (non copiati) nella riga #phsub (Sposta), nella riga alta #phtop e nel pannello Altro #phmore.
 // Un segnaposto vuoto tiene il loro posto: quando ph si spegne tornano esattamente dove erano, con i loro eventi.
 const phEl = (tag, id, cls) => { const e = document.createElement(tag); if (id) e.id = id; if (cls) e.className = cls; return e; };
@@ -2728,6 +2813,12 @@ const phTutBtn = document.createElement('button'); phTutBtn.type = 'button'; phT
 phTutBtn.title = 'Mostra o nasconde la spiegazione dello strumento'; phTutBtn.setAttribute('aria-label', phTutBtn.title); phTutBtn.setAttribute('aria-pressed', 'false');
 phTutBtn.onclick = () => { const on = !host.classList.contains('phtut'); host.classList.toggle('phtut', on); phTutBtn.setAttribute('aria-pressed', String(on)); };
 tutEl.addEventListener('click', () => { if (isPh() && host.classList.contains('phtut')) phTutBtn.onclick(); });
+// Vibrazione di conferma negli agganci: attiva di base, la scelta resta salvata sul dispositivo
+let vibOn = true; try { vibOn = localStorage.getItem('bk_vib') !== '0'; } catch (e) { }
+const phVib = document.createElement('button'); phVib.type = 'button'; phVib.id = 'phvib';
+phVib.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4.5 8v8M19.5 8v8M1.5 10v4M22.5 10v4"/></svg>';
+phVib.title = 'Vibrazione breve quando un elemento si aggancia'; phVib.setAttribute('aria-label', 'Vibrazione'); phVib.setAttribute('aria-pressed', String(vibOn));
+phVib.onclick = () => { vibOn = !vibOn; phVib.setAttribute('aria-pressed', String(vibOn)); try { localStorage.setItem('bk_vib', vibOn ? '1' : '0'); } catch (e) { } say(vibOn ? 'Vibrazione attiva.' : 'Vibrazione spenta.'); buzz(); };
 // sposta il frame: i pulsanti originali sono ricreati da buildTl a ogni cambio, quindi qui si usano due pulsanti che li cliccano
 const phFrBtn = (id, txt, lab, last) => {
   const b = phEl('button', id); b.type = 'button'; b.textContent = txt; b.dataset.phl = lab; b.setAttribute('aria-label', lab);
@@ -2836,7 +2927,7 @@ const PH_GROUPS = [   // [titolo, 2 colonne?, [[selettore o pulsante, etichetta]
   ['Elementi', 0, [['#formbtn', 'Formazioni'], ['#macrobtn', 'Macro'], ['#posbtn', 'Posizioni'], ['#redo', 'Ripeti'], ['#del', 'Elimina']]],
   ['Animazione', 0, [['#autobtn', 'Auto-Anima'], ['#ghostP', 'Frame prima'], ['#ghostN', 'Frame dopo'], ['#loop', 'Play in loop'], ['#speedbtn', 'Velocità'], [phFl], [phFr], [phDup], ['#descbtn', 'Descrizione'], ['#tdel', 'Elimina frame']]],
   ['Condividi', 1, [['#mk'], ['#gif'], ['#vid'], ['#clr']]],
-  ['Aiuto', 1, [[phTutBtn, 'Spiegazione'], ['#tourbtn']]]
+  ['Aiuto', 1, [[phTutBtn, 'Spiegazione'], ['#tourbtn'], [phVib, 'Vibrazione']]]
 ];
 const phGrip = phEl('div', '', 'phgrip'); phGrip.setAttribute('aria-hidden', 'true'); phGrip.onclick = () => phShow(false);
 phMore.append(phGrip);
@@ -2930,7 +3021,8 @@ const tpts = () => Array.from(tp.values());
 zw.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'touch' || e.target === zr || e.target === zm || (e.target.closest && e.target.closest('#radial'))) return;
   tp.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (tp.size === 1) { pre = { s: state(), hl: hist.length }; swallow = false; return; }
+  if (tp.size === 1) { pre = { s: state(), hl: hist.length }; swallow = false; tap2 = { ok: !play && radial.hidden && !panelOpen(), s: Z.s, x: Z.x, y: Z.y, p: new Map([[e.pointerId, { x: e.clientX, y: e.clientY, t: Date.now() }]]) }; return; }
+  if (tap2) { if (tp.size === 2) tap2.p.set(e.pointerId, { x: e.clientX, y: e.clientY, t: Date.now() }); else tap2.ok = false; }   // un terzo dito: non e un tocco con due dita
   if (tp.size === 2) {
     if (drag) { if (drag.holdT) clearTimeout(drag.holdT); drag = null; if (pre) { hist.length = pre.hl; restore(pre.s); } }
     const [a, b] = tpts(), r = zw.getBoundingClientRect();
@@ -2942,6 +3034,7 @@ zw.addEventListener('pointerdown', e => {
 zw.addEventListener('pointermove', e => {
   if (!tp.has(e.pointerId)) return;
   tp.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (tap2 && tap2.ok) { const q = tap2.p.get(e.pointerId); if (q && Math.hypot(e.clientX - q.x, e.clientY - q.y) > 10) tap2.ok = false; }
   if (!swallow) return;
   e.stopPropagation(); e.preventDefault();
   if (pinch && tp.size >= 2) {
@@ -2955,6 +3048,10 @@ zw.addEventListener('pointermove', e => {
   if (!tp.has(e.pointerId)) return;
   if (e.type === 'pointercancel' && scrollMode && narrow.matches && !isPh() && !swallow && tp.size === 1 && pre && state() !== pre.s) { if (drag && drag.holdT) clearTimeout(drag.holdT); drag = null; hist.length = pre.hl; restore(pre.s); }
   tp.delete(e.pointerId);
+  if (tap2) {
+    const q = tap2.p.get(e.pointerId); if (e.type === 'pointercancel' || !q || Date.now() - q.t >= 300) tap2.ok = false;
+    if (tp.size === 0) { const t2 = tap2; tap2 = null; if (t2.ok && t2.p.size === 2 && Math.abs(Z.s - t2.s) < 0.1 && !play) { Z.s = t2.s; Z.x = t2.x; Z.y = t2.y; zApply(); $('undo').onclick(); } }
+  }
   if (tp.size < 2) pinch = null;
   if (swallow) { e.stopPropagation(); if (tp.size === 0) swallow = false; }
 }, true));
@@ -3124,12 +3221,12 @@ function updRadial() {
 $('undo').onclick = () => { if (busy()) return; if (play) stopPlay(); if (hist.length) { redo.push(state()); restore(hist.pop()); say('Annullato.'); } else say('Niente da annullare.'); };
 $('redo').onclick = () => { if (busy()) return; if (play) stopPlay(); if (redo.length) { hist.push(state()); restore(redo.pop()); say('Ripetuto.'); } else say('Niente da ripetere.'); };
 $('del').onclick = () => {
-  if (msel.length > 1) { snap(); msel.forEach(id => releaseHolder(id)); st.els = st.els.filter(e => !msel.includes(e.id)); const n = msel.length; msel = []; sel = null; updateCtxMenus(); render(); say(n + ' elementi eliminati da tutti i frame.'); return; }
+  if (msel.length > 1) { snap(); msel.forEach(id => releaseHolder(id)); st.els = st.els.filter(e => !msel.includes(e.id)); const n = msel.length; msel = []; sel = null; updateCtxMenus(); render(); sayUndo('Eliminati ' + n + ' elementi'); return; }
   if (!sel) { say('Seleziona prima un elemento (strumento Sposta).'); return; }
   snap(); if (sel.k === 'el') { releaseHolder(sel.id); st.els = st.els.filter(e => e.id !== sel.id); } else st.arrows = st.arrows.filter(a => a.id !== sel.id);
-  sel = null; updateCtxMenus(); render(); say('Elemento eliminato da tutti i frame.');
+  sel = null; updateCtxMenus(); render(); sayUndo('Eliminato');
 };
-$('clr').onclick = () => { if (!st.els.length && !st.arrows.length) return; if (busy()) return; if (play) stopPlay(); snap(); st.els = []; st.arrows = []; sel = null; updateCtxMenus(); render(); say('Campo svuotato (puoi premere Annulla).'); };
+$('clr').onclick = () => { if (!st.els.length && !st.arrows.length) return; if (busy()) return; if (play) stopPlay(); snap(); st.els = []; st.arrows = []; sel = null; updateCtxMenus(); render(); sayUndo('Campo svuotato'); };
 $('mode').onclick = () => {
   if (busy()) return; if (play) stopPlay();
   if (courtT === '3x3') { say('Il campo 3x3 \u00e8 solo a met\u00e0 campo: scegli un altro campo per il tutto campo.'); return; }
@@ -3303,6 +3400,7 @@ function framePng(band) {   // PNG del frame corrente (dopo render(false)); con 
   return P.toDataURL('image/png');
 }
 function frameLink(res) {
+  dDrop();   // disegno scaricato (immagini, GIF o video): la copia di sicurezza non serve piu
   const keep = cur, files = [], band = descBand();
   for (let f = 0; f < st.nF; f++) {
     cur = f; render(false); const b = atob(framePng(band).split(',')[1]), u = new Uint8Array(b.length);
@@ -3433,7 +3531,7 @@ $('gif').onclick = () => askExport('gif'); $('vid').onclick = () => askExport('v
 $('ex_no').onclick = () => { $('expanel').hidden = true; };
 $('ex_go').onclick = () => { const o = { animArrows: $('ex_arr').checked, showDesc: $('ex_desc').checked }; $('expanel').hidden = true; if (exKind === 'gif') doGif(o); else doVid(o); };
 $('home').textContent = OPTS.backLabel || '\u2190 Home';
-$('home').onclick = () => { if (busy()) return; if (play) stopPlay(); (OPTS.back || home)(); if (!host.isConnected) phCleanup(); };
+$('home').onclick = () => { if (busy()) return; if (play) stopPlay(); dFlush(); (OPTS.back || home)(); if (!host.isConnected) phCleanup(); };
 $('ghostP').onclick = () => { ghostP = !ghostP; $('ghostP').setAttribute('aria-pressed', String(ghostP)); say(ghostP ? 'Ghost viola: vedi il frame prima in trasparenza.' : 'Ghost viola spento.'); render(); };
 $('ghostN').onclick = () => { ghostN = !ghostN; $('ghostN').setAttribute('aria-pressed', String(ghostN)); say(ghostN ? 'Ghost verde: vedi il frame dopo in trasparenza.' : 'Ghost verde spento.'); render(); };
 $('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', String(loop)); say(loop ? 'Ripetizione attiva: il play riparte da capo in loop.' : 'Ripetizione spenta.'); };
@@ -3451,7 +3549,7 @@ document.addEventListener('keydown', function keyCr(e) {
   else if (k === ' ' || e.code === 'Space') { e.preventDefault(); spaceHeld = true; if (!e.repeat) togglePlay(); }
   else if (k === 'ArrowLeft' || k === 'ArrowRight') {
     e.preventDefault(); const n = cur + (k === 'ArrowLeft' ? -1 : 1);
-    if (n >= 0 && n < st.nF) { if (play) stopPlay(); cur = n; sel = null; updateCtxMenus(); afterEdit(); }
+    if (n >= 0 && n < st.nF) { if (play) stopPlay(); cur = n; sel = null; updateCtxMenus(); afterEdit(); frFlash(); }
   } else if (k === 'Escape') { if (mac.on || pick) $('mg-cancel').onclick(); else if (!amenu.hidden || !smenu.hidden || !mmenu.hidden || !pmenu.hidden || !fmenu.hidden || !cmenu.hidden || !$('ymenu').hidden || !$('stmenu').hidden || !$('ctmenu').hidden) { closeMenu(); } else if (play) stopPlay(); else { sel = null; updateCtxMenus(); render(); } }
 });
 document.addEventListener('keyup', function upCr(e) { if (!host.isConnected) { document.removeEventListener('keyup', upCr); return; } if (e.code === 'Space' && spaceHeld) { spaceHeld = false; e.preventDefault(); } });
@@ -3464,6 +3562,43 @@ const slim = () => {   // se con le frasi si supera la soglia di 45000 caratteri
   const j = JSON.stringify({ st: Object.assign({}, st, { auto }), full, nid, courtT, rot }, R);
   return j.length > 45000 ? JSON.stringify({ st, full, nid, courtT, rot, noAuto: 1 }, R) : j;
 };
+/* ===== COPIA DI SICUREZZA del disegno in localStorage (chiave DKEY, valore "ora|json"): stessa forma di slim senza frasi ===== */
+function dJson() { return JSON.stringify({ st, full, nid, courtT, rot }, (k, v) => typeof v === 'number' ? Math.round(v * 1000) / 1000 : v); }
+function dSched() { if (DKEY && !dT) dT = setTimeout(dSave, 2500); }   // al massimo un salvataggio ogni 2,5 secondi
+function dSave() {
+  dT = 0;
+  if (!DKEY || !host.isConnected || dAsk || dLast === null) return;
+  if (drag || play) { dT = setTimeout(dSave, 2500); return; }   // niente durante il trascinamento e il play: si riprova dopo
+  const j = dJson(); if (j === dLast) return;
+  dLast = j; if (j.length > 200000) return;   // oltre 200 KB non si salva
+  try { localStorage.setItem(DKEY, Date.now() + '|' + j); } catch (e) { }
+}
+function dFlush() { if (!dT) return; clearTimeout(dT); dT = 0; if (!drag && !play) dSave(); }
+function dDrop() { clearTimeout(dT); dT = 0; if (!DKEY) return; dLast = dJson(); try { localStorage.removeItem(DKEY); } catch (e) { } }
+// soft = prima azione di disegno: il messaggio sparisce e la copia vecchia viene sostituita dal salvataggio successivo (un pinch annullato non la perde); IGNORA la cancella subito
+function dIgnore(soft) { dAsk = null; actEnd(); if (!soft) dDrop(); }
+function dResume() {
+  const j = dAsk; dAsk = null; actEnd();
+  let L = null; try { L = JSON.parse(j); } catch (e) { }
+  if (!L || !L.st || !Array.isArray(L.st.els) || !Array.isArray(L.st.arrows) || !(L.st.nF >= 1)) { say('Non riesco a riprendere il disegno.'); return; }
+  if (busy()) return; if (play) stopPlay();
+  snap();   // come un caricamento normale: Annulla torna al disegno di prima
+  if (typeof L.courtT === 'string') courtT = L.courtT;
+  if (L.rot >= 0 && L.rot < 4) rot = L.rot;
+  $('mode').style.display = courtT === '3x3' ? 'none' : '';
+  if (!Array.isArray(L.st.desc)) L.st.desc = [];
+  while (L.st.desc.length < L.st.nF) L.st.desc.push('');
+  restore(JSON.stringify({ st: L.st, cur: 0, full: !!L.full, nid: L.nid || (Math.max(0, ...L.st.els.map(e => e.id), ...L.st.arrows.map(a => a.id)) + 1) }));
+  dLast = dJson();
+  say('Disegno ripreso.');
+}
+function dWhen(t) {   // oggi 18:42, ieri 18:42, oppure 12/11 18:42
+  const d = new Date(t), n = new Date(), p2 = v => (v < 10 ? '0' : '') + v, hm = p2(d.getHours()) + ':' + p2(d.getMinutes());
+  const y = new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1);
+  if (d.toDateString() === n.toDateString()) return 'oggi ' + hm;
+  if (d.toDateString() === y.toDateString()) return 'ieri ' + hm;
+  return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + ' ' + hm;
+}
 let loadedFull = false;
 if (OPTS.load) {   // riapre un diagramma salvato (anche quelli fatti con le versioni precedenti)
   try {
@@ -3498,7 +3633,7 @@ if (OPTS.embed) {   // dentro il modulo: immagini (una per frame) oppure GIF ani
     for (let f = 0; f < st.nF; f++) { cur = f; render(false); const url = framePng(band); imgs.push({ mime: 'image/png', data: url.split(',')[1], src: url }); }
     cur = keep; render();
     let json = slim(); if (json.length > 45000) json = null;
-    OPTS.add(imgs, json);
+    dDrop(); OPTS.add(imgs, json);
     if (!host.isConnected) phCleanup();
   };
   $('gif').textContent = 'Aggiungi GIF ' + TO; $('gif').title = 'Crea la GIF animata e la aggiunge ' + TO + ': nell\u2019archivio l\u2019anteprima \u00e8 il primo frame';
@@ -3514,12 +3649,25 @@ if (OPTS.embed) {   // dentro il modulo: immagini (una per frame) oppure GIF ani
     const r = await makeGif(opt); if (!r || !host.isConnected) return;
     const keep = cur; cur = 0; sel = null; render(false); const url0 = cv.toDataURL('image/png'); cur = keep; render();
     let json = slim(); if (json.length > 45000) json = null;
-    OPTS.addGif({ mime: 'image/gif', data: toB64(r.bytes), src: URL.createObjectURL(new Blob([r.bytes], { type: 'image/gif' })) }, { mime: 'image/png', data: url0.split(',')[1], src: url0 }, json);
+    dDrop(); OPTS.addGif({ mime: 'image/gif', data: toB64(r.bytes), src: URL.createObjectURL(new Blob([r.bytes], { type: 'image/gif' })) }, { mime: 'image/png', data: url0.split(',')[1], src: url0 }, json);
     if (!host.isConnected) phCleanup();
   };
   say(OPTS.load ? 'Diagramma riaperto: modificalo e poi aggiungi di nuovo immagini o GIF: sostituiscono quelle precedenti del diagramma.' : 'Aggiungi immagini (una per frame) oppure una GIF animata: nell\u2019archivio l\u2019anteprima sar\u00e0 il primo frame.');
 }
 setFull(loadedFull); buildTl(); updPlay(); showTut(); render(); updDesc();
+// copia di sicurezza: se ce n e una dello stesso contesto diversa da quello che si apre, si chiede se riprenderla
+let dAsked = false;
+if (DKEY) {
+  dLast = dJson();
+  let raw = null; try { raw = localStorage.getItem(DKEY); } catch (e) { }
+  const i = raw ? raw.indexOf('|') : -1, t = i > 0 ? +raw.slice(0, i) : 0, j = i > 0 ? raw.slice(i + 1) : '';
+  let ok = false; try { const L = JSON.parse(j); ok = !!(L.st && Array.isArray(L.st.els) && Array.isArray(L.st.arrows) && L.st.nF >= 1 && (L.st.els.length || L.st.arrows.length)); } catch (e) { }
+  if (raw && (!ok || !(t > 0))) { try { localStorage.removeItem(DKEY); } catch (e) { } }   // copia illeggibile o vuota
+  else if (raw && j !== dLast) { sayAct('Ho ritrovato un disegno non finito (' + dWhen(t) + ')', [mkAct('RIPRENDI', dResume), mkAct('IGNORA', () => dIgnore(false))], 0, 2); dAsk = j; dAsked = true; }
+  document.addEventListener('visibilitychange', function visCr() { if (!host.isConnected) { document.removeEventListener('visibilitychange', visCr); return; } if (document.hidden) dFlush(); });
+}
+// suggerimento dei nuovi gesti, una sola volta, solo su telefono e touch
+if (!dAsked && isTouch()) { let seen = true; try { seen = !!localStorage.getItem('bk_hint_gesti'); if (!seen) localStorage.setItem('bk_hint_gesti', '1'); } catch (e) { } if (!seen) say('Novit' + String.fromCharCode(224) + ': tocca con due dita per annullare, doppio tocco con Sposta per ingrandire'); }
 
 
 
@@ -3532,7 +3680,8 @@ function openCreator(opts) {   // opts = null: libero (scarica). opts = {back, a
   if (!embed) setRoute('diagramma');
   show(host);
   Creator.mount(host, { embed, back: embed ? opts.back : home, backLabel: embed ? (opts.backLabel || '\u2190 Dati esercizio') : '\u2190 Home', to: embed ? opts.to : null,
-    add: embed ? opts.add : null, addGif: embed ? opts.addGif : null, room: embed ? opts.room : null, load: embed ? opts.load : null });
+    add: embed ? opts.add : null, addGif: embed ? opts.addGif : null, room: embed ? opts.room : null, load: embed ? opts.load : null,
+    draftKey: embed ? (opts.draftKey || '') : 'libero' });   // chiave della copia di sicurezza: libero, oppure tipo_ID (o nuovo) e _vN per le variabili
   crGuard(host);
 }
 // GESTO INDIETRO NEL DRAWING TOOL (Android: scorrere dal bordo dello schermo): non si esce dalla pagina, si annulla l ultima azione.
@@ -3541,6 +3690,9 @@ function openCreator(opts) {   // opts = null: libero (scarica). opts = {back, a
 // Chrome puo saltare le voci aggiunte senza un tocco dell utente: al primo tocco sul Drawing tool dopo un Indietro la guardia si rimette.
 // Si esce solo con i pulsanti del Drawing tool. Dopo l uscita, il primo Indietro consuma la guardia rimasta (stessa pagina, nessun effetto).
 let CRG = null, CRG_N = 0;
+function dropDrafts(pre) {   // cancella le copie di sicurezza del Drawing tool che iniziano con questo contesto (es. esercizi_nuovo)
+  try { const p = 'bk_draft_' + pre, ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(p) === 0) ks.push(k); } ks.forEach(k => localStorage.removeItem(k)); } catch (e) { /* memoria del dispositivo non disponibile */ }
+}
 function crBase(r) { r = String(r || '').replace(/^#/, ''); const i = r.indexOf('~d') === 0 ? 0 : r.lastIndexOf('/~d'); return i < 0 ? r : r.slice(0, i); }   // indirizzo senza la guardia
 function crPush(fromTouch) {
   if (!CRG) return;
@@ -3711,7 +3863,7 @@ function newForm(ed, draft, kind0) {
         const stt = snapState();
         const freed = () => dg.old.filter(u => keep.has(u)).length + pending.filter(p => p.diag).length;   // immagini del diagramma che verranno sostituite
         const go = load => openCreator({
-          load, back: () => newForm(ed, stt), backLabel: '\u2190 Dati ' + K.noun, to: K.to, room: () => MAXI - (total() - freed()),
+          load, back: () => newForm(ed, stt), backLabel: '\u2190 Dati ' + K.noun, to: K.to, room: () => MAXI - (total() - freed()), draftKey: kind + '_' + (ed ? ed.ID : 'nuovo'),
           addGif: (gif, first, json) => {   // GIF al posto delle immagini del diagramma: resta solo il primo frame come anteprima
             dg.old.forEach(u => keep.delete(u));
             for (let i = pending.length - 1; i >= 0; i--) if (pending[i].diag) pending.splice(i, 1);
@@ -3805,14 +3957,14 @@ function newForm(ed, draft, kind0) {
       const stt = snapState(); stt.varAt = i;   // al ritorno (salvando o annullando) la pagina scorre fino a questa variabile
       const freed = () => v.dimg.filter(u => v.keep.has(u)).length + v.pending.filter(p => p.diag).length;
       const done = json => { v.dg.json = json; v.dg.dirty = !!json; if (!json) v.dg.id = ''; stt.notice = json ? '' : 'Il diagramma è molto grande: è stato aggiunto, ma non potrai riaprirlo per modificarlo.'; newForm(ed, stt); };
-      const go = load => openCreator({ load, back: () => newForm(ed, stt), backLabel: '← Dati ' + K.noun, to: 'alla variabile', room: () => MAXI - (vtotal() - freed()),
+      const go = load => openCreator({ load, back: () => newForm(ed, stt), backLabel: '← Dati ' + K.noun, to: 'alla variabile', room: () => MAXI - (vtotal() - freed()), draftKey: kind + '_' + (ed ? ed.ID : 'nuovo') + '_v' + i,
         add: (imgs, json) => { clearDiag(); imgs.forEach(x => v.pending.push(Object.assign(x, { diag: true }))); done(json); },
         addGif: (gif, first, json) => { clearDiag(); v.pending.push(Object.assign(first, { diag: true })); v.vid.pending = gif; v.vid.drop = false; done(json); } });
       msg.textContent = 'Carico il diagramma…';
       try { const load = v.dg.json || (v.dg.id ? await server('getVarDiagram', v.dg.id) : await mainDiag()); msg.textContent = ''; go(load); }
       catch (e) { msg.textContent = 'Non riesco a caricare il diagramma: ' + e.message; }
     };
-    const rmv = h('button', { type: 'button', class: 'rm', onclick: () => { vars.splice(i, 1); redraw(); } }, 'Rimuovi variabile');
+    const rmv = h('button', { type: 'button', class: 'rm', onclick: () => { vars.splice(i, 1); dropDrafts(kind + '_' + (ed ? ed.ID : 'nuovo') + '_v'); redraw(); } }, 'Rimuovi variabile');   // gli indici cambiano: le copie delle variabili non valgono piu
     drawT();
     return h('div', { class: 'varcard' }, h('div', { class: 'row2' }, h('b', {}, 'Variabile ' + (i + 1)), name, rmv), txt, thumbs, h('div', { class: 'row2' }, file, dr), msg);
   }
@@ -3851,6 +4003,7 @@ function newForm(ed, draft, kind0) {
       let newId = null;
       if (ed) await server('replaceExercise', ed.ID, d, imgs, [...keep], vp, vid.drop && !vp, kind, vpay); else newId = await server('addExercise', d, imgs, vp, kind, vpay);
       dropList(kind);   // scheda salvata: l elenco si ricarica alla prossima apertura
+      dropDrafts(kind + '_' + (ed ? ed.ID : 'nuovo'));   // scheda salvata: le copie di sicurezza dei suoi disegni non servono piu
       if (!ed && kind === 'esercizi' && PICKRET) { PICKRET.added(newId); return; }
       show(back(), h('h2', {}, ed ? 'Modifiche salvate' : K.Noun + ' aggiunto'),
         h('p', { class: 'msg' }, ed ? 'Grazie! \u00c8 stata creata una nuova versione ' + K.of + '; la precedente \u00e8 conservata nel foglio.' : 'Grazie! ' + K.the + ' \u00e8 gi\u00e0 nell\u2019archivio.'),
