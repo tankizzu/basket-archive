@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 a8b02b7a0f16...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 29b065a9ecc7...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -848,8 +848,9 @@ async function route(r) {
 }
 function startRoute() {
   try {
-    google.script.history.setChangeHandler(e => { const r = e && e.location ? e.location.hash : ''; if (r !== ROUTE) { ROUTE = r; route(r); } });
-    google.script.url.getLocation(loc => { const r = loc && loc.hash ? loc.hash : ''; ROUTE = r; route(r); });
+    // le voci di guardia del Drawing tool (/~dN) valgono come la pagina sotto: tornandoci non si ricostruisce il modulo
+    google.script.history.setChangeHandler(e => { const r = crBase(e && e.location ? e.location.hash : ''); if (crBack()) return; if (r !== ROUTE) { ROUTE = r; route(r); } });
+    google.script.url.getLocation(loc => { const r = crBase(loc && loc.hash ? loc.hash : ''); ROUTE = r; route(r); });
   } catch (e) { home(); }
 }
 
@@ -3532,6 +3533,31 @@ function openCreator(opts) {   // opts = null: libero (scarica). opts = {back, a
   show(host);
   Creator.mount(host, { embed, back: embed ? opts.back : home, backLabel: embed ? (opts.backLabel || '\u2190 Dati esercizio') : '\u2190 Home', to: embed ? opts.to : null,
     add: embed ? opts.add : null, addGif: embed ? opts.addGif : null, room: embed ? opts.room : null, load: embed ? opts.load : null });
+  crGuard(host);
+}
+// GESTO INDIETRO NEL DRAWING TOOL (Android: scorrere dal bordo dello schermo): non si esce dalla pagina, si annulla l ultima azione.
+// All apertura si aggiunge alla cronologia una voce "di guardia" (indirizzo della pagina + /~dN, che route() ignora).
+// Se arriva un cambio di indirizzo mentre il Drawing tool e aperto, si rimette una guardia nuova e si preme Annulla.
+// Chrome puo saltare le voci aggiunte senza un tocco dell utente: al primo tocco sul Drawing tool dopo un Indietro la guardia si rimette.
+// Si esce solo con i pulsanti del Drawing tool. Dopo l uscita, il primo Indietro consuma la guardia rimasta (stessa pagina, nessun effetto).
+let CRG = null, CRG_N = 0;
+function crBase(r) { r = String(r || '').replace(/^#/, ''); const i = r.indexOf('~d') === 0 ? 0 : r.lastIndexOf('/~d'); return i < 0 ? r : r.slice(0, i); }   // indirizzo senza la guardia
+function crPush(fromTouch) {
+  if (!CRG) return;
+  const base = CRG.base, g = (base ? base + '/' : '') + '~d' + (++CRG_N);
+  try { google.script.history.push({ r: g }, {}, g); CRG.touch = !!fromTouch; } catch (e) { /* fuori da Apps Script: niente */ }
+}
+function crGuard(host) {
+  CRG = { host, base: crBase(ROUTE), touch: false };
+  crPush(true);   // apertura: arriva da un clic
+  host.addEventListener('pointerdown', () => { if (CRG && CRG.host === host && !CRG.touch) crPush(true); }, true);
+}
+function crBack() {   // true = cambio di indirizzo assorbito dal Drawing tool aperto
+  if (!CRG) return false;
+  if (!CRG.host.isConnected) { CRG = null; return false; }
+  crPush(false);
+  const u = CRG.host.querySelector('#undo'); if (u) u.click();
+  return true;
 }
 
 // Nome al passaggio del mouse sui pulsanti del Drawing tool, solo con mouse (non su telefono e touch).
