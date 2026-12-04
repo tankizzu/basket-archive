@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 5794ee572ece...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 f40292eb9a89...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -167,6 +167,7 @@ dialog .simrow img,.simrow .simimg{width:84px;height:63px;flex:none;margin:0;max
 .tbody{display:grid;gap:8px;padding:10px 12px;border:2px solid var(--line);border-left:4px solid var(--lane);border-radius:4px;background:var(--card)}
 .tfine .tbody{border-left-color:var(--wood)}
 .tatt .tbody{border-left-color:var(--ok)}
+.tattc .tbody{padding:6px 12px}.tattc .tcol{padding-top:6px}
 textarea.grow{resize:vertical;min-height:4.5em;overflow:hidden}
 .taex{display:grid;gap:6px;padding:8px 10px;border:2px dashed var(--line);border-radius:4px}.taex h4{margin:0;font-size:1rem}
 .tvars{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.9rem}.tvars>span{font-weight:600}.tvars label{display:flex;gap:6px;align-items:center;font-weight:400}.tvars input[type=checkbox]{width:auto}
@@ -221,12 +222,19 @@ dialog.small{max-width:360px}
 .tprint{margin-bottom:10px;break-inside:avoid}.tprint h3{margin:0;font-size:1.05rem}
 .timgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.timgs img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
 .tsvo{margin:0;white-space:pre-wrap}
-/* Righe allenamento a schermo con diagrammi: in colonna (titolo, diagrammi, testo); se la riga e larga almeno 700px diagrammi a sinistra (2/3) e testo a destra (1/3) */
+/* Righe allenamento a schermo con diagrammi: in colonna (titolo, diagrammi 2 per riga, testo); se la riga e larga almeno 620px diagrammi piccoli (165px) a sinistra, affiancati e a capo dopo 3 (dopo 2 se sono 4), testo a destra nel resto */
 .tspc{container-type:inline-size}
 .tsp{display:grid;gap:8px 16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "d" "r"}
-.tsp>.tsh{grid-area:h;min-width:0}.tsp>.timgs{grid-area:d;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.tsp>.tsr{grid-area:r;display:grid;gap:8px;align-content:start;min-width:0}
-.tsp .gth{max-width:720px}.tsp .thead{flex-wrap:wrap}
-@container (min-width:700px){.tsp{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-areas:"d h" "d r";grid-template-rows:auto 1fr;align-items:start}}
+.tsp>.tsh{grid-area:h;min-width:0}.tsp>.timgs{grid-area:d;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}.tsp>.tsr{grid-area:r;display:grid;gap:8px;align-content:start;min-width:0}
+.tsp .gth{cursor:zoom-in}.tsp .thead{flex-wrap:wrap}
+@container (min-width:620px){.tsp{grid-template-columns:auto minmax(260px,1fr);grid-template-areas:"d h" "d r";grid-template-rows:auto 1fr;align-items:start}.tsp>.timgs{display:flex;flex-wrap:wrap;max-width:507px}.tsp>.timgs.t4{max-width:336px}.tsp>.timgs>.gth{width:165px;flex:none}}
+/* Modifica allenamento su PC (da 1100px, vedi sidePlace in newTraining): pulsanti principali, totale e foglio nel pannello a destra che resta fermo */
+.tmain{display:grid;gap:14px;min-width:0}.tmain>.actions[hidden]{display:none}
+form.tform.tsideon{grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start}
+.tsideon>.tside{position:sticky;top:12px;display:grid;gap:8px;padding:12px;border:2px solid var(--line);border-radius:4px;background:var(--card);max-height:calc(100vh - 24px);overflow:auto}
+.tsideon>.tside button{width:100%;padding:10px 12px;font-weight:700;border-radius:4px;cursor:pointer;border:2px solid var(--lane);background:var(--card);color:var(--lane);line-height:1.25;text-align:center}
+.tsideon>.tside button.go{background:var(--lane);color:var(--on-lane)}.tsideon>.tside button:disabled{opacity:.5;cursor:default}.tsideon>.tside button:not(:disabled):hover{border-color:var(--wood)}
+.tsideon>.tside p{margin:0}.tsideon>.tside .tsum{font-size:.9rem}
 @media print{.noprint,.fab,.zoom,.back{display:none!important}body{background:#fff;color:#000}main{padding:0;max-width:none}.tbody{border-color:#999}.timgs{grid-template-columns:repeat(3,1fr)}}
 .credit{position:fixed;left:12px;bottom:10px;z-index:3;font-size:.75rem;color:var(--mute);background:var(--paper);padding:2px 8px;border-radius:99px;opacity:.9;pointer-events:none}
 @media print{.credit{position:static;margin-top:16px;background:none;padding:0}}
@@ -4705,12 +4713,54 @@ function dragRow(g, row, list, drop) {
   });
 }
 
-// Riga di allenamento a schermo (vista e modifica). Con diagrammi: titolo (head), diagrammi grandi (al massimo 6, clic = ingrandimento) e testo (rest) nella griglia tsp;
-// senza diagrammi gli elementi restano come prima e il testo occupa tutta la riga
-const tImgs = imgs => h('div', { class: 'timgs' }, imgs.slice(0, 6).map((u, k) => h('button', { type: 'button', class: 'gth', onclick: () => lightbox(imgs, k) }, h('img', { src: thumb(u, 800), alt: 'Diagramma' }))));
+// Riga di allenamento a schermo (vista e modifica). Con diagrammi: titolo (head), diagrammi piccoli (al massimo 6, clic = ingrandimento) e testo (rest) nella griglia tsp;
+// senza diagrammi gli elementi restano come prima e il testo occupa tutta la riga. t4: con 4 diagrammi due file da 2
+const tImgs = imgs => h('div', { class: imgs.slice(0, 6).length === 4 ? 'timgs t4' : 'timgs' }, imgs.slice(0, 6).map((u, k) => h('button', { type: 'button', class: 'gth', onclick: () => lightbox(imgs, k) }, h('img', { src: thumb(u, 400), alt: 'Diagramma', loading: 'lazy' }))));
 const tSplit = (head, imgs, rest) => imgs.length ? [h('div', { class: 'tspc' }, h('div', { class: 'tsp' }, h('div', { class: 'tsh' }, head), tImgs(imgs), h('div', { class: 'tsr' }, rest)))] : [head].concat(rest);
 
+// BOZZA DELL ALLENAMENTO: copia di sicurezza nel dispositivo (localStorage) mentre il modulo e aperto, una per contesto:
+// ba_bozza_all_nuovo (nuovo allenamento) oppure ba_bozza_all_ID (modifica). Si cancella dopo il salvataggio riuscito nell archivio.
+// Contenuto: { t: data e ora in millisecondi, id, vals: campi del modulo, prog: programma come lo salva il server }. Mai sul server.
+const BZ_DAYS = 30;   // bozze piu vecchie: ignorate e cancellate
+const bzKey = id => 'ba_bozza_all_' + (id ? String(id) : 'nuovo');
+function bzRead(id) {
+  try {
+    const o = JSON.parse(localStorage.getItem(bzKey(id)) || 'null');
+    if (!o || !+o.t || !o.vals || typeof o.prog !== 'string') return null;
+    if (Date.now() - o.t > BZ_DAYS * 864e5) { localStorage.removeItem(bzKey(id)); return null; }
+    return o;
+  } catch (e) { return null; }   // memoria del dispositivo non disponibile o bozza illeggibile
+}
+function bzDrop(id) { try { localStorage.removeItem(bzKey(id)); } catch (e) { /* memoria del dispositivo non disponibile */ } }
+// BOZZE PRECEDENTI: chiave ba_bozza_all_..._prec = elenco di bozze vecchie che non sono state ne riprese ne scartate.
+// Una bozza vecchia ci finisce quando si lavora senza sceglierla: cosi non si perde mai senza una scelta esplicita (o dopo 30 giorni)
+const bzOk = o => !!(o && +o.t && o.vals && typeof o.prog === 'string' && Date.now() - o.t <= BZ_DAYS * 864e5);
+function bzPrec(id) {
+  try {
+    const a = JSON.parse(localStorage.getItem(bzKey(id) + '_prec') || '[]'), v = Array.isArray(a) ? a.filter(bzOk) : [];
+    if (!Array.isArray(a) || v.length !== a.length) bzSetPrec(id, v);   // via le scadute
+    return v;
+  } catch (e) { return []; }
+}
+function bzSetPrec(id, a) {   // true = scritto
+  try { if (a.length) localStorage.setItem(bzKey(id) + '_prec', JSON.stringify(a)); else localStorage.removeItem(bzKey(id) + '_prec'); return true; } catch (e) { return false; }
+}
+const bzWhen = t => { const d = new Date(+t); return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ' alle ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
+// bozza letta -> parametro draft di newTraining (stessa forma del ritorno da Modifica esercizio). base '-': nessuno stato coincide con l originale, la bozza ripresa non si cancella da sola
+const bzDraft = o => ({ vals: o.vals, prog: parseProg(o.prog), bz: { base: '-', last: null, done: false, t: o.t } });   // t: la bozza corrente e quella ripresa
+function bzAskDrop(id, after) {   // after() cancella la bozza scelta
+  cfm.replaceChildren(h('div', { class: 'dinner' }, h('h2', {}, 'Scartare la bozza?'),
+    h('p', {}, 'Le modifiche non salvate di questa bozza andranno perse.'),
+    h('div', { class: 'row' }, h('button', { onclick: () => cfm.close() }, 'Annulla'), h('button', { class: 'danger', onclick: () => { cfm.close(); after(); } }, 'Sì, scartala'))));
+  cfm.showModal();
+}
+let BZ_FLUSH = null;   // salvataggio immediato della bozza dell ultimo modulo allenamento aperto
+let TSIDE_OFF = null;   // toglie l ascolto della larghezza (pannello a destra) del modulo allenamento aperto prima
+window.addEventListener('pagehide', () => { if (BZ_FLUSH) BZ_FLUSH(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && BZ_FLUSH) BZ_FLUSH(); });
+
 async function newTraining(ed, draft) {
+  if (TSIDE_OFF) { TSIDE_OFF(); TSIDE_OFF = null; }   // una sola apertura ascolta la larghezza: gli ascoltatori non si accumulano
   ed = ed && ed.ID ? ed : null;
   if (!ed && !draft) setRoute('nuovo/allenamenti');
   show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'), h('p', {}, 'Caricamento…'));
@@ -4729,6 +4779,35 @@ async function newTraining(ed, draft) {
     ctl.push(h('label', {}, lab, i));
   });
   const collect = () => { const d = {}; Object.keys(get).forEach(k => d[k] = get[k]()); return d; };
+  // BOZZA: bz passa da una sessione all altra del modulo (Aggiungi esercizi, Modifica esercizio, Stampa senza salvare) dentro draft.
+  // base = stato all apertura (si salva solo se diverso), last = ultimo stato scritto, done = allenamento salvato nell archivio,
+  // t = data e ora dell ultima bozza scritta (o ripresa) da questo lavoro: la bozza corrente e sua solo se ha la stessa t.
+  // Una bozza corrente con t diversa (vecchia, o scritta da un altra scheda) non si sovrascrive e non si cancella: passa fra le precedenti
+  const bz = draft && draft.bz ? draft.bz : { base: null, last: null, done: false, t: null }, bzId = ed ? ed.ID : '';
+  let bzT = 0, bzBox = null;
+  const bzLab = {};   // righe dell avviso per data e ora della bozza (per scrivere precedente quando la corrente passa fra le precedenti)
+  const bzSig = () => JSON.stringify(collect()) + progJson();
+  const bzFull = () => { if (bz.full) return; bz.full = true; out.replaceChildren(h('p', { class: 'msg err' }, 'Memoria del browser piena: la copia di sicurezza non è stata salvata, salva l’allenamento.')); };
+  const bzMineDrop = () => { const cur = bzRead(bzId); if (cur && cur.t === bz.t) bzDrop(bzId); };   // cancella la bozza corrente solo se e di questo lavoro
+  const bzNow = () => {   // true = il lavoro di adesso ha la sua copia (o non serve), false = copia non scritta
+    clearTimeout(bzT);
+    if (bz.done) return true;
+    let s = ''; try { s = bzSig(); } catch (e) { return false; }
+    if (s === bz.base) { if (bz.last != null) { bzMineDrop(); bz.last = null; } return true; }   // tornato com era: via la bozza scritta in questa apertura
+    const cur = bzRead(bzId);
+    if (s === bz.last && cur && cur.t === bz.t) return true;
+    if (cur && cur.t !== bz.t) {   // bozza non di questo lavoro: passa fra le precedenti (l avviso resta)
+      const a = bzPrec(bzId);
+      if (!a.some(x => x.t === cur.t) && !bzSetPrec(bzId, a.concat([cur]))) { bzFull(); return false; }   // non si riesce a metterla da parte: non la si sovrascrive
+      if (bzLab[cur.t]) bzLab[cur.t].textContent = 'C’è una bozza precedente non salvata del ' + bzWhen(cur.t) + '.';
+    }
+    const t = Date.now();
+    try { localStorage.setItem(bzKey(bzId), JSON.stringify({ t, id: bzId, vals: collect(), prog: progJson() })); bz.last = s; bz.t = t; bz.full = false; }
+    catch (e) { bzFull(); return false; }   // memoria piena o non disponibile: il modulo continua, con un avviso
+    return true;
+  };
+  const bzLater = () => { clearTimeout(bzT); bzT = setTimeout(bzNow, 800); };
+  BZ_FLUSH = bzNow;
   const list = h('div', { class: 'tlist' }), sum = h('p', { class: 'tsum' }), fog = h('p', { class: 'tsum' }), fogw = h('div', { class: 'tfogw' });
   let fitT = 0;   // timer degli avvisi del foglio (vedi drawSum)
   const moveIt = (i, j) => { if (j < 0 || j >= prog.items.length) return; const t = prog.items[i]; prog.items[i] = prog.items[j]; prog.items[j] = t; drawList(); };
@@ -4801,7 +4880,7 @@ async function newTraining(ed, draft) {
     ordB.hidden = sorting || prog.items.length < 2; addB.hidden = sorting;
     if (sorting) {   // RIORDINA: al posto della lista, la lista compatta delle voci del programma (non della attivazione). Le voci variabile si spostano singolarmente, come con Su e Giù
       list.replaceChildren(sortPanel(prog.items, 'Riordina gli esercizi', it => { const e = exOf(it.id), img = exImgs(it, e, prog.items)[0];
-        return { img: img ? thumb(img, 200) : '', tit: exTitle(it, e, prog.items), sub: durTxt(it.min, it.lr) }; }, () => {}, () => { sorting = false; drawList(); }));
+        return { img: img ? thumb(img, 200) : '', tit: exTitle(it, e, prog.items), sub: durTxt(it.min, it.lr) }; }, bzLater, () => { sorting = false; drawList(); }));
       drawSum(); return;
     }
     const amin = h('input', { type: 'number', min: '0', step: '5', value: String(prog.inizio.min || 0), 'aria-label': 'Minuti di attivazione', class: 'tmin' });
@@ -4822,7 +4901,12 @@ async function newTraining(ed, draft) {
           h('button', { type: 'button', class: 'rm', onclick: () => { aex.splice(i, 1); drawList(); } }, 'Rimuovi'))]));
     });
     const attAdd = h('button', { type: 'button', class: 'dbtn dbtn-s', onclick: () => pickFor(chosen => chosen.forEach(e => aex.push({ id: e.ID, testo: '', tit: title(e), img: imgTokens(e['Immagine'])[0] || '', vt: vtAll(e, true) }))) }, '+ Esercizi dall’archivio per l’attivazione');
-    const att = h('div', { class: 'trow2 tfine tatt' }, timeCol(0, prog.inizio.min), h('div', { class: 'tbody' }, h('div', { class: 'thead' }, h('div', {}, h('b', {}, 'Attivazione')), h('label', { class: 'tminl' }, 'Minuti', amin)), atxt, ...arows, attAdd));
+    // ATTIVAZIONE COMPATTA (prog.inizio.mini): solo la frase, gli esercizi dell archivio restano nel programma ma non si vedono e non si stampano
+    const mini = !!prog.inizio.mini, amini = h('input', { type: 'checkbox' }); amini.checked = mini;
+    amini.addEventListener('change', () => { if (amini.checked) prog.inizio.mini = true; else delete prog.inizio.mini; drawList(); });
+    const amBox = h('div', { class: 'tvars' }, h('label', {}, amini, 'Solo una frase, senza diagramma'),
+      mini && aex.length ? h('small', { class: 'hint', style: 'flex-basis:100%' }, 'Gli esercizi dell’archivio dell’attivazione restano salvati ma non si vedono e non si stampano.') : '');
+    const att = h('div', { class: 'trow2 tfine tatt' }, timeCol(0, prog.inizio.min), h('div', { class: 'tbody' }, h('div', { class: 'thead' }, h('div', {}, h('b', {}, 'Attivazione')), h('label', { class: 'tminl' }, 'Minuti', amin)), amBox, atxt, ...(mini ? [] : arows), mini ? '' : attAdd));
     let t = +prog.inizio.min || 0;
     const rows = prog.items.map((it, i) => {
       const e = exOf(it.id), orig = exOrig(it, e, prog.items);
@@ -4868,7 +4952,9 @@ async function newTraining(ed, draft) {
     sum.className = 'tsum' + (dur && tot > dur ? ' over' : '');
     sum.textContent = 'Totale: ' + tot + ' minuti' + (dur ? (tot > dur ? ' · ' + (tot - dur) + ' minuti oltre la durata prevista (' + dur + ')' : ' · ' + (dur - tot) + ' minuti liberi su ' + dur) : '');
     // foglio stampato: 1 striscia per titolo e attivazione, 1 per ogni voce (2 per Sinistra e destra su due righe con diagramma); oltre 8 solo avviso, la stampa resta possibile
-    const n = 1 + prog.items.reduce((k, it) => k + (it.lr && +it.lrp === 2 && lrCan(it, exOf(it.id), prog.items) ? 2 : 1), 0), pg = Math.ceil(n / 4);
+    // attivazione compatta con esercizi: niente striscia di testa (fascia sopra il primo esercizio, stessa regola di sheetFit)
+    const top = !!(prog.inizio.mini && prog.items.length && (+prog.inizio.min || prog.inizio.testo));
+    const n = (top ? 0 : 1) + prog.items.reduce((k, it) => k + (it.lr && +it.lrp === 2 && lrCan(it, exOf(it.id), prog.items) ? 2 : 1), 0), pg = Math.ceil(n / 4);
     fog.className = 'tsum' + (n > 8 ? ' over' : '');
     fog.textContent = 'Foglio: ' + n + (n === 1 ? ' striscia' : ' strisce') + ' su 8 (' + pg + (pg === 1 ? ' pagina' : ' pagine') + ')' + (n > 8 ? ': oltre le 2 pagine' : '');
     // avvisi del foglio (misure del testo): subito per i clic, 250 ms dopo l ultimo tasto mentre si scrive (typing = true)
@@ -4881,18 +4967,18 @@ async function newTraining(ed, draft) {
     Array.isArray(it.vin) && it.vin.length ? { vin: it.vin.map(x => Array.isArray(x.s) ? { k: x.k, s: x.s.slice() } : { k: x.k }) } : {});   // vin solo sulle voci centrali (in attivazione non si crea)
   const sJson = it => Array.isArray(it.s) ? { s: it.s.slice() } : {};   // immagini scelte di una voce variabile
   const lrJson = it => it.lr ? Object.assign({ lr: 1 }, +it.lrp === 2 ? { lrp: 2 } : {}) : {};   // Sinistra e destra (assenti = voce normale)
-  const progJson = () => JSON.stringify({ inizio: { min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it), lrJson(it))), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
+  const progJson = () => JSON.stringify({ inizio: Object.assign({ min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, prog.inizio.mini ? { mini: true } : {}), items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it), lrJson(it))), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
   const addB = h('button', { type: 'button', class: 'dbtn' }, '+ Aggiungi esercizi dall’archivio');
   let sorting = false;   // lista compatta Riordina aperta (vedi drawList)
   const ordB = h('button', { type: 'button', class: 'dbtn', onclick: () => { sorting = true; drawList(); } }, '⇅ Riordina gli esercizi');
   function pickFor(add) {   // scelta dall'archivio esercizi; poi si torna al modulo con gli esercizi aggiunti
-    const stt = { vals: collect(), prog };
+    bzNow(); const stt = { vals: collect(), prog, bz };
     const back2 = () => newTraining(ed, stt);
     archive('esercizi', { sel: new Map(), cancel: back2, done: chosen => { add(chosen); back2(); } });
   }
   function editEx(e) {   // modifica dell esercizio nell archivio; salvando o annullando si torna al modulo com era (le voci seguono la nuova versione tramite exOf)
-    const stt = { vals: collect(), prog };
-    EDITRET = { id: e.ID, done: () => { EDITRET = null; newTraining(ed, stt); } };
+    bzNow(); const stt = { vals: collect(), prog, bz };
+    EDITRET ={ id: e.ID, done: () => { EDITRET = null; newTraining(ed, stt); } };
     newForm(e);
   }
   // una voce per ogni variabile con immagini o diagrammi (le altre vanno nel titolo dell esercizio, tramite vt)
@@ -4916,9 +5002,11 @@ async function newTraining(ed, draft) {
     if (!prog.items.length) { out.replaceChildren(h('p', { class: 'msg err' }, 'Aggiungi almeno un esercizio.')); return; }
     if (tooMany()) return;
     d['Programma'] = progJson();
+    bzNow();   // copia aggiornata prima di inviare: se il salvataggio non riesce, la bozza resta
     btn.disabled = true; out.replaceChildren(h('p', { class: 'msg' }, 'Salvataggio in corso…'));
     try {
       const id = await server('saveTraining', ed ? ed.ID : '', d);
+      bz.done = true; clearTimeout(bzT); bzMineDrop();   // salvato nell archivio: la bozza di questo lavoro non serve piu (le altre restano)
       dropList('allenamenti');   // allenamento salvato: l elenco si ricarica alla prossima apertura
       trainView(Object.assign({}, d, { ID: id, __kind: 'allenamenti' }), { notice: ed ? 'Modifiche salvate.' : 'Allenamento salvato nell’archivio.' });
     } catch (e) { dropList('allenamenti'); btn.disabled = false; out.replaceChildren(h('p', { class: 'msg err' }, 'Non salvato: ' + e.message)); }
@@ -4928,7 +5016,7 @@ async function newTraining(ed, draft) {
   printB.onclick = () => {
     if (!prog.items.length) { out.replaceChildren(h('p', { class: 'msg err' }, 'Aggiungi almeno un esercizio.')); return; }
     if (tooMany()) return;
-    const stt = { vals: collect(), prog }, d = Object.assign(collect(), { Programma: progJson(), __kind: 'allenamenti' });
+    bzNow(); const stt = { vals: collect(), prog, bz }, d = Object.assign(collect(), { Programma: progJson(), __kind: 'allenamenti' });
     askSession(sess => trainView(d, { sess, print: true, back: () => newTraining(ed, stt), backLabel: '← Torna all’allenamento' }));
   };
   const dlB = h('button', { type: 'button' }, 'Scarica senza salvare');
@@ -4939,11 +5027,53 @@ async function newTraining(ed, draft) {
     askSession(sess => downloadTraining(d, sess), 'Scarica PDF');
   };
   const cats = h('datalist', { id: 'tcat' }, OPT['Età/Categoria'].map(x => h('option', { value: x })));
-  show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'),
-    h('form', { class: 'tform', onsubmit: e => e.preventDefault() }, h('div', { class: 'actions' }, topSave(btn, out)), ctl, cats,
-      h('div', { class: 'fld' }, h('span', {}, 'Esercizi'), h('small', {}, 'A sinistra i minuti dall’inizio dell’allenamento. Gli orari veri si calcolano quando stampi, dall’ora d’inizio.'), addB, ordB, list, sum, fog, fogw),
-      out, h('div', { class: 'actions' }, btn, printB, dlB)));
+  if (bz.base == null) { try { bz.base = bzSig(); } catch (e) { bz.base = '-'; } }   // stato all apertura: aprire e chiudere senza modifiche non crea bozze
+  // AVVISO DELLE BOZZE (a ogni apertura, anche al ritorno da Modifica esercizio): la bozza corrente se non e di questo lavoro, e le precedenti.
+  // Resta finche l utente non sceglie Riprendi o Scartala per ciascuna
+  const bzFail = () => out.replaceChildren(h('p', { class: 'msg err' }, 'Memoria del dispositivo piena o non disponibile: non riesco a riprendere la bozza.'));
+  const bzTake = x => {   // Riprendi: il lavoro di adesso resta come bozza (corrente o precedente), nulla si perde
+    if (!bzNow()) { bzFail(); return; }   // lavoro di adesso senza copia: il modulo resta com e
+    const cur = bzRead(bzId);
+    if (!cur || cur.t !== x.t) {   // presa dalle precedenti: la corrente passa fra le precedenti, la scelta diventa la corrente
+      const a = bzPrec(bzId);
+      if (cur && !a.some(y => y.t === cur.t) && !bzSetPrec(bzId, a.concat([cur]))) { bzFail(); return; }
+      try { localStorage.setItem(bzKey(bzId), JSON.stringify(x)); } catch (e) { bzFail(); return; }
+      bzSetPrec(bzId, bzPrec(bzId).filter(y => y.t !== x.t));
+    }
+    bz.done = true; clearTimeout(bzT); newTraining(ed, bzDraft(x));
+  };
+  const bzToss = (x, row) => bzAskDrop(bzId, () => {   // Scartala: si cancella solo la bozza scelta, cercata per data e ora
+    const cur = bzRead(bzId);
+    if (cur && cur.t === x.t) bzDrop(bzId); else bzSetPrec(bzId, bzPrec(bzId).filter(y => y.t !== x.t));
+    row.remove(); if (bzBox && !bzBox.childElementCount) { bzBox.remove(); bzBox = null; }
+    bz.last = null; bzLater();   // se nel frattempo il lavoro di adesso e stato scritto, si riscrive
+  });
+  const bzCur = (c => c && c.t !== bz.t ? c : null)(bzRead(bzId)), bzRows = (bzCur ? [bzCur] : []).concat(bzPrec(bzId).filter(x => !bzCur || x.t !== bzCur.t)).sort((x, y) => y.t - x.t);
+  if (bzRows.length) bzBox = h('div', { class: 'msg', role: 'status' }, bzRows.map(x => {
+    const lab = bzLab[x.t] = h('p', { style: 'margin:0' }, (bzCur && x.t === bzCur.t ? 'C’è una bozza non salvata del ' : 'C’è una bozza precedente non salvata del ') + bzWhen(x.t) + '.'), row = h('div', {}, lab);
+    row.append(h('div', { class: 'row', style: 'margin:6px 0 10px' }, h('button', { type: 'button', class: 'go', onclick: () => bzTake(x) }, 'Riprendi la bozza'),
+      h('button', { type: 'button', onclick: () => bzToss(x, row) }, 'Scartala')));
+    return row;
+  }));
+  const fld = h('div', { class: 'fld' }, h('span', {}, 'Esercizi'), h('small', {}, 'A sinistra i minuti dall’inizio dell’allenamento. Gli orari veri si calcolano quando stampi, dall’ora d’inizio.'), addB, ordB, list, sum, fog, fogw);
+  const acts = h('div', { class: 'actions' }, btn, printB, dlB), side = h('aside', { class: 'tside noprint', 'aria-label': 'Pulsanti dell’allenamento', hidden: '' });
+  const topA = h('div', { class: 'actions' }, topSave(btn, out));   // Salva in alto: nascosto con il pannello a destra (che ha gia Salva)
+  const form = h('form', { class: 'tform', onsubmit: e => e.preventDefault(), oninput: bzLater, onchange: bzLater, onclick: bzLater },
+    h('div', { class: 'tmain' }, topA, ctl, cats, fld, out, acts), side);
+  // PANNELLO A DESTRA (schermi da 1100px): si spostano gli stessi elementi (stessi gestori), sotto la soglia tornano al loro posto nel modulo
+  const wideQ = window.matchMedia ? matchMedia('(min-width:1100px)') : { matches: false };
+  const sidePlace = () => {
+    if (!form.isConnected) { if (wideQ.removeEventListener) wideQ.removeEventListener('change', sidePlace); return; }   // modulo chiuso: niente piu ascolto
+    const on = !!wideQ.matches;
+    if (on === form.classList.contains('tsideon')) return;
+    form.classList.toggle('tsideon', on); side.hidden = !on; acts.hidden = on; topA.hidden = on;
+    if (on) side.append(btn, addB, ordB, printB, dlB, out, sum, fog);
+    else { list.before(addB, ordB); list.after(sum, fog); acts.before(out); acts.append(btn, printB, dlB); }
+  };
+  show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'), bzBox || '', form);
+  sidePlace(); if (wideQ.addEventListener) { wideQ.addEventListener('change', sidePlace); TSIDE_OFF = () => wideQ.removeEventListener('change', sidePlace); }
   drawList();
+  bzLater();   // ritorno da Aggiungi esercizi o da Modifica esercizio: il programma puo essere cambiato fuori dal modulo
 }
 
 // Avviso in basso (per il PDF in preparazione)
@@ -4961,9 +5091,10 @@ function trainData(d, sess) {
     .concat([['Durata', tot + ' minuti'], ['Categoria', d['Età/Categoria']]]).filter(x => x[1]);
   const span = (a, m) => s0 == null ? 'dal ' + a + '′' : m2hm(s0 + a) + ' – ' + m2hm(s0 + a + m);
   // attivazione: nel titolo solo i nomi delle variabili senza testo; quelle con testo vanno sotto (nome in grassetto e testo)
-  const ax = attEx(p).map(it => { const e = exOf(it.id), vn = varNotes(it, e, true), bare = vn.filter(n => !n[1]).map(n => n[0]);
+  // attivazione compatta (mini): solo la frase, gli esercizi dell archivio non si stampano (restano nel programma)
+  const mini = !!p.inizio.mini, ax = mini ? [] : attEx(p).map(it => { const e = exOf(it.id), vn = varNotes(it, e, true), bare = vn.filter(n => !n[1]).map(n => n[0]);
     return { title: exTitle(it, e) + (bare.length ? ' · ' + (bare.length === 1 ? 'Variabile: ' : 'Variabili: ') + bare.join(', ') : ''), svo: exSvo(it, e), vars: vn.filter(n => n[1]) }; });
-  const inizio = (+p.inizio.min || p.inizio.testo || ax.length) ? { time: tLabel(0, s0), span: span(0, +p.inizio.min || 0), min: (+p.inizio.min || 0) + '′', title: 'Attivazione', svo: p.inizio.testo || '', ex: ax, imgs: [] } : null;
+  const inizio = (+p.inizio.min || p.inizio.testo || ax.length) ? Object.assign({ time: tLabel(0, s0), span: span(0, +p.inizio.min || 0), min: (+p.inizio.min || 0) + '′', title: 'Attivazione', svo: p.inizio.testo || '', ex: ax, imgs: [] }, mini ? { mini: true } : {}) : null;
   t = +p.inizio.min || 0;
   const items = [].concat(...p.items.map((it, i) => { const e = exOf(it.id), m = +it.min || 0, im = stripImgs(it, e, p.items), r = { num: i + 1, time: tLabel(t, s0), span: span(t, m), min: m + '′', title: exTitle(it, e, p.items), svo: exSvo(it, e, p.items), vars: varNotes(it, e, false, p.items), imgs: im.slice(0, SHEET_MAXIMG), nimg: im.length };
     if (it.lr) { const x = lrRows(it, e, p.items, r, im, m, t, s0, span); t += itMin(it); return x; }   // Sinistra e destra: una o due strisce
@@ -5223,17 +5354,32 @@ function mmOf(el) { document.body.append(el); const v = el.offsetHeight * 25.4 /
 const notesP = (vars, f) => (vars || []).map(n => h('p', { style: pSt(f) }, h('b', {}, n[0]), n[1] ? ' ' + n[1] : ''));   // variabili: nome in grassetto e testo
 const attBody = (b, f) => [b.svo ? h('p', { style: pSt(f) }, b.svo) : '', (b.ex || []).map(x => h('div', { class: 's-aex', style: 'margin-top:2mm' }, h('h4', { style: h4St(f) }, x.title), x.svo ? h('p', { style: pSt(f) }, x.svo) : '', notesP(x.vars, f)))];
 const fineBody = (b, f) => h('p', { style: pSt(f) }, h('b', {}, b.title), b.svo ? ' ' + b.svo : '');
+// ATTIVAZIONE COMPATTA con esercizi: niente striscia di testa; titolo, dati e la riga della attivazione sono una fascia bassa (massimo HEAD_MM)
+// in cima alla prima striscia, simmetrica alla fascia di fine allenamento. Stili tutti in linea: la stessa fascia si misura a schermo e si stampa
+const HEAD_MM = 22;
+const headTop = td => !!(td.inizio && td.inizio.mini && td.items.length);   // stessa regola nel modulo (drawSum) e nel PDF (trainingPdf)
+const headBand = (td, f, st) => h('div', { class: 's-hband', style: st + 'width:194mm;box-sizing:border-box;border:.4mm solid #13202c;border-radius:2mm;padding:1.2mm 3mm;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4mm 4mm;align-items:baseline;overflow:hidden' },
+  h('h2', { style: 'margin:0;font-size:' + (f + 3.5) + 'pt;line-height:1.15;font-family:inherit;text-transform:none;letter-spacing:0' }, td.title),
+  h('span', { style: 'font-size:7pt;color:#5b6773;white-space:nowrap' }, '© Ideato da Stefano Tanca'),
+  h('ul', { style: 'grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 5mm;font-size:' + f + 'pt;line-height:1.3' }, td.meta.map(([k, v]) => h('li', {}, k + ': ', h('b', {}, v)))),
+  td.inizio ? h('div', { style: 'grid-column:1/-1;display:flex;gap:2mm;align-items:baseline;border-top:.3mm solid #c5ccd3;padding-top:.8mm' },
+    h('b', { style: 'flex:none;border:.4mm solid #27ae60;border-radius:1mm;padding:0 1.2mm;font-size:' + f + 'pt;line-height:1.3' }, td.inizio.min),
+    h('p', { style: pSt(f) + ';flex:1;min-width:0' }, h('b', {}, td.inizio.title), td.inizio.svo ? ' ' + td.inizio.svo : '')) : '');
 function fitPt(make, maxMm) {   // carattere piu grande (da 9 a 6,5 pt, passi di 0,5) con cui il blocco entra in maxMm
   for (let f = PT_MAX; f >= PT_MIN; f -= 0.5) { const mm = mmOf(make(f)); if (mm <= maxMm) return { pt: f, mm, ok: true }; }
   return { pt: PT_MIN, mm: maxMm, ok: false };
 }
 function sheetFit(td) {
-  td.attPt = PT_MAX; td.attOk = true; td.finePt = PT_MAX; td.fineMm = 0; td.fineOk = true;
+  td.attPt = PT_MAX; td.attOk = true; td.finePt = PT_MAX; td.fineMm = 0; td.fineOk = true; td.headPt = PT_MAX; td.headMm = 0; td.headOk = true; td.firstK = 1;
   if (td.fine) {   // fascia: altezza del testo, almeno 11 mm (colonna dei minuti), piu 1,5 mm di linea e spazio sopra
     const r = fitPt(f => h('div', { style: OFFS + 'width:' + FINE_TXT + 'mm' }, fineBody(td.fine, f)), FINE_MM - 1.5);
     td.finePt = r.pt; td.fineOk = r.ok; td.fineMm = Math.round(Math.min(FINE_MM, Math.max(11, r.mm) + 1.5) * 10) / 10;
   }
-  if (td.inizio) {   // spazio della attivazione: 64,25 mm utili meno riquadro dei dati, spazio (3), riga del titolo (9 + 2) e 1,5 mm di margine
+  if (headTop(td)) {   // fascia di testa: altezza misurata (almeno 10 mm, al massimo HEAD_MM); sotto, 1 mm di spazio e il primo esercizio rimpicciolito
+    const r = fitPt(f => headBand(td, f, OFFS), HEAD_MM);
+    td.headPt = r.pt; td.headOk = r.ok; td.headMm = Math.ceil(Math.min(HEAD_MM, Math.max(10, r.mm)) * 10) / 10;
+    td.firstK = (69.25 - td.headMm - 1) / 69.25;
+  } else if (td.inizio) {   // spazio della attivazione: 64,25 mm utili meno riquadro dei dati, spazio (3), riga del titolo (9 + 2) e 1,5 mm di margine
     const props = mmOf(h('div', { style: OFFS + 'width:194mm;box-sizing:border-box;border:.4mm solid;padding:2.5mm 4mm' },
       h('h2', { style: 'margin:0 0 1.5mm;font-size:15pt;line-height:1.15;font-family:inherit;text-transform:none;letter-spacing:0' }, td.title),
       h('ul', { style: 'list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5mm 6mm;font-size:9.5pt;line-height:1.4' }, td.meta.map(([k, v]) => h('li', {}, k + ': ', h('b', {}, v))), h('li', { style: 'margin-left:auto;font-size:7pt;align-self:flex-end' }, '© Ideato da Stefano Tanca'))));
@@ -5245,6 +5391,7 @@ function sheetFit(td) {
   return td;
 }
 const sheetWarn = td => [].concat(td.attOk ? [] : ['Attivazione troppo lunga per il primo quarto: accorciala.'],
+  td.headOk ? [] : ['Titolo, dati e attivazione troppo lunghi per la fascia in cima al foglio: accorcia la frase dell’attivazione.'],
   td.fineOk ? [] : ['Fine allenamento troppo lunga per la fascia in fondo al foglio: accorciala.'],
   td.items.filter(it => it.nimg > SHEET_MAXIMG).map(it => 'Esercizio ' + it.num + ': ' + it.nimg + ' immagini, si stampano solo le prime ' + SHEET_MAXIMG + '.'));
 // griglia delle immagini rimpicciolita (k minore di 1) nella ultima striscia: stesse misure della stampa moltiplicate per k
@@ -5253,7 +5400,9 @@ const imgGrid = (n, k) => { const m = v => (v * k).toFixed(2) + 'mm', l = imgLay
     : l === 'mix' ? 'grid-template-columns:' + m(56) + ' repeat(var(--c),' + m(27) + ');grid-template-rows:' + m(25.5) + ' ' + m(25.5)
     : l === 'g4' ? 'grid-template-columns:repeat(2,' + m(38) + ');grid-template-rows:repeat(2,' + m(34.4) + ')'
     : 'grid-template-columns:repeat(var(--c),' + m(27) + ');grid-template-rows:' + m(25.5) + ' ' + m(25.5); };
-const sheetSizes = td => [1].concat(td.items.map(() => 1));   // ogni blocco occupa 1 striscia (la fine allenamento non ha striscia sua)
+const sheetSizes = td => (td.headMm ? [] : [1]).concat(td.items.map(() => 1));   // ogni blocco occupa 1 striscia (la fine allenamento non ha striscia sua; con la fascia di testa nemmeno titolo e attivazione)
+// scala della striscia dell esercizio i: minore di 1 sotto la fascia di testa (primo) e sopra la fascia di fine (ultimo), entrambe se e lo stesso
+const stripK = (td, i) => (i === 0 && td.headMm ? td.firstK : 1) + (td.fine && i === td.items.length - 1 ? td.lastK : 1) - 1;
 function sheetFlow(sizes) {   // posizione delle strisce nei fogli: un blocco che non entra nel foglio passa al successivo
   let q = 0;
   const ends = sizes.map(k => { if (q % 4 && q % 4 + k > 4) q += 4 - q % 4; q += k; return q % 4 === 0; });
@@ -5266,18 +5415,23 @@ function sheetView(td) {
   const box = b => h('div', { class: 's-box' }, h('b', {}, b.min), h('span', {}, b.span));
   const band = b => h('div', { class: 's-band', style: 'height:' + (td.fineMm || FINE_MM) + 'mm' },   // fascia di fine allenamento in fondo alla striscia
     h('div', { class: 's-bl' }, h('div', { class: 's-box' }, h('b', {}, b.min)), h('small', { class: 's-tm' }, b.span)), h('div', {}, fineBody(b, td.finePt || PT_MAX)));
-  const head = h('section', cls('s-head', 0),
+  const top = !!td.headMm;   // attivazione compatta con esercizi: fascia di testa nella prima striscia, nessuna striscia di testa
+  const head = top ? '' : h('section', cls('s-head', 0),
     h('div', { class: 's-props' }, h('h2', {}, td.title),
       h('ul', { class: 's-meta' }, td.meta.map(([k, v]) => h('li', {}, k + ': ', h('b', {}, v))), h('li', { class: 's-credit' }, '© Ideato da Stefano Tanca'))),
     td.inizio ? h('div', { class: 's-att' }, h('div', { class: 's-top' }, box(td.inizio), h('h3', {}, td.inizio.title)), attBody(td.inizio, td.attPt || PT_MAX)) : '',
     td.fine && !td.items.length ? band(td.fine) : '');
   // colonna a sinistra (s-col): numero, minuti e orario, poi la linea; a destra immagini e testo. Con 4 immagini (s-g4) i diagrammi sono grandi
   // ultima striscia con la fascia di fine allenamento: colonna, immagini e testo alti 69,25 x lastK mm
-  const ex = td.items.map((it, i) => { const g4 = imgLayout(it.imgs.length) === 'g4', last = !!td.fine && i === td.items.length - 1, sk = last ? td.lastK || 1 : 1, hh = last ? 'height:' + (69.25 * sk).toFixed(2) + 'mm' : null;
-    return h('section', cls('s-ex', i + 1),
+  // prima striscia con la fascia di testa: contenuto spostato sotto la fascia (padding in alto), alto 69,25 x firstK mm (stripK se e anche la ultima)
+  const ex = td.items.map((it, i) => { const g4 = imgLayout(it.imgs.length) === 'g4', last = !!td.fine && i === td.items.length - 1, first = top && i === 0, adj = last || first, sk = adj ? stripK(td, i) : 1, hh = adj ? 'height:' + (69.25 * sk).toFixed(2) + 'mm' : null;
+    const at = cls('s-ex', i + (top ? 0 : 1));
+    if (first) at.style = (at.style ? at.style + ';' : '') + 'padding-top:' + (2.5 + td.headMm + 1).toFixed(2) + 'mm';
+    return h('section', at,
+    first ? headBand(td, td.headPt || PT_MAX, 'position:absolute;left:8mm;top:2.5mm;height:' + td.headMm + 'mm;') : '',
     h('div', { class: 's-col', style: hh }, h('b', { class: 's-num' }, String(it.num)), h('div', { class: 's-box' }, h('b', { style: it.lrs ? 'font-size:8pt' : null }, it.min)), h('small', { class: 's-tm' }, it.span)),
     h('div', { class: 's-left', style: hh },
-      it.imgs.length ? h('div', { class: 's-imgs s-' + imgLayout(it.imgs.length), style: '--c:' + imgCols(it.imgs.length) + (last ? ';' + imgGrid(it.imgs.length, sk) : ''), 'data-k': last ? String(sk) : null },
+      it.imgs.length ? h('div', { class: 's-imgs s-' + imgLayout(it.imgs.length), style: '--c:' + imgCols(it.imgs.length) + (adj ? ';' + imgGrid(it.imgs.length, sk) : ''), 'data-k': adj ? String(sk) : null },
         it.imgs.map((u, k) => h('figure', {}, h('img', { src: thumb(u, it.imgs.length > 2 && k && !g4 ? 500 : 900), alt: '', onload: imgLayout(it.imgs.length) === 'big' || (imgLayout(it.imgs.length) === 'mix' && !k) ? tallFig : null }), it.imgs.length > 1 ? h('figcaption', {}, String(k + 1)) : ''))) : ''),
     h('div', { class: 's-txt', style: hh }, h('h3', {}, it.title), it.svo ? h('p', {}, it.svo) : '', notesP(it.vars, PT_MAX)),
     last ? band(td.fine) : ''); });
@@ -5309,12 +5463,14 @@ async function trainView(d, o) {
   let t = 0;
   const meta = (sess ? [['Data', dayIt(sess.day)], ['Luogo', sess.place], ['Orario', s0 == null ? '' : m2hm(s0) + ' – ' + m2hm(s0 + tot)]] : [])
     .concat([['Durata', tot + ' minuti' + (+d['Durata'] && +d['Durata'] !== tot ? ' (prevista ' + d['Durata'] + ')' : '')], ['Categoria', d['Età/Categoria']]]).filter(x => x[1]);
-  const aex = attEx(p).map(it => { const e = exOf(it.id), imgs = e ? imgTokens(e['Immagine']) : (it.img ? [it.img] : []), svo = exSvo(it, e);
+  const aex = p.inizio.mini ? [] : attEx(p).map(it => { const e = exOf(it.id), imgs = e ? imgTokens(e['Immagine']) : (it.img ? [it.img] : []), svo = exSvo(it, e);
     const vn = varNotes(it, e, true), bare = vn.filter(n => !n[1]).map(n => n[0]);   // come in stampa: nel titolo solo le variabili senza testo
     return h('div', { class: 'taex' }, tSplit(h('h4', {}, exTitle(it, e) + (bare.length ? ' · ' + (bare.length === 1 ? 'Variabile: ' : 'Variabili: ') + bare.join(', ') : '')), imgs,
       [svo ? h('p', { class: 'tsvo' }, svo) : '', vn.filter(n => n[1]).map(n => h('p', { class: 'tsvo' }, h('b', {}, n[0]), ' ' + n[1]))])); });
-  const att = (+p.inizio.min || p.inizio.testo || aex.length) ? h('section', { class: 'trow2 tprint tfine tatt' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(0, s0)), h('small', {}, (+p.inizio.min || 0) + '′')),
-    h('div', { class: 'tbody' }, h('h3', {}, 'Attivazione'), p.inizio.testo ? h('p', { class: 'tsvo' }, p.inizio.testo) : '', ...aex)) : '';
+  // attivazione compatta (mini): riga sottile con Attivazione in grassetto e la frase, senza esercizi dell archivio
+  const att = (+p.inizio.min || p.inizio.testo || aex.length) ? h('section', { class: 'trow2 tprint tfine tatt' + (p.inizio.mini ? ' tattc' : '') }, h('div', { class: 'tcol' }, h('b', {}, tLabel(0, s0)), h('small', {}, (+p.inizio.min || 0) + '′')),
+    p.inizio.mini ? h('div', { class: 'tbody' }, h('p', { class: 'tsvo' }, h('b', {}, 'Attivazione'), p.inizio.testo ? ' ' + p.inizio.testo : ''))
+      : h('div', { class: 'tbody' }, h('h3', {}, 'Attivazione'), p.inizio.testo ? h('p', { class: 'tsvo' }, p.inizio.testo) : '', ...aex)) : '';
   t = +p.inizio.min || 0;
   const rows = p.items.map((it, i) => {
     const e = exOf(it.id), svo = exSvo(it, e, p.items), m = +it.min || 0;
@@ -5329,10 +5485,11 @@ async function trainView(d, o) {
   const fine = (+p.fine.min || p.fine.testo) ? h('section', { class: 'trow2 tprint tfine' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, (+p.fine.min || 0) + '′')),
     h('div', { class: 'tbody' }, h('h3', {}, 'Fine allenamento'), p.fine.testo ? h('p', { class: 'tsvo' }, p.fine.testo) : '')) : '';
   const reprint = () => askSession(s => trainView(d, Object.assign({}, o, { sess: s, print: true, notice: '' })));
+  const bzOld = d.ID && !o.back ? bzRead(d.ID) : null;   // modifiche non salvate di questo allenamento (bozza nel dispositivo)
   const td = trainData(d, sess), pages = sheetPages(td), warn = sheetWarn(td);
   const itTxt = it => [it.svo].concat(it.vars.map(n => n[0] + ' ' + n[1])).filter(Boolean).join('\n');   // svolgimento e variabili, come in stampa
-  const longs = td.items.filter((it, i) => svoLines(itTxt(it), it.imgs.length) > Math.floor(SVO_LINES * (i === td.items.length - 1 ? td.lastK : 1))).map(it => it.num + '. ' + it.title);
-  const sheetNote = h('p', { class: 'msg noprint' }, 'Stampa a fisarmonica: 4 strisce per foglio A4, nella prima titolo e attivazione, poi una per esercizio; la fine allenamento è una fascia in fondo all’ultima striscia (' + pages + (pages === 1 ? ' foglio' : ' fogli') + ').',
+  const longs = td.items.filter((it, i) => svoLines(itTxt(it), it.imgs.length) > Math.floor(SVO_LINES * stripK(td, i))).map(it => it.num + '. ' + it.title);
+  const sheetNote = h('p', { class: 'msg noprint' }, 'Stampa a fisarmonica: 4 strisce per foglio A4, ' + (td.headMm ? 'una per esercizio; nella prima striscia una fascia con titolo e attivazione sopra il primo esercizio' : 'nella prima titolo e attivazione, poi una per esercizio') + '; la fine allenamento è una fascia in fondo all’ultima striscia (' + pages + (pages === 1 ? ' foglio' : ' fogli') + ').',
     pages > 2 ? h('b', {}, ' Più di 2 fogli: togli qualche esercizio per stare in 2.') : '',
     warn.length ? h('b', {}, ' ' + warn.join(' ')) : '',
     longs.length ? h('span', { class: 'hint' }, ' Svolgimento troppo lungo per la striscia, verrà tagliato: ' + longs.join(', ') + '. Accorcialo da Modifica (vale solo per questo allenamento).') : '');
@@ -5344,7 +5501,9 @@ async function trainView(d, o) {
         d.ID && !o.back ? h('button', { type: 'button', onclick: () => askDelete(d) }, 'Elimina') : '',
         d.ID && !o.back ? h('button', { type: 'button', onclick: e => askDuplicate(d, e.currentTarget) }, 'Duplica') : '',
         d.ID && !o.back ? h('button', { type: 'button', onclick: () => newTraining(d) }, 'Modifica') : '')),
-    o.notice ? h('p', { class: 'msg noprint' }, o.notice) : '', sheetNote, sheetView(td),
+    o.notice ? h('p', { class: 'msg noprint' }, o.notice) : '',
+    bzOld ? h('div', { class: 'msg noprint row', role: 'status', style: 'justify-content:space-between;align-items:center;flex-wrap:wrap' }, h('span', {}, 'Hai modifiche non salvate di questo allenamento (bozza del ' + bzWhen(bzOld.t) + ').'),
+      h('button', { type: 'button', class: 'go', onclick: () => { const b = bzRead(d.ID); if (b) newTraining(d, bzDraft(b)); else newTraining(d); } }, 'Riprendile')) : '', sheetNote, sheetView(td),
     h('article', { class: 'tview' }, h('h2', {}, trainTitle(d)),
       h('dl', { class: 'tmeta2' }, meta.map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
       att, rows.length ? rows : h('p', { class: 'msg' }, 'Nessun esercizio.'), fine));
