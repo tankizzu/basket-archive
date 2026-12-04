@@ -13,12 +13,20 @@
 // Le cache dei caratteri, dei dati e delle immagini restano tra una versione e l'altra dell'app;
 // dati e immagini si cancellano con "Scollega questo dispositivo" (ponte.js).
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v17';
+const CACHE = PREFISSO + 'v18';
 // stessi nomi usati in ponte.js
 const CACHE_DATI = PREFISSO + 'dati';
 const CACHE_IMG = PREFISSO + 'img-v1';
 const ATTESA = 3000;
-const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg'];
+// immagini della Wiki (copie di wiki\immagini\ in app\www\wiki\): in FILES cosi' la Wiki funziona offline
+const WIKI = ['01_blocchi_generici', '02a_portare_blocco_palla', '02b_portare_blocco_senza_palla',
+  '03_pick_and_roll_completo', '03_pick_and_roll_completo_2', '04_pick_and_pop', '04_pick_and_pop_2',
+  '05_blocchi_in_serie', '05_blocchi_in_serie_2', '06_difesa_sopra_e_uscita',
+  '07_insegnare_passo1_senza_difesa', '07_insegnare_passo1_senza_difesa_2',
+  '08_passo2_difesa_passiva', '08_passo2_difesa_passiva_2',
+  '09_passo3_2contro2', '09_passo3_2contro2_2', '09_passo3_2contro2_3',
+  '10_passo4_3contro3', '10_passo4_3contro3_2'].map(n => 'wiki/' + n + '.png');
+const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg', ...WIKI];
 
 // Caratteri Google (Barlow): cache a parte, che resta tra una versione e l'altra dell'app.
 // FONT_CSS deve essere identico all'indirizzo del <link> in Index.html (e in vecchia\index.html).

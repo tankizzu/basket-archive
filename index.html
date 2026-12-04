@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 167ead6d676c...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 2afca414472c...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -274,6 +274,14 @@ a.wk{color:var(--lane);font-weight:700;cursor:pointer;text-decoration:underline}
 .wk.miss{color:var(--danger)}
 .crumbs{font-size:.9rem;color:var(--mute);margin:-6px 0 8px}.crumbs a{color:var(--lane)}
 .wl{display:flex;justify-content:space-between;align-items:center;gap:8px}.wn{font-weight:400;color:var(--mute);font-size:.8rem}
+.wsub{margin:20px 0 8px;font-family:var(--fcond);font-size:1.3rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.2}
+.wfig{margin:4px 0 18px}
+.wfig figure{margin:0}
+.wfig img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:4px;background:#fff}
+.wfig.one figure,.wfig.one > .wcap{max-width:420px;margin-left:auto;margin-right:auto}
+.wrow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.wfase{display:block;margin:0 0 4px;font-family:var(--fcond);font-weight:700;font-size:1rem;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.wfig .wcap{margin:6px 0 0;font-size:.92rem;font-style:italic;color:var(--mute);white-space:normal}
 .cr .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .cr .top-bar button{padding:8px 16px;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .cr #fdesc-wrap{margin-bottom:8px;}
@@ -602,6 +610,18 @@ button:not(:disabled):active{opacity:.75}
      - Il testo si scrive liberamente (apostrofi compresi). Riga vuota = nuovo paragrafo.
      - COLLEGAMENTI: [[nome]] oppure [[nome|testo da mostrare]].
      - Nel testo non usare i simboli < e > .
+     - SOTTOTITOLO: un paragrafo che comincia con ## e uno spazio, per esempio:  ## Il passaggio
+     - IMMAGINE: una riga da sola, separata dal testo con righe vuote:
+         [[immagine:nome-file.png]]
+         [[immagine:nome-file.png|titolo sopra]]
+         [[immagine:nome-file.png|titolo sopra|didascalia sotto]]
+         [[immagine:nome-file.png||solo didascalia sotto]]
+       Il file va caricato nella cartella wiki del sito GitHub della app.
+       Nome file: solo lettere senza accenti, numeri, punto, trattino e trattino basso;
+       formati png, jpg, jpeg, gif.
+     - IMMAGINI AFFIANCATE: piu righe immagine una sotto l'altra, senza righe vuote in mezzo.
+       Come ultima riga si puo aggiungere  Spiegazione: testo  (diventa la didascalia
+       di tutto il gruppo). Se nel paragrafo c'e altro testo, le immagini non compaiono.
      Dopo ogni modifica: Esegui il deployment > Gestisci deployment > matita > Nuova versione.
      ===================================================================== -->
 <div id="wiki-pagine" hidden>
@@ -630,6 +650,169 @@ Vedi anche [[passaggio]] e [[come-si-scrive]].
 Scrivi qui la spiegazione del passaggio.
 
 Collegato a [[tiro]].
+</pagina>
+
+<pagina nome="blocchi" capitolo="Gioco d'attacco" titolo="I blocchi">
+[[immagine:01_blocchi_generici.png||Esempio: a destra, blocco sulla palla: il 5 blocca il difensore D1 e l'1 parte in palleggio verso l'ala destra sfiorando il blocco. A sinistra, blocco lontano dalla palla: il 4 blocca il D2 e il 2 taglia dentro l'area; riceve il passaggio dell'1 e tira.]]
+
+Il blocco è un'azione con cui un attaccante (il bloccante) si mette fermo sulla strada del difensore di un compagno, per liberarlo. Chi sfrutta il blocco è l'utilizzatore.
+
+Il blocco serve a creare un vantaggio: un tiro libero da marcatura, una penetrazione, un passaggio a un compagno smarcato o un cambio difensivo favorevole (per esempio un lungo che deve marcare un piccolo).
+
+Ogni blocco ha tre protagonisti: il bloccante, l'utilizzatore e il difensore dell'utilizzatore. A questi si aggiunge quasi sempre il difensore del bloccante, che deve decidere come aiutare.
+
+Si distinguono due grandi famiglie: il [[blocco-sulla-palla]], portato al giocatore che ha il pallone, e il [[blocco-lontano-dalla-palla]], portato a un compagno senza palla.
+
+Per giocarli bene servono due abilità diverse: [[portare-un-blocco|come si porta un blocco]] e [[usare-un-blocco|come si usa un blocco]]. In difesa ci sono più modi di reagire: vedi [[difesa-sui-blocchi]]. Per l'allenamento vedi [[insegnare-i-blocchi]].
+</pagina>
+
+<pagina nome="portare-un-blocco" madre="blocchi" titolo="Come si porta un blocco">
+Il bloccante deve essere fermo nel momento del contatto. Il blocco è regolare se il bloccante è fermo, con i piedi a terra e dentro il proprio cilindro (lo spazio verticale occupato dal suo corpo), e se rispetta le distanze previste dal regolamento.
+
+[[immagine:02a_portare_blocco_palla.png|Blocco sul giocatore con la palla|Il 5 sale dal fondo e si piazza fermo sul D1 in ala destra; l'1 passa spalla a spalla con il bloccante, va in palleggio verso il canestro e tira.]]
+[[immagine:02b_portare_blocco_senza_palla.png|Blocco su un giocatore senza palla|Il 4 scende dalla punta e blocca il D3; il 3 taglia dall'ala sinistra verso la lunetta, riceve il passaggio dell'1 e tira.]]
+
+Le distanze, secondo il regolamento FIBA: se il difensore è fermo e vede il bloccante, il blocco può essere portato vicinissimo, senza contatto. Se il difensore è fermo ma il bloccante arriva da dietro o di lato, fuori dal suo campo visivo, bisogna lasciare un passo normale. Se il difensore è in movimento, la distanza dipende dalla sua velocità: da uno a due passi normali.
+
+La posizione: piedi divaricati circa alla larghezza delle spalle, ginocchia piegate, peso sugli avampiedi. Le braccia restano vicine al corpo, per esempio incrociate davanti al petto. Allargare braccia o gambe per "trattenere" il difensore è fallo (senza "abbracciarlo" o trattenerlo realmente con le mani).
+
+L'angolo: il blocco va portato sul corpo del difensore, con il petto rivolto verso il punto in cui l'utilizzatore vuole andare. Un buon riferimento è mettere il proprio fianco sul fianco del difensore dalla parte dove l'utilizzatore passerà.
+
+Dopo il blocco il bloccante non ha finito: deve rendersi pericoloso. Può tagliare verso il canestro, aprirsi per un tiro o andare incontro alla palla. Il momento migliore per muoversi è quando il difensore si è impegnato sull'utilizzatore. Vedi [[blocco-sulla-palla]].
+
+[[immagine:03_pick_and_roll_completo.png|Fase 1]]
+[[immagine:03_pick_and_roll_completo_2.png|Fase 2]]
+Spiegazione: il 5 blocca il D1; l'1 sfrutta il blocco in palleggio verso destra; il 5 fa il giro dorsale e taglia verso il canestro, riceve il passaggio dell'1 e tira.
+
+Errori comuni: bloccare in movimento (fallo in attacco); bloccare il vuoto, cioè lontano dal difensore; uscire dal blocco troppo presto; dimenticarsi di rendersi pericolosi dopo.
+</pagina>
+
+<pagina nome="usare-un-blocco" madre="blocchi" titolo="Come si usa un blocco">
+L'utilizzatore ha la responsabilità di rendere efficace il blocco. Il principio di base è: prima preparare, poi aspettare, poi passare vicino.
+
+Preparare: prima di usare il blocco, portare il proprio difensore nella direzione opposta con una finta o qualche passo. Così il difensore si stacca dal punto in cui c'è il blocco e lo trova sulla sua strada.
+
+Aspettare: non partire finché il bloccante non è fermo e piazzato. Partire troppo presto rovina il blocco e spesso provoca un fallo del bloccante.
+
+Passare vicino: l'utilizzatore passa spalla a spalla con il bloccante, senza lasciare spazio in cui il difensore possa infilarsi.
+
+Leggere la difesa: non esiste un solo modo giusto di uscire da un blocco. Se il difensore segue da dietro, si esce a ricciolo stretto verso il canestro. Se il difensore passa sotto il blocco, ci si ferma e si tira o ci si apre fuori. Se il difensore anticipa la direzione, si cambia strada e si taglia dietro (backdoor). Se il difensore si stacca molto, ci si allontana dal blocco (flare) per un tiro.
+
+Con la palla: nel [[blocco-sulla-palla]] chi palleggia attacca in modo da obbligare il difensore a prendere una decisione, tenendo la testa alta per vedere il bloccante e gli aiuti.
+
+Errori comuni: non preparare il blocco; partire prima che il compagno sia fermo; passare largo; scegliere sempre la stessa uscita senza guardare il difensore.
+</pagina>
+
+<pagina nome="blocco-sulla-palla" madre="blocchi" titolo="Il blocco sulla palla">
+[[immagine:04_pick_and_pop.png|Fase 1]]
+[[immagine:04_pick_and_pop_2.png|Fase 2]]
+Spiegazione: pick and pop. Fase 1: il 4 blocca il D1 in punta e l'1 usa il blocco in palleggio verso l'ala destra. Fase 2: il D4 esce sull'1, il 4 invece di tagliare si apre all'indietro, in punta, e riceve il passaggio dell'1.
+
+È il blocco portato al giocatore con la palla, chiamato anche pick and roll. È una delle situazioni più usate nel basket di oggi, a tutti i livelli.
+
+Pick and roll (blocca e taglia): dopo il blocco il bloccante gira verso il canestro, aprendosi per ricevere il passaggio. Il giro avviene di solito ruotando sul piede più vicino al canestro, mantenendo il difensore dietro la schiena.
+
+Pick and pop (blocca e apri): dopo il blocco il bloccante si apre verso l'esterno, per un tiro o per far circolare la palla. Funziona bene con un bloccante che sa tirare.
+
+Short roll: il bloccante si ferma a metà strada, nella zona del tiro libero, per ricevere e decidere: tiro, passaggio o penetrazione.
+
+Dove si porta: centrale (davanti al canestro, lontano dalle linee), laterale (su un lato del campo) oppure in transizione, appena superata la metà campo.
+
+Le scelte di chi ha la palla: usare il blocco e tirare, penetrare verso il canestro, passare al bloccante, passare al compagno lasciato libero dall'aiuto difensivo, oppure rifiutare il blocco e andare nella direzione opposta.
+
+Vedi anche [[portare-un-blocco]], [[usare-un-blocco]] e [[difesa-sui-blocchi]].
+</pagina>
+
+<pagina nome="blocco-lontano-dalla-palla" madre="blocchi" titolo="Il blocco lontano dalla palla">
+[[immagine:05_blocchi_in_serie.png|Blocchi in serie, fase 1|L'1 porta palla verso l'ala sinistra; il 2 parte dall'angolo destro e corre lungo il fondo sfruttando prima il blocco del 4 e poi quello del 5 sotto canestro.]]
+[[immagine:05_blocchi_in_serie_2.png|Blocchi in serie, fase 2|Il 2 arriva libero nell'angolo sinistro, riceve il passaggio dell'1 e tira.]]
+
+È il blocco portato a un compagno che non ha la palla, per liberarlo e fargli ricevere in una posizione utile.
+
+Blocco verticale (o in discesa): il bloccante scende verso il canestro e blocca un compagno che risale verso l'esterno per ricevere, per esempio in ala o in punta.
+
+Blocco cieco (backscreen): il bloccante blocca il difensore alle spalle, dalla parte del campo che il difensore non vede. L'utilizzatore taglia verso il canestro. Attenzione alla distanza: con un difensore fermo che non vede il blocco bisogna lasciare un passo normale.
+
+Blocco orizzontale (cross screen): il bloccante si muove in orizzontale, di solito vicino all'area, per liberare un compagno che passa da un lato all'altro.
+
+Blocco in allontanamento (flare): il bloccante blocca il difensore dal lato della palla e l'utilizzatore si allontana dalla palla, verso l'esterno, per un tiro.
+
+Doppio blocco e blocchi in serie: due bloccanti uno accanto all'altro (doppio blocco) oppure uno dopo l'altro (blocchi in serie, staggered). Rendono più difficile la vita al difensore che deve inseguire.
+
+Blocco sul bloccante: chi ha appena bloccato riceve a sua volta un blocco da un terzo compagno. È un modo efficace per liberare un giocatore che la difesa non si aspetta.
+
+Vedi anche [[usare-un-blocco]] per le letture dell'utilizzatore.
+</pagina>
+
+<pagina nome="difesa-sui-blocchi" madre="blocchi" titolo="La difesa sui blocchi">
+[[immagine:06_difesa_sopra_e_uscita.png||Passare sopra: il 5 blocca il D1 e l'1 parte in palleggio verso l'ala destra; il D1 scivola tra l'1 e il bloccante e continua a seguire l'1.]]
+
+La difesa sui blocchi funziona solo se i difensori comunicano. Il difensore del bloccante deve avvisare il compagno con voce chiara e in anticipo, per esempio gridando blocco a destra o blocco a sinistra.
+
+Passare sopra: il difensore dell'utilizzatore segue l'attaccante passando tra lui e il bloccante. È la scelta più aggressiva, adatta contro chi tira bene.
+
+Passare sotto: il difensore passa dietro il bloccante, cioè dalla parte del canestro. Concede spazio per il tiro ma protegge dalla penetrazione: adatto contro chi tira poco.
+
+Cambio: i due difensori si scambiano gli attaccanti. È semplice ma può creare accoppiamenti sfavorevoli, per esempio un piccolo contro un lungo vicino al canestro.
+
+Uscita forte (show o hedge): il difensore del bloccante esce per un momento davanti a chi palleggia, per rallentarlo e dare tempo al compagno di rientrare, poi torna sul proprio uomo.
+
+Contenimento basso (drop): il difensore del bloccante resta arretrato, vicino all'area, per proteggere il canestro e il taglio del bloccante, lasciando però spazio per il tiro dalla media distanza.
+
+Forzare verso il fondo (ice o blue): nel blocco laterale, il difensore impedisce a chi palleggia di usare il blocco e lo spinge verso la linea di fondo, dove il compagno lo aspetta.
+
+Raddoppio (trap): i due difensori vanno insieme sul giocatore con la palla. Toglie la palla dalle mani del giocatore pericoloso, ma lascia un attaccante libero: gli altri difensori devono ruotare.
+
+Sui [[blocco-lontano-dalla-palla|blocchi lontano dalla palla]] valgono le stesse scelte (seguire, passare sotto, cambiare), con un'attenzione in più: il difensore del bloccante deve aiutare per un attimo sul taglio dell'utilizzatore.
+</pagina>
+
+<pagina nome="insegnare-i-blocchi" madre="blocchi" titolo="Insegnare i blocchi">
+## A che età insegnare il blocco
+
+Non esiste un'età giusta per insegnare il blocco: conta il livello della squadra. Due squadre della stessa annata possono essere pronte in momenti molto diversi. Le età qui sotto sono solo un orientamento.
+
+Prima di cominciare, la squadra dovrebbe avere queste basi: palleggiare con entrambe le mani a testa alta, fermarsi con un arresto corretto, passare la palla con precisione, occupare gli spazi senza ammucchiarsi e giocare un 1 contro 1 con un minimo di lettura del difensore. Se queste basi mancano, il blocco crea solo confusione.
+
+Minibasket (indicativamente fino a 11 anni): più che il blocco come tecnica, si lavora sull'idea di aiutare un compagno a liberarsi, con giochi e situazioni semplici. Non servono regole e letture.
+
+Under 13 e Under 14 (indicativamente 12-14 anni): il blocco corretto (fermo, braccia al corpo, distanze), il primo blocco sulla palla e il blocco verticale lontano dalla palla, seguendo i passi 1, 2 e 3 qui sotto.
+
+Under 15 e Under 16 (indicativamente 14-16 anni): le letture dell'utilizzatore e del bloccante, le prime scelte difensive (passare sopra, passare sotto, cambio) e il 3 contro 3 e 4 contro 4 del passo 4.
+
+Under 17 e oltre: tutte le varianti (blocchi in serie, blocco sul bloccante, pick and pop, short roll) e le difese più organizzate (uscita forte, contenimento basso, forzare verso il fondo, raddoppio), dentro i giochi della squadra.
+
+Segnali che la squadra è pronta per il passo successivo: i blocchi sono fermi senza che l'allenatore lo ricordi, l'utilizzatore aspetta il compagno e sceglie l'uscita guardando il difensore, il bloccante si muove dopo il blocco.
+
+Conviene insegnare i blocchi per passi, aggiungendo una difficoltà alla volta.
+
+Passo 1, senza difesa: posizione del bloccante, piedi fermi e braccia al corpo; l'utilizzatore prepara, aspetta e passa spalla a spalla. Si lavora anche sul movimento del bloccante dopo il blocco.
+
+[[immagine:07_insegnare_passo1_senza_difesa.png|Passo 1, fase 1|Un cono al posto del difensore: il 5 si piazza fermo sul cono e l'1 parte in palleggio sfiorando il blocco.]]
+[[immagine:07_insegnare_passo1_senza_difesa_2.png|Passo 1, fase 2|L'1 va verso l'ala destra; il 5 gira sul piede perno e taglia verso il canestro, riceve il passaggio dell'1 e va a canestro in palleggio.]]
+
+Passo 2, difesa passiva: un difensore che si muove poco e su indicazione dell'allenatore. L'utilizzatore impara a guardare il difensore e scegliere l'uscita.
+
+[[immagine:08_passo2_difesa_passiva.png|Passo 2, fase 1|Difesa passiva, il D1 resta quasi fermo: il 5 blocca il D1 e l'1 parte in palleggio sfiorando il blocco.]]
+[[immagine:08_passo2_difesa_passiva_2.png|Passo 2, fase 2|L'1 va verso l'ala destra; il 5 gira e taglia verso il canestro, riceve il passaggio dell'1 e va a canestro in palleggio.]]
+
+Passo 3, 2 contro 2: bloccante e utilizzatore contro due difensori veri. Qui nasce la collaborazione e la lettura della difesa. Si può partire dal [[blocco-sulla-palla]], che è il più frequente.
+
+[[immagine:09_passo3_2contro2.png|Passo 3, fase 1|2 contro 2: il 5 blocca il D1 e l'1 parte in palleggio, con il D1 che lo segue.]]
+[[immagine:09_passo3_2contro2_2.png|Passo 3, fase 2|L'1 va in palleggio verso l'ala destra, sempre seguito dal D1.]]
+[[immagine:09_passo3_2contro2_3.png|Passo 3, fase 3|Il D5 esce sull'1; il 5 taglia verso il canestro, riceve il passaggio dell'1 in lunetta e va a canestro in palleggio.]]
+
+Passo 4, 3 contro 3 e 4 contro 4: si aggiungono gli aiuti difensivi e le scelte di passaggio verso il compagno lasciato libero.
+
+[[immagine:10_passo4_3contro3.png|Passo 4, fase 1|3 contro 3: il 5 blocca il D1 in ala destra e l'1 attacca in palleggio verso la lunetta; il D2 si stacca dal 2 per aiutare e il 2 scivola nell'angolo sinistro.]]
+[[immagine:10_passo4_3contro3_2.png|Passo 4, fase 2|L'1 legge la difesa e ha due soluzioni: passare al 5, che dopo il giro sul piede perno taglia verso il canestro, oppure al 2 rimasto libero nell'angolo. Chi riceve tira.]]
+
+Per i più giovani conviene concentrarsi sulla correttezza del blocco (fermo, braccia al corpo, distanze) e sull'idea di aiutare un compagno, più che sulle diverse letture.
+
+Punti chiave da ripetere spesso: il blocco si porta fermi; chi usa il blocco prepara e aspetta; dopo il blocco anche il bloccante diventa pericoloso; in difesa si parla.
+
+Errori comuni da correggere: blocchi in movimento; utilizzatori che partono troppo presto; bloccanti che restano fermi dopo il blocco; difensori che non si avvisano.
+
+Per trovare gli esercizi sui blocchi dell'archivio scrivi blocco nella casella di ricerca. Vedi anche [[portare-un-blocco]] e [[usare-un-blocco]].
 </pagina>
 
 </div>
@@ -697,13 +880,35 @@ function readWiki() {
   }).filter(p => p.id);
 }
 const WIKI = readWiki();
-function wikiText(text) {
-  return String(text).split(/\n\s*\n/).map(par => h('p', {}, String(par).split(/(\[\[[^\]]+\]\])/).map(tok => {
+// Le immagini della wiki stanno nella cartella wiki del sito GitHub della app: nel testo si scrive solo il nome del file.
+const WIKI_IMG = 'https://tankizzu.github.io/basket-archive/wiki/';
+function wikiLinks(par) {
+  return String(par).split(/(\[\[[^\]]+\]\])/).map(tok => {
     const mm = /^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/.exec(tok);
     if (!mm) return tok;
     const id = mm[1].trim(), pg = WIKI.find(p => p.id === id), label = (mm[2] || (pg ? pg.title : id)).trim();
     return pg ? h('a', { class: 'wk', href: '#', onclick: e => { if (e && e.preventDefault) e.preventDefault(); wikiPage(id); } }, label) : h('span', { class: 'wk miss', title: 'Pagina non trovata: ' + id }, label);
-  })));
+  });
+}
+function wikiImg(line) {   // riga [[immagine:FILE|titolo|didascalia]]: restituisce la figura, null se la riga non e una riga immagine
+  const mm = /^\[\[immagine:([^\]]*)\]\]$/.exec(line); if (!mm) return null;
+  const parts = mm[1].split('|'), file = parts[0].trim(), tit = (parts[1] || '').trim(), cap = parts.slice(2).join('|').trim();
+  if (!/^[A-Za-z0-9_.-]+\.(png|jpe?g|gif)$/i.test(file)) return h('span', { class: 'wk miss' }, 'Immagine non valida: ' + file);
+  return h('figure', {}, tit ? h('span', { class: 'wfase' }, tit) : '',
+    h('img', { src: WIKI_IMG + encodeURIComponent(file), alt: tit || cap || file, loading: 'lazy' }),
+    cap ? h('figcaption', { class: 'wcap' }, cap) : '');
+}
+function wikiText(text) {
+  return String(text).split(/\n\s*\n/).map(par => {
+    if (/^## /.test(par)) return h('h3', { class: 'wsub' }, wikiLinks(par.slice(3).trim()));
+    const lines = par.split('\n').map(l => l.trim()).filter(Boolean);
+    // paragrafo fatto solo di righe immagine (piu una eventuale riga finale "Spiegazione:") = gruppo figura
+    const sp = lines.length > 1 && /^Spiegazione:/.test(lines[lines.length - 1]) ? lines.pop().replace(/^Spiegazione:\s*/, '') : '';
+    const figs = lines.map(wikiImg);
+    if (lines.length && figs.every(Boolean)) return h('div', { class: figs.length === 1 ? 'wfig one' : 'wfig' },
+      figs.length === 1 ? figs[0] : h('div', { class: 'wrow' }, figs), sp ? h('p', { class: 'wcap' }, wikiLinks(sp)) : '');
+    return h('p', {}, wikiLinks(par));
+  });
 }
 const wikiById = id => WIKI.find(x => x.id === id);
 const wikiKids = id => WIKI.filter(x => x.parent === id);
@@ -734,7 +939,7 @@ function wikiHome() {
   const draw = () => {
     const t = norm(q.value);
     if (t) {
-      const found = WIKI.filter(p => norm(p.title + ' ' + (p.cat || '') + ' ' + p.text).includes(t));
+      const found = WIKI.filter(p => norm(p.title + ' ' + (p.cat || '') + ' ' + p.text.replace(/\[\[immagine:[^\]|]*/g, ' ')).includes(t));
       box.replaceChildren(found.length ? h('div', { class: 'wlist' }, found.map(p => h('button', { class: 'wl', type: 'button', onclick: () => wikiPage(p.id) }, p.title,
         h('small', { class: 'wn' }, [wikiChapter(p)].concat(wikiPath(p).map(x => x.title)).filter(Boolean).join(' \u203a '))))) : h('p', { class: 'msg' }, 'Nessuna pagina trovata.'));
       return;
