@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 1eb015ea87c4...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 1255e04f7ee8...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -172,6 +172,18 @@ textarea.grow{resize:vertical;min-height:4.5em;overflow:hidden}
 .tvars input[type=radio]{width:auto}.tlr small{flex-basis:100%;color:var(--mute);font-size:.8rem}.tvpick{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:2px 0 6px 24px}.tvmode{display:flex;flex-wrap:wrap;gap:4px 14px}
 .tvimgs{display:flex;flex-wrap:wrap;gap:6px}.tvimgs label{flex-direction:column;gap:2px}.tvimgs img{width:72px;height:54px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}
 .dbtn-s{padding:7px 12px;font-size:.9rem;justify-self:start;border-color:var(--ok);color:var(--ok)}
+.srt{display:grid;gap:8px;padding:10px 12px;border:2px solid var(--wood);border-radius:4px;background:var(--card)}
+.srth{display:flex;gap:8px;align-items:center;justify-content:space-between}.srth b{font-size:1.05rem}
+.srt small{color:var(--mute)}.srt .srtn{color:var(--wood);font-weight:600}
+.srtl{display:grid;gap:6px}
+.srtr{display:flex;gap:8px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:4px;background:var(--card);transition:box-shadow var(--motion-150) var(--ease-out)}
+.srtr .n{flex:none;width:24px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.srtr img{flex:none;width:48px;height:36px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:3px}
+.srtr .noimg{flex:none;width:48px;height:36px;background:var(--line);border-radius:3px}
+.srtr .t{flex:1;min-width:0;line-height:1.25;overflow-wrap:anywhere}.srtr .t small{display:block;font-size:.8rem}
+.srtg{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px dashed var(--wood);border-radius:4px;color:var(--wood);font-size:1.3rem;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.srtr.srton{box-shadow:0 10px 24px rgba(0,0,0,.35)}.srtr.srton .srtg{cursor:grabbing}
+.srtph{border:2px dashed var(--lane);border-radius:4px}
 .svsw{display:flex;gap:12px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--card)}
 .svsw .sw{flex:none;position:relative;width:46px;height:26px;padding:0;border:0;border-radius:13px;background:var(--line);cursor:pointer;transition:background .2s}
 .svsw .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
@@ -4134,7 +4146,16 @@ function newForm(ed, draft, kind0) {
   F.forEach(([k, label, type, req]) => {
     if (type === 'variants') {   // VARIABILI: altre versioni dello schema, ognuna con immagini e/o GIF
       const box = h('div', { class: 'vars' });
-      const draw = () => box.replaceChildren(...vars.map((v, i) => varCard(v, i, draw)),
+      let sorting = null;   // lista compatta Riordina aperta: nome mostrato per ogni variabile (quelle senza nome tengono il numero che avevano all apertura)
+      const sortV = () => {
+        const nm = v => String(v.nome || '').trim();
+        sorting = new Map(vars.map((v, i) => [v, nm(v) || 'Variabile ' + (i + 1)]));
+        const note = vars.some(v => !nm(v)) ? 'Le variabili senza nome usate negli allenamenti sono riconosciute dalla posizione: dai un nome prima di spostarle (o di spostare le altre).' : '';
+        box.replaceChildren(sortPanel(vars, 'Riordina le variabili', v => { const u = v.cur.filter(x => v.keep.has(x))[0]; return { img: u ? thumb(u, 200) : v.pending[0] ? v.pending[0].src : '', tit: sorting.get(v) || '' }; },
+          () => dropDrafts(kind + '_' + (ed ? ed.ID : 'nuovo') + '_v'),   // gli indici cambiano: le copie delle variabili non valgono piu (come Rimuovi variabile)
+          () => { sorting = null; draw(); }, note));
+      };
+      const draw = () => box.replaceChildren(vars.length >= 2 ? h('button', { type: 'button', class: 'dbtn', onclick: sortV }, '⇅ Riordina le variabili') : '', ...vars.map((v, i) => varCard(v, i, draw)),
         h('button', { type: 'button', class: 'dbtn', onclick: () => { if (vars.length >= 10) return; vars.push({ nome: '', testo: '', cur: [], keep: new Set(), dimg: [], pending: [], vid: { cur: '', pending: null, drop: false }, dg: { json: null, id: '', dirty: false } }); draw(); } }, '+ Aggiungi variabile'));
       ctl.push(h('div', { class: 'fld' }, h('span', {}, label), h('small', {}, 'Altre versioni ' + K.of + ' (massimo 10). Ogni variabile ha immagini o una GIF; “Disegna la variabile” parte dal diagramma principale.'), box));
       draw(); return;
@@ -4621,6 +4642,61 @@ function growArea(val, ph, label, set) {
   return ta;
 }
 
+// RIORDINA: lista compatta con la maniglia ⠿ a destra (mouse e dito). arr si riordina sul posto; row(x, i) = { img, tit, sub };
+// moved() dopo ogni spostamento, done() col pulsante Fatto, note = avviso facoltativo sopra la lista. Usata per il programma e per le variabili
+function sortPanel(arr, label, row, moved, done, note) {
+  const box = h('div', { class: 'srt' });
+  const draw = () => {
+    const list = h('div', { class: 'srtl' });
+    arr.forEach((x, i) => {
+      const r = row(x, i), g = h('span', { class: 'srtg', title: 'Tieni premuto e trascina', 'aria-hidden': 'true' }, '⠿');
+      const el = h('div', { class: 'srtr' }, h('span', { class: 'n' }, String(i + 1)), r.img ? h('img', { src: r.img, alt: '' }) : h('span', { class: 'noimg' }), h('div', { class: 't' }, r.tit, r.sub ? h('small', {}, r.sub) : ''), g);
+      dragRow(g, el, list, (f, t) => { if (f === t || f < 0 || t < 0) return; arr.splice(t, 0, arr.splice(f, 1)[0]); moved(); draw(); });
+      list.append(el);
+    });
+    box.replaceChildren(h('div', { class: 'srth' }, h('b', {}, label), h('button', { type: 'button', class: 'dbtn', onclick: done }, 'Fatto')),
+      h('small', {}, 'Tieni premuta la maniglia ⠿ e trascina dove vuoi. Vicino al bordo dello schermo la pagina scorre da sola.'), note ? h('small', { class: 'srtn' }, note) : '', list);
+  };
+  draw(); return box;
+}
+// trascina row dentro list tenendo la maniglia g (pointer events: mouse e dito). Vicino ai bordi della finestra la pagina scorre da sola.
+// drop(da, a) riceve le posizioni prima e dopo; la riga torna al suo posto nella lista, il riordino dei dati lo fa chi chiama
+function dragRow(g, row, list, drop) {
+  g.addEventListener('pointerdown', ev => {
+    if (ev.button !== 0 || list.querySelector('.srtph')) return;   // solo tasto principale o dito, un trascinamento alla volta
+    ev.preventDefault();
+    try { g.setPointerCapture(ev.pointerId); } catch (e) { }
+    const from = [...list.children].indexOf(row), r0 = row.getBoundingClientRect(), dy = ev.clientY - r0.top, ph = h('div', { class: 'srtph' });
+    let y = ev.clientY, go = false;   // go: lo scorrimento automatico parte solo dopo il primo movimento
+    ph.style.height = r0.height + 'px';
+    const nx = row.nextSibling;   // posto originale, per un gesto interrotto
+    list.insertBefore(ph, row);
+    Object.assign(row.style, { position: 'fixed', left: r0.left + 'px', top: r0.top + 'px', width: r0.width + 'px', zIndex: '20' });
+    row.classList.add('srton');
+    const place = () => {
+      row.style.top = (y - dy) + 'px';
+      const o = [...list.children].find(x => x !== row && x !== ph && (b => y < b.top + b.height / 2)(x.getBoundingClientRect()));
+      list.insertBefore(ph, o || null);
+    };
+    const id = ev.pointerId, mine = e => e.pointerId === id;   // solo il dito (o il mouse) che ha iniziato
+    let fin = false;
+    // fine del trascinamento, una sola volta: ok = rilascio normale; gesto interrotto o pagina cambiata = la riga torna dov era
+    const end = ok => {
+      if (fin) return; fin = true;
+      clearInterval(tm); g.removeEventListener('pointermove', mv); g.removeEventListener('lostpointercapture', lost);
+      window.removeEventListener('pointerup', upW); window.removeEventListener('pointercancel', cancelW);
+      const to = [...list.children].filter(x => x !== row).indexOf(ph);
+      row.removeAttribute('style'); row.classList.remove('srton'); list.insertBefore(row, ok ? ph : nx); ph.remove();
+      if (ok && list.isConnected) drop(from, to);
+    };
+    const tm = setInterval(() => { if (!g.isConnected) { end(false); return; } const s = !go ? 0 : y < 60 ? -12 : y > window.innerHeight - 60 ? 12 : 0; if (s) { window.scrollBy(0, s); place(); } }, 16);
+    const mv = e => { if (!mine(e)) return; y = e.clientY; go = true; place(); };
+    const upW = e => { if (mine(e)) end(true); }, cancelW = e => { if (mine(e)) end(false); }, lost = e => { if (mine(e)) setTimeout(() => end(!g.isConnected ? false : true), 0); };
+    g.addEventListener('pointermove', mv); g.addEventListener('lostpointercapture', lost);
+    window.addEventListener('pointerup', upW); window.addEventListener('pointercancel', cancelW);
+  });
+}
+
 async function newTraining(ed, draft) {
   ed = ed && ed.ID ? ed : null;
   if (!ed && !draft) setRoute('nuovo/allenamenti');
@@ -4709,6 +4785,12 @@ async function newTraining(ed, draft) {
     }));
   };
   function drawList() {
+    ordB.hidden = sorting || prog.items.length < 2; addB.hidden = sorting;
+    if (sorting) {   // RIORDINA: al posto della lista, la lista compatta delle voci del programma (non della attivazione). Le voci variabile si spostano singolarmente, come con Su e Giù
+      list.replaceChildren(sortPanel(prog.items, 'Riordina gli esercizi', it => { const e = exOf(it.id), img = exImgs(it, e, prog.items)[0];
+        return { img: img ? thumb(img, 200) : '', tit: exTitle(it, e, prog.items), sub: durTxt(it.min, it.lr) }; }, () => {}, () => { sorting = false; drawList(); }));
+      drawSum(); return;
+    }
     const amin = h('input', { type: 'number', min: '0', step: '5', value: String(prog.inizio.min || 0), 'aria-label': 'Minuti di attivazione', class: 'tmin' });
     amin.addEventListener('input', () => { prog.inizio.min = Math.max(0, Math.round(+amin.value || 0)); drawTimes(); });
     const atxt = growArea(prog.inizio.testo, 'Riscaldamento, mobilità, andature…', 'Attività di attivazione', v => { prog.inizio.testo = v; drawSum(true); });
@@ -4788,6 +4870,8 @@ async function newTraining(ed, draft) {
   const lrJson = it => it.lr ? Object.assign({ lr: 1 }, +it.lrp === 2 ? { lrp: 2 } : {}) : {};   // Sinistra e destra (assenti = voce normale)
   const progJson = () => JSON.stringify({ inizio: { min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it), lrJson(it))), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
   const addB = h('button', { type: 'button', class: 'dbtn' }, '+ Aggiungi esercizi dall’archivio');
+  let sorting = false;   // lista compatta Riordina aperta (vedi drawList)
+  const ordB = h('button', { type: 'button', class: 'dbtn', onclick: () => { sorting = true; drawList(); } }, '⇅ Riordina gli esercizi');
   function pickFor(add) {   // scelta dall'archivio esercizi; poi si torna al modulo con gli esercizi aggiunti
     const stt = { vals: collect(), prog };
     const back2 = () => newTraining(ed, stt);
@@ -4844,7 +4928,7 @@ async function newTraining(ed, draft) {
   const cats = h('datalist', { id: 'tcat' }, OPT['Età/Categoria'].map(x => h('option', { value: x })));
   show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'),
     h('form', { onsubmit: e => e.preventDefault() }, h('div', { class: 'actions' }, topSave(btn, out)), ctl, cats,
-      h('div', { class: 'fld' }, h('span', {}, 'Esercizi'), h('small', {}, 'A sinistra i minuti dall’inizio dell’allenamento. Gli orari veri si calcolano quando stampi, dall’ora d’inizio.'), addB, list, sum, fog, fogw),
+      h('div', { class: 'fld' }, h('span', {}, 'Esercizi'), h('small', {}, 'A sinistra i minuti dall’inizio dell’allenamento. Gli orari veri si calcolano quando stampi, dall’ora d’inizio.'), addB, ordB, list, sum, fog, fogw),
       out, h('div', { class: 'actions' }, btn, printB, dlB)));
   drawList();
 }
