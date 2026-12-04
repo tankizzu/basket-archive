@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 7470a38d0af7...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 1eb015ea87c4...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -169,7 +169,7 @@ dialog .simrow img,.simrow .simimg{width:84px;height:63px;flex:none;margin:0;max
 textarea.grow{resize:vertical;min-height:4.5em;overflow:hidden}
 .taex{display:grid;gap:6px;padding:8px 10px;border:2px dashed var(--line);border-radius:4px}.taex h4{margin:0;font-size:1rem}
 .tvars{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.9rem}.tvars>span{font-weight:600}.tvars label{display:flex;gap:6px;align-items:center;font-weight:400}.tvars input[type=checkbox]{width:auto}
-.tvars input[type=radio]{width:auto}.tvpick{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:2px 0 6px 24px}.tvmode{display:flex;flex-wrap:wrap;gap:4px 14px}
+.tvars input[type=radio]{width:auto}.tlr small{flex-basis:100%;color:var(--mute);font-size:.8rem}.tvpick{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:2px 0 6px 24px}.tvmode{display:flex;flex-wrap:wrap;gap:4px 14px}
 .tvimgs{display:flex;flex-wrap:wrap;gap:6px}.tvimgs label{flex-direction:column;gap:2px}.tvimgs img{width:72px;height:54px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}
 .dbtn-s{padding:7px 12px;font-size:.9rem;justify-self:start;border-color:var(--ok);color:var(--ok)}
 .svsw{display:flex;gap:12px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--card)}
@@ -616,6 +616,7 @@ button:not(:disabled):active{opacity:.75}
          [[immagine:nome-file.png|titolo sopra]]
          [[immagine:nome-file.png|titolo sopra|didascalia sotto]]
          [[immagine:nome-file.png||solo didascalia sotto]]
+         [[immagine:nome-file.png|titolo|didascalia|300px]]  (ultima parte facoltativa: larghezza in pixel)
        Il file va caricato nella cartella wiki del sito GitHub della app.
        Nome file: solo lettere senza accenti, numeri, punto, trattino e trattino basso;
        formati png, jpg, jpeg, gif.
@@ -964,11 +965,17 @@ function wikiLinks(par) {
 }
 function wikiImg(line) {   // riga [[immagine:FILE|titolo|didascalia]]: restituisce la figura, null se la riga non e una riga immagine
   const mm = /^\[\[immagine:([^\]]*)\]\]$/.exec(line); if (!mm) return null;
-  const parts = mm[1].split('|'), file = parts[0].trim(), tit = (parts[1] || '').trim(), cap = parts.slice(2).join('|').trim();
+  const parts = mm[1].split('|');
+  // ultima parte facoltativa NNNpx = larghezza massima; fuori da 80-1200 viene ignorata
+  const wm = parts.length > 1 ? /^\s*(\d{2,4})px\s*$/.exec(parts[parts.length - 1]) : null; if (wm) parts.pop();
+  const ww = wm && +wm[1] >= 80 && +wm[1] <= 1200 ? +wm[1] : 0;
+  const file = parts[0].trim(), tit = (parts[1] || '').trim(), cap = parts.slice(2).join('|').trim();
   if (!/^[A-Za-z0-9_.-]+\.(png|jpe?g|gif)$/i.test(file)) return h('span', { class: 'wk miss' }, 'Immagine non valida: ' + file);
-  return h('figure', {}, tit ? h('span', { class: 'wfase' }, tit) : '',
+  const fig = h('figure', {}, tit ? h('span', { class: 'wfase' }, tit) : '',
     h('img', { src: WIKI_IMG + encodeURIComponent(file), alt: tit || cap || file, loading: 'lazy' }),
     cap ? h('figcaption', { class: 'wcap' }, cap) : '');
+  fig.wikiW = ww;   // letta da wikiText, che applica la larghezza alla figura o al gruppo
+  return fig;
 }
 function wikiText(text) {
   return String(text).split(/\n\s*\n/).map(par => {
@@ -977,8 +984,13 @@ function wikiText(text) {
     // paragrafo fatto solo di righe immagine (piu una eventuale riga finale "Spiegazione:") = gruppo figura
     const sp = lines.length > 1 && /^Spiegazione:/.test(lines[lines.length - 1]) ? lines.pop().replace(/^Spiegazione:\s*/, '') : '';
     const figs = lines.map(wikiImg);
-    if (lines.length && figs.every(Boolean)) return h('div', { class: figs.length === 1 ? 'wfig one' : 'wfig' },
-      figs.length === 1 ? figs[0] : h('div', { class: 'wrow' }, figs), sp ? h('p', { class: 'wcap' }, wikiLinks(sp)) : '');
+    if (lines.length && figs.every(Boolean)) {
+      const ww = Math.max(0, ...figs.map(f => f.wikiW || 0)), one = figs.length === 1;   // gruppo: vale la larghezza piu grande indicata
+      if (one && ww) figs[0].style.maxWidth = ww + 'px';
+      return h('div', { class: one ? 'wfig one' : 'wfig' },
+        one ? figs[0] : h('div', { class: 'wrow', style: ww ? 'grid-template-columns:repeat(auto-fit,minmax(150px,' + ww + 'px));justify-content:center' : null }, figs),
+        sp ? h('p', { class: 'wcap', style: !ww ? null : one ? 'max-width:' + ww + 'px' : 'text-align:center' }, wikiLinks(sp)) : '');
+    }
     return h('p', {}, wikiLinks(par));
   });
 }
@@ -1050,7 +1062,7 @@ const norm = v => String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const MAXI = 20;   // immagini massime per esercizio
 const imgTokens = v => String(v || '').split(/\s+/).filter(Boolean);
 const split = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
-const thumb = (v, w = 1000) => 'https://drive.google.com/thumbnail?id=' + (String(v).match(/[-\w]{25,}/) || [v])[0] + '&sz=w' + w;
+const thumb = (v, w = 1000) => String(v).indexOf('data:image/') === 0 ? String(v) : 'https://drive.google.com/thumbnail?id=' + (String(v).match(/[-\w]{25,}/) || [v])[0] + '&sz=w' + w;   // data: (diagrammi specchiati generati nella pagina) passa invariato
 const CARDW = Math.max(480, Math.min(720, Math.round(360 * (window.devicePixelRatio || 1))));   // miniature delle schede: larghe al massimo 360 punti, nitide anche sugli schermi densi
 const back = () => h('button', { class: 'back', onclick: home }, '\u2190 Home');
 const server = (fn, ...a) => new Promise((ok, ko) => google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](...a));
@@ -1112,6 +1124,7 @@ function setRoute(r) {
 }
 async function route(r) {
   r = String(r || '').replace(/^#/, ''); const [a, b, c] = r.split('/').map(decodeURIComponent);
+  EDITRET = null;   // si cambia pagina (tasto Indietro): il ritorno all allenamento non vale piu
   ROUTING = true;
   try {
     if (a === 'archivio' && KINDS[b]) archive(b);
@@ -1154,7 +1167,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus()
 
 function home() {
   setRoute('');
-  PICKRET = null;
+  PICKRET = null; EDITRET = null;
   show(h('h1', { class: 'hometitle' }, 'Basket ', h('span', {}, 'Archive')),
     h('div', { class: 'menu home' },
       dropdown('Nuovo', 'Esercizio, schema o allenamento', [
@@ -1197,6 +1210,7 @@ function comingSoon(name) {
 }
 
 let PICKRET = null;   // se si crea un esercizio dalla scelta degli esercizi: dove tornare dopo il salvataggio
+let EDITRET = null;   // se si modifica un esercizio da un allenamento: { id, done } = ID della scheda aperta e ritorno all allenamento (salvato o annullato)
 async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = scelta degli esercizi per un allenamento
   const kind = kindOf(kind0), K = KINDS[kind], F = K.fields, head = 'Archivio ' + K.nouns;
   if (!pick) setRoute('archivio/' + kind);
@@ -1515,7 +1529,7 @@ const Creator = (() => {
     </button>
   </div>
 
-  <div id="amenu" role="menu" aria-label="Frecce" hidden><button id="at_dribble" data-tool="dribble" role="menuitem" aria-pressed="false" title="Freccia del palleggio"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 12 L6 6 L10 18 L14 6 L18 18 L22 6 L26 12 L30 12"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Palleggio</span></button><button id="at_pass" data-tool="pass" role="menuitem" aria-pressed="false" title="Freccia del passaggio"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12 H30" stroke-dasharray="5 4"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Passaggio</span></button><button id="at_shot" data-tool="shot" role="menuitem" aria-pressed="false" title="Freccia del tiro"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12 H30"/><path d="M7 7.500V16.500M12 7.500V16.500M17 7.500V16.500M22 7.500V16.500M27 7.500V16.500" stroke-width="1.8"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Tiro</span></button><button id="at_slide" data-tool="slide" role="menuitem" aria-pressed="false" title="Freccia dello scivolamento"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12 H30" stroke-dasharray="6 4 0.1 4"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Scivolamento</span></button><button id="at_cut" data-tool="cut" role="menuitem" aria-pressed="false" title="Movimento senza palla"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12 H30"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Movimento senza palla</span></button><button id="at_screen" data-tool="screen" role="menuitem" aria-pressed="false" title="Movimento con blocco"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12 H34"/><path d="M34 4 V20"/></svg><span>Movimento con blocco</span></button></div>
+  <div id="amenu" role="menu" aria-label="Frecce" hidden><button id="at_dribble" data-tool="dribble" role="menuitem" aria-pressed="false" title="Freccia del palleggio"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 12 L6 6 L10 18 L14 6 L18 18 L22 6 L26 12 L30 12"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Palleggio</span></button><button id="at_dshot" data-tool="dshot" role="menuitem" aria-pressed="false" title="Freccia del palleggio con tiro"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 12 L5 6 L8 18 L11 6 L14 18 L17 12 L30 12"/><path d="M21 7 V17 M25 7 V17" stroke-width="2"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Palleggio e tiro</span></button><button id="at_pass" data-tool="pass" role="menuitem" aria-pressed="false" title="Freccia del passaggio"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12 H30" stroke-dasharray="5 4"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Passaggio</span></button><button id="at_shot" data-tool="shot" role="menuitem" aria-pressed="false" title="Freccia del tiro"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12 H30"/><path d="M7 7.500V16.500M12 7.500V16.500M17 7.500V16.500M22 7.500V16.500M27 7.500V16.500" stroke-width="1.8"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Tiro</span></button><button id="at_slide" data-tool="slide" role="menuitem" aria-pressed="false" title="Freccia dello scivolamento"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12 H30" stroke-dasharray="6 4 0.1 4"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Scivolamento</span></button><button id="at_cut" data-tool="cut" role="menuitem" aria-pressed="false" title="Movimento senza palla"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12 H30"/><path d="M40 12 L30 7 V17 Z" fill="currentColor"/></svg><span>Movimento senza palla</span></button><button id="at_screen" data-tool="screen" role="menuitem" aria-pressed="false" title="Movimento con blocco"><svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12 H34"/><path d="M34 4 V20"/></svg><span>Movimento con blocco</span></button></div>
   <div id="ymenu" role="menu" aria-label="Simboli" hidden>
     <button data-tool="reb" role="menuitem"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="5" width="20" height="20" rx="1.5"/><text x="15" y="21" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor" stroke="none" font-family="system-ui">R</text></svg><span>Rimbalzo [R]</span></button>
     <button data-tool="hand" role="menuitem"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 9v12M15 9v12M23 9v12"/></svg><span>Consegnato</span></button>
@@ -1579,6 +1593,7 @@ const Creator = (() => {
 
 
 const S = 40, M = 40, W = 15, PI = Math.PI, MAXP = 20, MAXF = 20, STEP = 1000, ARR = ['dribble', 'pass', 'shot', 'slide', 'cut', 'screen'], STOPS = ['stop1', 'stop2'], SYMS = ['reb', 'hand', 'turn'], MARKS = STOPS.concat(SYMS);
+const ARRT = ARR.concat('dshot');   // strumenti freccia: dshot (palleggio e tiro) disegna come il palleggio e crea una freccia dribble con sh
 const $ = id => host.querySelector('#' + id);
 const cv = $('c'), tutEl = $('tut'), msgEl = $('msg'), tl = $('tl');
 let st = { els: [], arrows: [], desc: [''], nF: 1 }, cur = 0, full = false, tool = 'att', sel = null, drag = null, hist = [], redo = [], play = null, nid = 1;
@@ -1596,7 +1611,7 @@ const px = m => M + m * S;
 const isP = it => it.t === 'att' || it.t === 'dif';
 const isMark = a => MARKS.includes(a.k);
 let sayT = 0, actT = 0, actK = 0, dAsk = null, dT = 0, dLast = null, frT = 0, lastTap = null, tap2 = null;   // actK: 1 = ANNULLA nel messaggio, 2 = disegno ritrovato (dAsk)
-const DKEY = OPTS.draftKey ? 'bk_draft_' + OPTS.draftKey : '';   // copia di sicurezza del disegno: una chiave per contesto
+const DKEY = OPTS.draftKey && !OPTS.headless ? 'bk_draft_' + OPTS.draftKey : '';   // copia di sicurezza del disegno: una chiave per contesto
 // mentre si chiede se riprendere il disegno ritrovato, gli altri messaggi non lo coprono
 const say = t => { if (dAsk) return; if (actK) actEnd(); msgEl.textContent = t; if (host.classList.contains('ph')) { clearTimeout(sayT); sayT = setTimeout(() => { if (msgEl.textContent === t) msgEl.textContent = ''; }, 4000); } };
 let tourOn = false, ghostP = false, ghostN = false, loop = false, spaceHeld = false;
@@ -1686,7 +1701,8 @@ function describeFrame(f) {
       add(e, a.k, rec ? 'passa a ' + lab(rec) + ' ' + zoneTxt(z, 'i') : 'passa verso ' + zoneTxt(z, 'v'), null);
     } else if (a.k === 'dribble') {
       if (!e || !isA(e)) return;
-      const z = zoneName(a.x2, a.y2); add(e, a.k, 'palleggia verso ' + zoneTxt(z, 'v'), z);
+      const z = zoneName(a.x2, a.y2); add(e, a.k, 'palleggia verso ' + zoneTxt(z, 'v') + (a.sh ? ' e tira' : ''), z);
+      if (a.sh) out[out.length - 1].sh = true;   // un tiro subito dopo dello stesso giocatore non si ripete
     } else if (a.k === 'cut' || a.k === 'slide') {
       if (!e || !isA(e)) return;
       const z0 = zoneName(a.x, a.y), z = zoneName(a.x2, a.y2), cv0 = z === 'sotto canestro' || z === 'area' ? 'il canestro' : zoneTxt(z, 'v');
@@ -1697,6 +1713,7 @@ function describeFrame(f) {
       add(e, a.k, 'porta un blocco ' + (rec ? 'per ' + lab(rec) + ' ' : '') + zoneTxt(z, 'i'), z);
     } else if (a.k === 'shot') {
       if (!e || !isA(e)) return;
+      const ls = out[out.length - 1]; if (ls && ls.id === e.id && ls.sh) return;
       const z = zoneName(a.x, a.y);
       add(e, a.k, 'tira ' + zoneTxt(z, 'd'), null, last => last.z === z ? 'tira' : 'tira ' + zoneTxt(z, 'd'));
     } else if (a.k === 'stop1' || a.k === 'stop2') {
@@ -1884,6 +1901,8 @@ function drawArrow(a, hl, progress = 1) {
   const G = geom(a); if (G.L < 3) return;
   const k = a.k, head = k !== 'screen';
   const E = head ? Math.max(0, G.L * progress - 12) : G.L * progress;
+  // palleggio e tiro: fine dello zig zag (Z) e lineette fissate sulla lunghezza totale, anche durante la animazione
+  const Ef = Math.max(0, G.L - 12), Zl = Math.min(34, Ef * 0.5), Z = k === 'dribble' && a.sh ? Ef - Zl : E;   // frecce corte: tratto diritto al massimo meta della freccia
   if (progress < 0.05) return;
   
   g.save(); g.strokeStyle = g.fillStyle = hl ? '#b9772f' : '#13202c';
@@ -1891,13 +1910,19 @@ function drawArrow(a, hl, progress = 1) {
   g.setLineDash(k === 'pass' ? [10, 8] : k === 'slide' ? [10, 6, 0.1, 6] : []);
   g.beginPath(); g.moveTo(G.pts[0].x, G.pts[0].y);
   if (k === 'dribble') {
-    const n = Math.max(1, Math.floor(E / 10));
-    for (let i = 1; i <= n; i++) { const p = at(G, E * i / n), o = i === n ? 0 : (i % 2 ? 6 : -6); g.lineTo(p.x - p.ty * o, p.y + p.tx * o); }
+    const Zm = Math.min(E, Z), n = Math.max(1, Math.floor(Zm / 10));
+    for (let i = 1; i <= n; i++) { const p = at(G, Zm * i / n), o = i === n ? 0 : (i % 2 ? 6 : -6); g.lineTo(p.x - p.ty * o, p.y + p.tx * o); }
+    if (a.sh && E > Z) { G.pts.forEach(p => { if (p.s > Z && p.s <= E) g.lineTo(p.x, p.y); }); const e = at(G, E); g.lineTo(e.x, e.y); }
   } else { G.pts.forEach(p => { if (p.s > 0 && p.s <= E) g.lineTo(p.x, p.y); }); const e = at(G, E); g.lineTo(e.x, e.y); }
   g.stroke(); g.setLineDash([]);
   if (k === 'shot') {
     g.lineWidth = 2.5; g.beginPath();
     for (let s = 9; s < E - 3; s += 11) { const p = at(G, s); g.moveTo(p.x - p.ty * 7, p.y + p.tx * 7); g.lineTo(p.x + p.ty * 7, p.y - p.tx * 7); }
+    g.stroke();
+  }
+  if (k === 'dribble' && a.sh) {
+    g.lineWidth = 2.5; g.beginPath();
+    [Ef - Zl * 18 / 34, Ef - Zl * 26 / 34].forEach(s => { const q = Math.max(4, s); if (E < q) return; const p = at(G, q); g.moveTo(p.x - p.ty * 8, p.y + p.tx * 8); g.lineTo(p.x + p.ty * 8, p.y - p.tx * 8); });
     g.stroke();
   }
   const f = at(G, E), nx = -f.ty, ny = f.tx;
@@ -1974,6 +1999,7 @@ function drawItem(it, hl) {
 
 const ballAt = (H, hs) => { const s = hs || 1; return { x: H.x + Math.cos(H.a) * 0.35 - Math.sin(H.a) * 0.75 * s, y: H.y + Math.sin(H.a) * 0.35 + Math.cos(H.a) * 0.75 * s }; };
 const BASK = y => ({ x: 7.5, y: (full && y > 14) ? 26.425 : 1.575 });
+const nearHoop = a => { const B = BASK(a.y2); return Math.hypot(a.x2 - B.x, a.y2 - B.y) <= 1.25; };   // punta della freccia dentro lo smile (raggio 1,25 m) del canestro piu vicino
 const backA = (x, y) => { const B = BASK(y); return Math.atan2(y - B.y, x - B.x); };
 // Magneti del difensore attorno all'attaccante (angolo rispetto alla linea attaccante-canestro):
 // 0 davanti, ±4 tre quarti davanti, ±1 di lato, ±5 di fianco, ±3 diagonale alle spalle, ±6 quasi alle spalle, 2 alle spalle
@@ -2133,7 +2159,7 @@ function placeBotw() {
   const br = host.querySelector('.botr'), col = br && br.parentNode;
   if (br) { let low = 0; Array.from(col.children).forEach(c => { if (c !== br && c.offsetParent) low = Math.max(low, c.offsetTop + c.offsetHeight); }); br.style.top = Math.max(low + 8, cv.clientHeight - br.offsetHeight) + 'px'; }
 }
-window.addEventListener('resize', function rz_placeBotw() { if (!host.isConnected) { window.removeEventListener('resize', rz_placeBotw); return; } placeBotw(); });
+if (!OPTS.headless) window.addEventListener('resize', function rz_placeBotw() { if (!host.isConnected) { window.removeEventListener('resize', rz_placeBotw); return; } placeBotw(); });
 function setFull(f) {
   if (window.zoomReset) window.zoomReset();
   if (f && courtT === '3x3') { f = false; say('Il campo 3x3 \u00e8 solo a met\u00e0 campo.'); }
@@ -2153,7 +2179,7 @@ function handles() {
     }
     const x1 = px(it.x), y1 = px(it.y), x2 = px(it.x2), y2 = px(it.y2), c = it.bx != null;
     const r = [{ k: 'mid', x: c ? px(it.bx) : (x1 + x2) / 2, y: c ? px(it.by) : (y1 + y2) / 2 }];
-    if (!ARR.includes(tool)) r.push({ k: 'start', x: x1, y: y1 }, { k: 'end', x: x2, y: y2 });
+    if (!ARRT.includes(tool)) r.push({ k: 'start', x: x1, y: y1 }, { k: 'end', x: x2, y: y2 });
     return r;
   }
   const el = st.els.find(e => e.id === sel.id); if (!el || !isP(el)) return [];
@@ -2687,9 +2713,9 @@ cv.addEventListener('pointerdown', e => {
     if (hh.k === 'flip') { snap(); tar.m = tar.m ? 0 : 1; say(tar.k !== 'stop2' ? 'Verso del giro invertito.' : tar.m ? 'Arresto sinistro: il piede perno \u00e8 a sinistra.' : 'Arresto destro: il piede perno \u00e8 a destra.'); render(); return; }
     drag = { h: hh.k, tel: sel.k === 'el' ? st.els.find(q => q.id === sel.id) : null, tar, moved: false }; cv.setPointerCapture(e.pointerId); return;
   }
-  if (ARR.includes(tool)) {
+  if (ARRT.includes(tool)) {
     const hs = hit(p, true);
-    drag = { arrow: true, x: p.x, y: p.y, rx: p.x, ry: p.y, x2: p.x, y2: p.y, k: tool, pend: hs, was: !!(hs && sel && sel.k === hs.k && sel.id === hs.id), movedFar: false, free: false };
+    drag = { arrow: true, x: p.x, y: p.y, rx: p.x, ry: p.y, x2: p.x, y2: p.y, k: tool === 'dshot' ? 'dribble' : tool, sh: tool === 'dshot', pend: hs, was: !!(hs && sel && sel.k === hs.k && sel.id === hs.id), movedFar: false, free: false };
     if (tool === 'shot') { const d0 = drag; d0.holdT = setTimeout(() => { if (drag === d0 && !d0.movedFar) { d0.free = true; say('Direzione libera: trascina per scegliere dove tirare.'); fbSnap(d0.rx, d0.ry); } }, 450); }
     if (!hs) { sel = null; updateCtxMenus(); }
     cv.setPointerCapture(e.pointerId); render(); return;
@@ -2871,13 +2897,19 @@ cv.addEventListener('pointermove', e => {
   }
   else if (drag && drag.arrow && drag.pend) { sel = drag.pend; updateCtxMenus(); render(); }
   else if (drag && drag.arrow) {
-    if (Math.hypot(drag.x2 - drag.x, drag.y2 - drag.y) >= 0.8) { snap(); const a = { id: nid++, f: cur, k: drag.k, x: drag.x, y: drag.y, x2: drag.x2, y2: drag.y2 }; st.arrows.push(a); sel = { k: 'ar', id: a.id }; updateCtxMenus(); say('Freccia aggiunta a questo frame. Trascina il pallino arancione per curvarla.'); }
+    if (Math.hypot(drag.x2 - drag.x, drag.y2 - drag.y) >= 0.8) { snap(); const a = { id: nid++, f: cur, k: drag.k, x: drag.x, y: drag.y, x2: drag.x2, y2: drag.y2 }; if (drag.sh) { a.sh = true; a.shm = true; } st.arrows.push(a); sel = { k: 'ar', id: a.id }; updateCtxMenus(); say('Freccia aggiunta a questo frame. Trascina il pallino arancione per curvarla.');
+      // palleggio fino al canestro: il tiro si aggiunge con un secondo punto di annullamento, cosi Annulla toglie solo il tiro
+      if (a.k === 'dribble' && !a.sh && nearHoop(a)) { snap(); a.sh = true; say('Palleggio e tiro: la freccia arriva al canestro. Annulla per togliere il tiro.'); } }
     else say('Trascina per disegnare la freccia.');
     render();
   } else if (drag && drag.el && (drag.el.t === 'palla' || drag.el.t === 'dif') && (drag.moved || (drag.fresh && !(drag.el.t === 'dif' && drag.el.p[0].h)))) {
     const f0 = drag.fresh ? 0 : cur, h0 = drag.el.p[f0].h; magnet(drag.el, f0);
     if (drag.el.t === 'palla' && drag.el.p[f0].h && drag.el.p[f0].h !== h0) { const q = rs(drag.el, f0); fbSnap(q.x, q.y); }   // palla entrata in mano a un giocatore
     render();
+  } else if (drag && drag.h === 'end' && drag.moved && drag.tar && drag.tar.k === 'dribble' && !drag.tar.shm) {
+    // punta del palleggio spostata: il tiro automatico segue la distanza dal canestro (non per le frecce Palleggio e tiro scelte dal menu)
+    const ar = drag.tar, on = nearHoop(ar);
+    if (on !== !!ar.sh) { snap(); if (on) { ar.sh = true; say('Palleggio e tiro: la freccia arriva al canestro. Annulla per togliere il tiro.'); } else { delete ar.sh; say('Palleggio: la freccia non arriva al canestro, tiro tolto.'); } render(); }
   }
   if (drag && drag.zl && msgEl.textContent === drag.zl) say('');   // al rilascio sparisce il nome della zona
   drag = null; updRadial();
@@ -2920,7 +2952,8 @@ const TUT = {
   cono: 'Cono: tocca il campo per posizionarlo. Dal menu accanto al pulsante scegli cono, birillo o cinesino. Compare in tutti i frame.',
   palla: 'Palla: tocca il campo per posizionarla. Avvicinala a destra o sinistra di un attaccante per agganciarla alla mano corrispondente.',
   '': 'Sposta: tocca un elemento per selezionarlo e trascinalo. Trascina su un punto vuoto per selezionare pi\u00f9 elementi con un rettangolo, poi spostali insieme o eliminali. Con un giocatore selezionato compare un menu a cerchio (colore, attacco/difesa, numero, ruolo) e il pulsante delle posizioni rapide.',
-  dribble: 'Palleggio: trascina dal punto di partenza a quello di arrivo, poi curva con il pallino arancione. Non si aggancia ai difensori.' + AT,
+  dribble: 'Palleggio: trascina dal punto di partenza a quello di arrivo, poi curva con il pallino arancione. Non si aggancia ai difensori. Se la punta arriva vicino al canestro diventa Palleggio e tiro: Annulla toglie solo il tiro.' + AT,
+  dshot: 'Palleggio e tiro: si disegna come il palleggio; vicino alla punta compaiono due lineette, il tiro. Il tiro resta anche se sposti la punta lontano dal canestro.' + AT,
   pass: 'Passaggio: trascina da chi passa a chi riceve. La freccia parte dall\u2019elemento da cui inizi e si ferma sul bordo di quello di arrivo. Non si aggancia ai difensori.' + AT,
   shot: 'Tiro: clicca un giocatore per creare la freccia verso il canestro, oppure trascina: va comunque al canestro. Tieni premuto un istante prima di trascinare per scegliere tu la direzione.' + AT,
   slide: 'Scivolamento: trascina dal punto di partenza a quello di arrivo, poi curva con il pallino arancione.' + AT,
@@ -2950,12 +2983,12 @@ const openMenu = (menu, btn) => {
   menu.hidden = false; btn.setAttribute('aria-expanded', 'true');
 };
 const updArrowBtn = () => {
-  arrbtn.setAttribute('aria-pressed', String(ARR.includes(tool)));
+  arrbtn.setAttribute('aria-pressed', String(ARRT.includes(tool)));
   stopsbtn.setAttribute('aria-pressed', String(STOPS.includes(tool))); $('symbtn').setAttribute('aria-pressed', String(SYMS.includes(tool)));
   host.querySelectorAll('[data-tool]').forEach(x => {
     if (x.id !== 'del' && x.id !== 'mode') x.setAttribute('aria-pressed', x.dataset.tool === tool ? 'true' : 'false');
   });
-  if (ARR.includes(tool)) { const b = $('at_' + tool), s = b && b.querySelector && b.querySelector('svg'); if (s) arrbtn.innerHTML = s.outerHTML + CARET; }
+  if (ARRT.includes(tool)) { const b = $('at_' + tool), s = b && b.querySelector && b.querySelector('svg'); if (s) arrbtn.innerHTML = s.outerHTML + CARET; }
   if (SYMS.includes(tool)) { const b = $('ymenu').querySelector('[data-tool="' + tool + '"]'), s2 = b && b.querySelector('svg'); if (s2) $('symbtn').innerHTML = s2.outerHTML.replace('width="30" height="30"', 'width="24" height="24"') + CARET; }
   if (STOPS.includes(tool)) { const b = smenu.querySelector('[data-tool="'+tool+'"]'), s = b && b.querySelector && b.querySelector('svg'); if (s) stopsbtn.innerHTML = s.outerHTML + CARET; }
   if (host.classList.contains('ph')) phAltro();
@@ -3032,7 +3065,7 @@ const onDocClick = e => {
   if (!mmenu.hidden && e.target && !(mmenu.contains && mmenu.contains(e.target)) && !(macrobtn.contains && macrobtn.contains(e.target))) mmenu.hidden = true;
   if (!pmenu.hidden && e.target && !(pmenu.contains && pmenu.contains(e.target)) && !(posbtn.contains && posbtn.contains(e.target))) pmenu.hidden = true;
 };
-document.addEventListener('click', onDocClick);
+if (!OPTS.headless) document.addEventListener('click', onDocClick);
 const zw = $('cvwrap'), zr = $('zreset'), Z = { s: 1, x: 0, y: 0 }, tp = new Map();
 let pinch = null, pre = null, swallow = false;
 function zApply() {
@@ -3095,12 +3128,12 @@ const phDup = phEl('button', 'phdup'); phDup.type = 'button'; phDup.textContent 
 function phSync() { const f = tl.querySelector('.frs'), a = f && f.firstElementChild, z = f && f.lastElementChild; phFl.disabled = !a || a.disabled; phFr.disabled = !z || z.disabled; phDup.disabled = st.nF >= MAXF; }
 // barra telefono: 3 pulsanti a gruppi (Giocatore, Palla, Frecce). Il tocco apre il popup con le scelte; il pulsante mostra la ultima scelta del gruppo.
 // Gli originali (att, dif, palla, cono, staff, voci dei menu frecce) restano nascosti al loro posto e vengono cliccati da qui.
-const PH_G = { gio: ['att', 'dif'], pal: ['palla', 'cono', 'staff'], arr: ARR.concat(SYMS, STOPS) };
+const PH_G = { gio: ['att', 'dif'], pal: ['palla', 'cono', 'staff'], arr: ARRT.concat(SYMS, STOPS) };
 const phLast = { gio: 'att', pal: 'palla', arr: 'pass' };
 const PH_TABS = [['Frecce', 'amenu'], ['Simboli', 'ymenu'], ['Arresti', 'smenu']];
 const phOrig = t => host.querySelector('[role=menuitem][data-tool="' + t + '"]') || host.querySelector('[data-tool="' + t + '"]');
 // nome breve dello strumento (preso dalla voce di menu o dal pulsante); per alcune frecce un nome breve fisso, il popup mostra il nome completo
-const PH_SHORT = { slide: 'Scivolam.', cut: 'Taglio', screen: 'Blocco', turn: 'Giro' };
+const PH_SHORT = { dshot: 'Pall.+tiro', slide: 'Scivolam.', cut: 'Taglio', screen: 'Blocco', turn: 'Giro' };
 function phName(t, def) {
   if (PH_SHORT[t]) return PH_SHORT[t];
   const b = phOrig(t), sp = b && b.querySelector('span');
@@ -3244,7 +3277,7 @@ function phKey(e) {
   if (!phOpen()) return;
   e.preventDefault(); e.stopImmediatePropagation(); phShow(false);
 }
-document.addEventListener('keydown', phKey);
+if (!OPTS.headless) document.addEventListener('keydown', phKey);
 const phResX = document.createElement('button'); phResX.type = 'button'; phResX.id = 'phresx'; phResX.textContent = 'Chiudi';
 phResX.onclick = () => { const rs0 = $('res'); rs0.querySelectorAll('a[href^="blob:"]').forEach(a => URL.revokeObjectURL(a.href)); rs0.replaceChildren(); };
 $('res').after(phResX);
@@ -3320,7 +3353,7 @@ zw.addEventListener('pointermove', e => {
   if (tp.size < 2) pinch = null;
   if (swallow) { e.stopPropagation(); if (tp.size === 0) swallow = false; }
 }, true));
-window.addEventListener('resize', function rz_zApply() { if (!host.isConnected) { window.removeEventListener('resize', rz_zApply); phCleanup(); return; } if (isPh() && phPopIsOpen() && innerWidth !== phPopW) phPopClose(); phFit(); zApply(); });
+if (!OPTS.headless) window.addEventListener('resize', function rz_zApply() { if (!host.isConnected) { window.removeEventListener('resize', rz_zApply); phCleanup(); return; } if (isPh() && phPopIsOpen() && innerWidth !== phPopW) phPopClose(); phFit(); zApply(); });
 formbtn.onclick = () => {
   if (!fmenu.hidden) { closeMenu(); return; }
   closeMenu(); openMenu(fmenu, formbtn);
@@ -3440,7 +3473,7 @@ function setNum(el, k) {
 }
 function updRadial() {
   const el = sel && sel.k === 'el' ? st.els.find(e => e.id === sel.id) : null;
-  const ok = el && isP(el) && !play && !pick && !mac.on && !tourOn && !(drag && drag.moved) && !ARR.includes(tool) && !MARKS.includes(tool) && msel.length < 2;
+  const ok = el && isP(el) && !play && !pick && !mac.on && !tourOn && !(drag && drag.moved) && !ARRT.includes(tool) && !MARKS.includes(tool) && msel.length < 2;
   if (!ok) { radial.hidden = true; rsel = 0; return; }
   if (rsel !== el.id) { rsel = el.id; rmode = 'main'; }
   const q = rs(el, cur), c = fwd(px(q.x), px(q.y)), r = cv.getBoundingClientRect(), wr = $('cvwrap').getBoundingClientRect(), k = r.width / cv.width;
@@ -3800,7 +3833,7 @@ $('home').onclick = () => { if (busy()) return; if (play) stopPlay(); dFlush(); 
 $('ghostP').onclick = () => { ghostP = !ghostP; $('ghostP').setAttribute('aria-pressed', String(ghostP)); say(ghostP ? 'Ghost viola: vedi il frame prima in trasparenza.' : 'Ghost viola spento.'); render(); };
 $('ghostN').onclick = () => { ghostN = !ghostN; $('ghostN').setAttribute('aria-pressed', String(ghostN)); say(ghostN ? 'Ghost verde: vedi il frame dopo in trasparenza.' : 'Ghost verde spento.'); render(); };
 $('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', String(loop)); say(loop ? 'Ripetizione attiva: il play riparte da capo in loop.' : 'Ripetizione spenta.'); };
-document.addEventListener('keydown', function keyCr(e) {
+if (!OPTS.headless) document.addEventListener('keydown', function keyCr(e) {
   if (!host.isConnected) { document.removeEventListener('keydown', keyCr); return; }
   const tag = e.target && e.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -3817,7 +3850,7 @@ document.addEventListener('keydown', function keyCr(e) {
     if (n >= 0 && n < st.nF) { if (play) stopPlay(); cur = n; sel = null; updateCtxMenus(); afterEdit(); frFlash(); }
   } else if (k === 'Escape') { if (mac.on || pick) $('mg-cancel').onclick(); else if (!amenu.hidden || !smenu.hidden || !mmenu.hidden || !pmenu.hidden || !fmenu.hidden || !cmenu.hidden || !$('ymenu').hidden || !$('stmenu').hidden || !$('ctmenu').hidden) { closeMenu(); } else if (play) stopPlay(); else { sel = null; updateCtxMenus(); render(); } }
 });
-document.addEventListener('keyup', function upCr(e) { if (!host.isConnected) { document.removeEventListener('keyup', upCr); return; } if (e.code === 'Space' && spaceHeld) { spaceHeld = false; e.preventDefault(); } });
+if (!OPTS.headless) document.addEventListener('keyup', function upCr(e) { if (!host.isConnected) { document.removeEventListener('keyup', upCr); return; } if (e.code === 'Space' && spaceHeld) { spaceHeld = false; e.preventDefault(); } });
 
 /* ===== SITO: salvataggio del diagramma e collegamento al modulo dell esercizio ===== */
 // st.auto: frasi automatiche di ogni frame per lo Svolgimento della scheda (non toccano st.desc)
@@ -3932,12 +3965,23 @@ if (DKEY) {
   document.addEventListener('visibilitychange', function visCr() { if (!host.isConnected) { document.removeEventListener('visibilitychange', visCr); return; } if (document.hidden) dFlush(); });
 }
 // suggerimento dei nuovi gesti, una sola volta, solo su telefono e touch
-if (!dAsked && isTouch()) { let seen = true; try { seen = !!localStorage.getItem('bk_hint_gesti'); if (!seen) localStorage.setItem('bk_hint_gesti', '1'); } catch (e) { } if (!seen) say('Novit' + String.fromCharCode(224) + ': tocca con due dita per annullare, doppio tocco con Sposta per ingrandire'); }
-
+if (!dAsked && !OPTS.headless && isTouch()) { let seen = true; try { seen = !!localStorage.getItem('bk_hint_gesti'); if (!seen) localStorage.setItem('bk_hint_gesti', '1'); } catch (e) { } if (!seen) say('Novit' + String.fromCharCode(224) + ': tocca con due dita per annullare, doppio tocco con Sposta per ingrandire'); }
+// copia nascosta (mirrorPngs): PNG di tutti i frame dopo lo specchio, come quelli di Aggiungi immagini
+if (OPTS.headless) return { pngs: () => { if (!st.els.length && !st.arrows.length) return []; mirrorAll(); sel = null; const band = descBand(), out = []; for (let f = 0; f < st.nF; f++) { cur = f; render(false); out.push(framePng(band)); } return out; } };
 
 
   }
-  return { mount };
+  // PNG specchiati (data URL) di tutti i frame di un diagramma salvato, senza aprire il Drawing tool: si monta una copia su un elemento
+  // staccato dalla pagina (stato suo, eventi che si tolgono da soli); il Drawing tool aperto non cambia. [] se il diagramma non e leggibile
+  function mirrorPngs(json) {
+    let L = null; try { L = typeof json === 'string' ? JSON.parse(json) : json; } catch (e) { return []; }
+    if (!L || !L.st || !Array.isArray(L.st.els) || !Array.isArray(L.st.arrows) || !(L.st.nF >= 1)) return [];
+    const zr0 = window.zoomReset;   // la copia lo riassegna: si rimette quello del Drawing tool aperto
+    try { const api = mount(document.createElement('div'), { headless: true, load: typeof json === 'string' ? json : JSON.stringify(json) }); return api ? api.pngs() : []; }
+    catch (e) { return []; }
+    finally { window.zoomReset = zr0; }
+  }
+  return { mount, mirrorPngs };
 })();
 
 function openCreator(opts) {   // opts = null: libero (scarica). opts = {back, add, addGif, room, load}: dal modulo dell'esercizio/schema
@@ -4269,14 +4313,18 @@ function newForm(ed, draft, kind0) {
       if (ed) await server('replaceExercise', ed.ID, d, imgs, [...keep], vp, vid.drop && !vp, kind, vpay); else newId = await server('addExercise', d, imgs, vp, kind, vpay);
       dropList(kind);   // scheda salvata: l elenco si ricarica alla prossima apertura
       dropDrafts(kind + '_' + (ed ? ed.ID : 'nuovo'));   // scheda salvata: le copie di sicurezza dei suoi disegni non servono piu
+      if (!btn.isConnected) return;   // durante il salvataggio si e tornati altrove (es. all allenamento): non si sostituisce quella pagina
       if (!ed && kind === 'esercizi' && PICKRET) { PICKRET.added(newId); return; }
+      if (ed && EDITRET && String(EDITRET.id) === String(ed.ID)) { EDITRET.done(); return; }   // modifica aperta da un allenamento: si torna lì (dropList ha già svuotato gli esercizi in memoria)
       show(back(), h('h2', {}, ed ? 'Modifiche salvate' : K.Noun + ' aggiunto'),
         h('p', { class: 'msg' }, ed ? 'Grazie! \u00c8 stata creata una nuova versione ' + K.of + '; la precedente \u00e8 conservata nel foglio.' : 'Grazie! ' + K.the + ' \u00e8 gi\u00e0 nell\u2019archivio.'),
         h('div', { class: 'menu' }, ed ? '' : h('button', { class: 'big', onclick: () => newForm(null, null, kind) }, 'Aggiungi un altro ' + K.noun), h('button', { class: 'big alt', onclick: () => archive(kind) }, 'Vai all\u2019archivio')));
     } catch (e) { dropList(kind); btn.disabled = false; out.replaceChildren(h('p', { class: 'msg err' }, 'Non salvato: ' + e.message)); }
   };
   const fromPick = !ed && kind === 'esercizi' && PICKRET;
-  show(fromPick ? h('button', { class: 'back', onclick: () => PICKRET.cancel() }, '\u2190 Torna alla scelta degli esercizi') : back(), h('h2', {}, (ed ? 'Modifica ' : 'Nuovo ') + K.noun), fromPick ? h('p', { class: 'msg' }, 'Dopo il salvataggio torni alla scelta degli esercizi, con questo gi\u00e0 selezionato.') : '', h('form', { onsubmit: e => e.preventDefault() }, topSave(btn, out), ctl, out, btn));
+  const fromEdit = ed && EDITRET && String(EDITRET.id) === String(ed.ID) ? EDITRET : null;
+  show(fromPick ? h('button', { class: 'back', onclick: () => PICKRET.cancel() }, '\u2190 Torna alla scelta degli esercizi') : fromEdit ? h('button', { class: 'back', onclick: () => fromEdit.done() }, '\u2190 Torna all\u2019allenamento') : back(), h('h2', {}, (ed ? 'Modifica ' : 'Nuovo ') + K.noun),
+    fromPick ? h('p', { class: 'msg' }, 'Dopo il salvataggio torni alla scelta degli esercizi, con questo gi\u00e0 selezionato.') : fromEdit ? h('p', { class: 'msg' }, 'La modifica vale per l\u2019esercizio nell\u2019archivio. Dopo il salvataggio torni all\u2019allenamento.') : '', h('form', { onsubmit: e => e.preventDefault() }, topSave(btn, out), ctl, out, btn));
   if (draft && draft.varAt != null) {   // ritorno dal disegno di una variabile: la pagina riparte da quella variabile, non dall inizio
     const vc = app.querySelectorAll('.varcard')[draft.varAt]; draft.varAt = null;
     const vm = vc && vc.querySelector(':scope > small');
@@ -4385,7 +4433,9 @@ const dayIt = v => { const m = /^\x27?(\d{4})-(\d{2})-(\d{2})/.exec(String(v || 
 const parseProg = v => { try { const o = JSON.parse(v || '{}'); return { inizio: o.inizio || { min: 0, testo: '' }, items: Array.isArray(o.items) ? o.items : [], fine: o.fine || { min: 0, testo: '' } }; } catch (e) { return { inizio: { min: 0, testo: '' }, items: [], fine: { min: 0, testo: '' } }; } };
 function trainTitle(d) { return String(d['Obiettivo'] || '').trim().split('\n')[0].slice(0, 90) || 'Allenamento'; }
 const attEx = p => Array.isArray(p.inizio && p.inizio.ex) ? p.inizio.ex : [];   // esercizi dell'archivio dentro l'attivazione
-const progMin = p => (+(p.inizio && p.inizio.min) || 0) + p.items.reduce((n, it) => n + (+it.min || 0), 0) + (+p.fine.min || 0);
+// SINISTRA E DESTRA: voce da fare sui due lati (it.lr = 1, it.lrp = 2 = due righe in stampa). I minuti della voce valgono per lato
+const itMin = it => (+it.min || 0) * (it.lr ? 2 : 1);
+const progMin = p => (+(p.inizio && p.inizio.min) || 0) + p.items.reduce((n, it) => n + itMin(it), 0) + (+p.fine.min || 0);
 function trainCard(d) {
   const p = parseProg(d['Programma']), tot = progMin(p);
   return h('button', { class: 'card tcard', onclick: () => trainView(d) },
@@ -4448,6 +4498,57 @@ const stripImgs = (it, e, all) => exImgs(it, e, all).concat(...vinVars(it, e, al
 const varNotes = (it, e, att, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const k = vtKey(v, i), on = vtText(v, att) ? Array.isArray(it.vt) && it.vt.indexOf(k) >= 0 : !att && !!vinOf(it, k); return on ? [vtName(v, i), String(v.testo || '').trim()] : null; }).filter(Boolean); };
 // Orario: con l'ora d'inizio (solo in stampa) si vedono gli orari veri, altrimenti i minuti dall'inizio
 const tLabel = (t, s0) => s0 == null ? t + '′' : m2hm(s0 + t);
+// SINISTRA E DESTRA: diagrammi specchiati per la stampa. Fonti di una voce: diagramma dell esercizio (immagini in L.imgs, nello stesso ordine dei frame)
+// e diagrammi delle variabili (file v.dg, immagini v.dimg: si usano solo se sono una per frame, altrimenti la corrispondenza non e sicura)
+const LRC = {}, LRP = {};   // cache: chiave -> { ids: ID Drive delle immagini del diagramma, pngs: frame specchiati (data URL), side: R, L o vuoto }; caricamenti in corso
+const driveId = u => (String(u || '').match(/[-\w]{25,}/) || [''])[0];
+function lrSrcs(it, e, all) {
+  if (!e) return [];
+  const vs = v => v && v.dg ? [{ key: 'v' + v.dg, get: () => server('getVarDiagram', v.dg), ids: Array.isArray(v.dimg) ? v.dimg : [] }] : [];
+  if (isVarIt(it)) { const f = varOf(it, e, all); return f ? vs(f.v) : []; }
+  return (e.HaDiagramma ? [{ key: 'e' + e.ID, get: () => server('getDiagram', e.ID, 'esercizi'), ids: null }] : []).concat(...vinVars(it, e, all).map(x => vs(x.v)));
+}
+const lrCan = (it, e, all) => lrSrcs(it, e, all).length > 0;   // la voce ha un diagramma modificabile (senza scaricarlo)
+// lato del diagramma originale: media delle x dei giocatori nel primo frame (campo largo 15, centro 7,5, canestro in alto: x > 7,5 = destra).
+// Tutto campo: nella meta inferiore (y > 14) si attacca il canestro in basso e i lati si scambiano (come fp_ in Code.gs); giocatori nelle due meta = non chiaro
+function lrSide(L) {
+  const ps = (L && L.st && Array.isArray(L.st.els) ? L.st.els : []).filter(el => (el.t === 'att' || el.t === 'dif') && Array.isArray(el.p) && el.p[0]).map(el => el.p[0]);
+  if (!ps.length) return '';
+  const lo = ps.filter(q => +q.y > 14).length;
+  if (L.full && lo && lo < ps.length) return '';
+  const mx = ps.reduce((n, q) => n + (+q.x || 0), 0) / ps.length, x = L.full && lo ? 15 - mx : mx;
+  return x > 8 ? 'R' : x < 7 ? 'L' : '';
+}
+function lrLoad(s) {   // non da mai errore: null se il diagramma non si legge (il null non va in cache: si riprova alla prossima stampa)
+  if (s.key in LRC) return Promise.resolve(LRC[s.key]);
+  if (!LRP[s.key]) LRP[s.key] = s.get().then(raw => {
+    let L = null; try { L = JSON.parse(raw); } catch (e) { }
+    const pngs = L ? Creator.mirrorPngs(raw) : [];
+    const ids = (s.ids ? (s.ids.length === pngs.length ? s.ids : []) : (Array.isArray(L && L.imgs) ? L.imgs : [])).map(driveId);
+    const r = pngs.length ? { ids, pngs, side: lrSide(L) } : null;
+    if (r) LRC[s.key] = r;
+    return r;
+  }).catch(() => null).then(r => { delete LRP[s.key]; return r; });
+  return LRP[s.key];
+}
+const lrPrep = p => Promise.all([].concat(...p.items.filter(it => it.lr).map(it => lrSrcs(it, exOf(it.id), p.items))).map(lrLoad));   // prima di impaginare
+const lrMap = (u, rs) => { const id = driveId(u); if (!id) return null; for (const r of rs) { const k = r.ids.indexOf(id); if (k >= 0 && r.pngs[k]) return r.pngs[k]; } return null; };
+// voce "Sinistra e destra" nella impaginazione (r = riga normale, im = immagini della striscia, m = minuti per lato, t = inizio).
+// Una riga: originale e accanto le immagini specchiate, 5′+5′. Due righe (lrp = 2): una striscia per lato, la seconda con le immagini specchiate
+// (le foto caricate restano uguali). Senza diagramma specchiato: sempre una riga con l originale e la nota
+function lrRows(it, e, all, r, im, m, t, s0, span, one) {   // one = sempre una riga (vista a schermo)
+  const rs = lrSrcs(it, e, all).map(s => LRC[s.key]).filter(Boolean), mir = im.map(u => lrMap(u, rs)), side = rs.length ? rs[0].side : '';
+  const o1 = { min: m + '′+' + m + '′', lrs: 1, span: span(t, 2 * m) };
+  if (!mir.some(Boolean)) return Object.assign(r, o1, { title: r.title + ' · eseguire anche sul lato opposto' });
+  const nm = side === 'R' ? ['Destra', 'Sinistra'] : side === 'L' ? ['Sinistra', 'Destra'] : ['Lato 1', 'Lato 2'];
+  if (+it.lrp === 2 && !one) {
+    const lt = side === 'R' ? ['lato destro', 'lato sinistro'] : side === 'L' ? ['lato sinistro', 'lato destro'] : ['lato 1', 'lato 2'], im2 = im.map((u, k) => mir[k] || u), t0 = r.title;
+    return [Object.assign(r, { title: t0 + ' (' + lt[0] + ')' }),
+      Object.assign({}, r, { time: tLabel(t + m, s0), span: span(t + m, m), title: t0 + ' (' + lt[1] + ')', imgs: im2.slice(0, SHEET_MAXIMG), nimg: im2.length })];
+  }
+  const im1 = im.concat(mir.filter(Boolean));
+  return Object.assign(r, o1, { title: r.title + ' · ' + nm[0] + ' ' + m + '′ → ' + nm[1] + ' ' + m + '′', imgs: im1.slice(0, SHEET_MAXIMG), nimg: im1.length });
+}
 
 // Dati della seduta (data, ora, luogo): non si salvano nell'archivio, si chiedono solo per stampare
 let SESSION = { day: '', time: '', place: '' };
@@ -4542,7 +4643,22 @@ async function newTraining(ed, draft) {
   const list = h('div', { class: 'tlist' }), sum = h('p', { class: 'tsum' }), fog = h('p', { class: 'tsum' }), fogw = h('div', { class: 'tfogw' });
   let fitT = 0;   // timer degli avvisi del foglio (vedi drawSum)
   const moveIt = (i, j) => { if (j < 0 || j >= prog.items.length) return; const t = prog.items[i]; prog.items[i] = prog.items[j]; prog.items[j] = t; drawList(); };
-  const timeCol = (t0, min) => h('div', { class: 'tcol' }, h('b', {}, tLabel(t0, null)), h('small', {}, 'dura ' + (+min || 0) + '′'));
+  const durTxt = (min, lr) => 'dura ' + (+min || 0) + '′' + (lr ? ' + ' + (+min || 0) + '′' : '');   // Sinistra e destra: minuti per lato
+  const timeCol = (t0, min, lr) => h('div', { class: 'tcol' }, h('b', {}, tLabel(t0, null)), h('small', {}, durTxt(min, lr)));
+  // SINISTRA E DESTRA (solo voci del programma): casella, scelta della stampa (solo con diagramma modificabile) e nota con il totale
+  const lrNote = (it, can) => 'Totale ' + itMin(it) + '′ · ' + (can ? 'il diagramma dell’altro lato viene specchiato in automatico (se non è possibile, in stampa comparirà «eseguire anche sul lato opposto»)' : 'questo esercizio non ha un disegno modificabile: in stampa comparirà «eseguire anche sul lato opposto»');
+  const lrBox = (it, e) => {
+    const can = lrCan(it, e, prog.items), cb = h('input', { type: 'checkbox' }); cb.checked = !!it.lr;
+    cb.addEventListener('change', () => { if (cb.checked) it.lr = 1; else delete it.lr; drawList(); });
+    const nm = 'tlr' + (rn++), rad = (v, lab) => {
+      const r = h('input', { type: 'radio', name: nm, value: String(v) }); r.checked = (+it.lrp === 2) === (v === 2);
+      r.addEventListener('change', () => { if (!r.checked) return; if (v === 2) it.lrp = 2; else delete it.lrp; drawSum(); });
+      return h('label', {}, r, lab);
+    };
+    return h('div', { class: 'tvars tlr' }, h('label', {}, cb, 'Sinistra e destra'),
+      it.lr && can ? h('div', { class: 'tvmode', role: 'radiogroup', 'aria-label': 'Stampa' }, h('span', {}, 'Stampa:'), rad(1, 'una riga'), rad(2, 'due righe')) : '',
+      it.lr ? h('small', { class: 'tlrn' }, lrNote(it, can)) : '');
+  };
   // Caselle delle variabili sotto un esercizio (i = posizione della voce). Con immagini: spuntata se la voce variabile esiste in qualsiasi posizione;
   // spuntando si inserisce subito dopo l esercizio, nell ordine delle variabili. Solo scritta (e tutte nella attivazione, att = true): nome in it.vt
   const vtSet = (it, k, on) => { const a = (Array.isArray(it.vt) ? it.vt : []).filter(x => x !== k); if (on) a.push(k); it.vt = a; };
@@ -4607,6 +4723,7 @@ async function newTraining(ed, draft) {
           h('button', { type: 'button', class: 'rm', onclick: () => { it.testo = ''; ta.value = orig; ta.dispatchEvent(new Event('grow')); } }, 'Ripristina l’originale')),
         h('div', { class: 'row2' }, h('button', { type: 'button', class: 'rm', disabled: i === 0 ? '' : null, onclick: () => moveA(i, i - 1) }, '↑ Su'),
           h('button', { type: 'button', class: 'rm', disabled: i === aex.length - 1 ? '' : null, onclick: () => moveA(i, i + 1) }, '↓ Giù'),
+          e ? h('button', { type: 'button', class: 'rm', onclick: () => editEx(e) }, '✎ Modifica esercizio') : '',
           h('button', { type: 'button', class: 'rm', onclick: () => { aex.splice(i, 1); drawList(); } }, 'Rimuovi')));
     });
     const attAdd = h('button', { type: 'button', class: 'dbtn dbtn-s', onclick: () => pickFor(chosen => chosen.forEach(e => aex.push({ id: e.ID, testo: '', tit: title(e), img: imgTokens(e['Immagine'])[0] || '', vt: vtAll(e, true) }))) }, '+ Esercizi dall’archivio per l’attivazione');
@@ -4620,16 +4737,18 @@ async function newTraining(ed, draft) {
       ta.addEventListener('input', () => { it.testo = ta.value === orig ? '' : ta.value; });
       const resetB = h('button', { type: 'button', class: 'rm', onclick: () => { it.testo = ''; ta.value = orig; } }, 'Ripristina l’originale');
       const img = exImgs(it, e, prog.items)[0];
-      const row = h('div', { class: 'trow2' }, timeCol(t, it.min),
+      const row = h('div', { class: 'trow2' }, timeCol(t, it.min, it.lr),
         h('div', { class: 'tbody' },
           h('div', { class: 'thead' }, img ? h('img', { src: thumb(img, 300), alt: '' }) : '', h('div', {}, h('b', {}, (i + 1) + '. ' + exTitle(it, e, prog.items)), e && (!isVarIt(it) || varOf(it, e, prog.items)) ? '' : h('small', { class: 'hint' }, ' (non più nell’archivio)')),
-            h('label', { class: 'tminl' }, 'Minuti', min)),
+            h('label', { class: 'tminl' }, it.lr ? 'Minuti per lato' : 'Minuti', min)),
+          lrBox(it, e),
           varBox(it, e, i),
           h('details', {}, h('summary', {}, 'Svolgimento per questo allenamento'), h('small', {}, 'Le modifiche valgono solo per questo allenamento: l’esercizio nell’archivio non cambia.'), ta, resetB),
           h('div', { class: 'row2' }, h('button', { type: 'button', class: 'rm', disabled: i === 0 ? '' : null, onclick: () => moveIt(i, i - 1) }, '↑ Su'),
             h('button', { type: 'button', class: 'rm', disabled: i === prog.items.length - 1 ? '' : null, onclick: () => moveIt(i, i + 1) }, '↓ Giù'),
+            e ? h('button', { type: 'button', class: 'rm', onclick: () => editEx(e) }, '✎ Modifica esercizio') : '',
             h('button', { type: 'button', class: 'rm', onclick: () => { prog.items.splice(i, 1); drawList(); } }, 'Rimuovi'))));
-      t += +it.min || 0;
+      t += itMin(it);
       return row;
     });
     const fmin = h('input', { type: 'number', min: '0', step: '5', value: String(prog.fine.min || 0), 'aria-label': 'Minuti di fine allenamento', class: 'tmin' });
@@ -4643,8 +4762,9 @@ async function newTraining(ed, draft) {
     let t = 0;
     list.querySelectorAll('.trow2').forEach((r, i) => {
       const it = i === 0 ? prog.inizio : i <= prog.items.length ? prog.items[i - 1] : prog.fine;
-      r.querySelector('.tcol b').textContent = tLabel(t, null); r.querySelector('.tcol small').textContent = 'dura ' + (+it.min || 0) + '′';
-      t += +it.min || 0;
+      r.querySelector('.tcol b').textContent = tLabel(t, null); r.querySelector('.tcol small').textContent = durTxt(it.min, it.lr);
+      const ln = r.querySelector('.tlrn'); if (ln) ln.textContent = lrNote(it, lrCan(it, exOf(it.id), prog.items));   // totale della nota Sinistra e destra
+      t += itMin(it);
     });
     drawSum();
   }
@@ -4652,8 +4772,8 @@ async function newTraining(ed, draft) {
     const tot = progMin(prog), dur = +get['Durata']() || 0;
     sum.className = 'tsum' + (dur && tot > dur ? ' over' : '');
     sum.textContent = 'Totale: ' + tot + ' minuti' + (dur ? (tot > dur ? ' · ' + (tot - dur) + ' minuti oltre la durata prevista (' + dur + ')' : ' · ' + (dur - tot) + ' minuti liberi su ' + dur) : '');
-    // foglio stampato: 1 striscia per titolo e attivazione, 1 per ogni voce; oltre 8 solo avviso, la stampa resta possibile
-    const n = 1 + prog.items.length, pg = Math.ceil(n / 4);
+    // foglio stampato: 1 striscia per titolo e attivazione, 1 per ogni voce (2 per Sinistra e destra su due righe con diagramma); oltre 8 solo avviso, la stampa resta possibile
+    const n = 1 + prog.items.reduce((k, it) => k + (it.lr && +it.lrp === 2 && lrCan(it, exOf(it.id), prog.items) ? 2 : 1), 0), pg = Math.ceil(n / 4);
     fog.className = 'tsum' + (n > 8 ? ' over' : '');
     fog.textContent = 'Foglio: ' + n + (n === 1 ? ' striscia' : ' strisce') + ' su 8 (' + pg + (pg === 1 ? ' pagina' : ' pagine') + ')' + (n > 8 ? ': oltre le 2 pagine' : '');
     // avvisi del foglio (misure del testo): subito per i clic, 250 ms dopo l ultimo tasto mentre si scrive (typing = true)
@@ -4665,12 +4785,18 @@ async function newTraining(ed, draft) {
   const vtJson = it => Object.assign(Array.isArray(it.vt) && it.vt.length ? { vt: it.vt.slice() } : {},
     Array.isArray(it.vin) && it.vin.length ? { vin: it.vin.map(x => Array.isArray(x.s) ? { k: x.k, s: x.s.slice() } : { k: x.k }) } : {});   // vin solo sulle voci centrali (in attivazione non si crea)
   const sJson = it => Array.isArray(it.s) ? { s: it.s.slice() } : {};   // immagini scelte di una voce variabile
-  const progJson = () => JSON.stringify({ inizio: { min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it))), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
+  const lrJson = it => it.lr ? Object.assign({ lr: 1 }, +it.lrp === 2 ? { lrp: 2 } : {}) : {};   // Sinistra e destra (assenti = voce normale)
+  const progJson = () => JSON.stringify({ inizio: { min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it), lrJson(it))), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
   const addB = h('button', { type: 'button', class: 'dbtn' }, '+ Aggiungi esercizi dall’archivio');
   function pickFor(add) {   // scelta dall'archivio esercizi; poi si torna al modulo con gli esercizi aggiunti
     const stt = { vals: collect(), prog };
     const back2 = () => newTraining(ed, stt);
     archive('esercizi', { sel: new Map(), cancel: back2, done: chosen => { add(chosen); back2(); } });
+  }
+  function editEx(e) {   // modifica dell esercizio nell archivio; salvando o annullando si torna al modulo com era (le voci seguono la nuova versione tramite exOf)
+    const stt = { vals: collect(), prog };
+    EDITRET = { id: e.ID, done: () => { EDITRET = null; newTraining(ed, stt); } };
+    newForm(e);
   }
   // una voce per ogni variabile con immagini o diagrammi (le altre vanno nel titolo dell esercizio, tramite vt)
   const varItems = e => { const r = []; parseVars(e['Variabili']).forEach((v, i) => { const im = varImgs(v); if (im.length) r.push({ id: e.ID, min: 10, testo: '', tit: title(e) + varLabel(v, i), img: im[0], var: String(v.nome || '').trim(), vi: i }); }); return r; };
@@ -4742,7 +4868,9 @@ function trainData(d, sess) {
     return { title: exTitle(it, e) + (bare.length ? ' · ' + (bare.length === 1 ? 'Variabile: ' : 'Variabili: ') + bare.join(', ') : ''), svo: exSvo(it, e), vars: vn.filter(n => n[1]) }; });
   const inizio = (+p.inizio.min || p.inizio.testo || ax.length) ? { time: tLabel(0, s0), span: span(0, +p.inizio.min || 0), min: (+p.inizio.min || 0) + '′', title: 'Attivazione', svo: p.inizio.testo || '', ex: ax, imgs: [] } : null;
   t = +p.inizio.min || 0;
-  const items = p.items.map((it, i) => { const e = exOf(it.id), m = +it.min || 0, im = stripImgs(it, e, p.items), r = { num: i + 1, time: tLabel(t, s0), span: span(t, m), min: m + '′', title: exTitle(it, e, p.items), svo: exSvo(it, e, p.items), vars: varNotes(it, e, false, p.items), imgs: im.slice(0, SHEET_MAXIMG), nimg: im.length }; t += m; return r; });
+  const items = [].concat(...p.items.map((it, i) => { const e = exOf(it.id), m = +it.min || 0, im = stripImgs(it, e, p.items), r = { num: i + 1, time: tLabel(t, s0), span: span(t, m), min: m + '′', title: exTitle(it, e, p.items), svo: exSvo(it, e, p.items), vars: varNotes(it, e, false, p.items), imgs: im.slice(0, SHEET_MAXIMG), nimg: im.length };
+    if (it.lr) { const x = lrRows(it, e, p.items, r, im, m, t, s0, span); t += itMin(it); return x; }   // Sinistra e destra: una o due strisce
+    t += m; return r; }));
   const fine = (+p.fine.min || p.fine.testo) ? { time: tLabel(t, s0), span: span(t, +p.fine.min || 0), min: (+p.fine.min || 0) + '′', title: 'Fine allenamento', svo: p.fine.testo || '', imgs: [] } : null;
   return sheetFit({ title: trainTitle(d), meta, inizio, items, fine });
 }
@@ -4750,6 +4878,7 @@ async function downloadTraining(d, sess) {
   toast('Preparo il PDF… (con molte immagini può servire qualche secondo)');
   try {
     try { await loadEx(); } catch (e) { /* si usa quello che c’è */ }
+    await lrPrep(parseProg(d['Programma']));   // diagrammi specchiati delle voci Sinistra e destra (senza: la nota)
     const td = trainData(d, sess); td.sizes = sheetSizes(td);   // strisce occupate da ogni blocco (le stesse della stampa)
     const b64 = await server('trainingPdf', td);
     const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -5049,7 +5178,7 @@ function sheetView(td) {
   // ultima striscia con la fascia di fine allenamento: colonna, immagini e testo alti 69,25 x lastK mm
   const ex = td.items.map((it, i) => { const g4 = imgLayout(it.imgs.length) === 'g4', last = !!td.fine && i === td.items.length - 1, sk = last ? td.lastK || 1 : 1, hh = last ? 'height:' + (69.25 * sk).toFixed(2) + 'mm' : null;
     return h('section', cls('s-ex', i + 1),
-    h('div', { class: 's-col', style: hh }, h('b', { class: 's-num' }, String(it.num)), h('div', { class: 's-box' }, h('b', {}, it.min)), h('small', { class: 's-tm' }, it.span)),
+    h('div', { class: 's-col', style: hh }, h('b', { class: 's-num' }, String(it.num)), h('div', { class: 's-box' }, h('b', { style: it.lrs ? 'font-size:8pt' : null }, it.min)), h('small', { class: 's-tm' }, it.span)),
     h('div', { class: 's-left', style: hh },
       it.imgs.length ? h('div', { class: 's-imgs s-' + imgLayout(it.imgs.length), style: '--c:' + imgCols(it.imgs.length) + (last ? ';' + imgGrid(it.imgs.length, sk) : ''), 'data-k': last ? String(sk) : null },
         it.imgs.map((u, k) => h('figure', {}, h('img', { src: thumb(u, it.imgs.length > 2 && k && !g4 ? 500 : 900), alt: '', onload: imgLayout(it.imgs.length) === 'big' || (imgLayout(it.imgs.length) === 'mix' && !k) ? tallFig : null }), it.imgs.length > 1 ? h('figcaption', {}, String(k + 1)) : ''))) : ''),
@@ -5079,6 +5208,7 @@ async function trainView(d, o) {
   show(h('p', {}, 'Caricamento…'));
   try { await loadEx(); } catch (e) { /* senza archivio si mostra quello che c’è */ }
   const p = parseProg(d['Programma']), sess = o.sess || null, s0 = sess ? hm2m(sess.time) : null, tot = progMin(p);
+  await lrPrep(p);   // diagrammi specchiati delle voci Sinistra e destra, prima di impaginare
   let t = 0;
   const meta = (sess ? [['Data', dayIt(sess.day)], ['Luogo', sess.place], ['Orario', s0 == null ? '' : m2hm(s0) + ' – ' + m2hm(s0 + tot)]] : [])
     .concat([['Durata', tot + ' minuti' + (+d['Durata'] && +d['Durata'] !== tot ? ' (prevista ' + d['Durata'] + ')' : '')], ['Categoria', d['Età/Categoria']]]).filter(x => x[1]);
@@ -5091,12 +5221,14 @@ async function trainView(d, o) {
     h('div', { class: 'tbody' }, h('h3', {}, 'Attivazione'), p.inizio.testo ? h('p', { class: 'tsvo' }, p.inizio.testo) : '', ...aex)) : '';
   t = +p.inizio.min || 0;
   const rows = p.items.map((it, i) => {
-    const e = exOf(it.id), imgs = stripImgs(it, e, p.items), svo = exSvo(it, e, p.items);   // con le immagini delle variabili interne (it.vin)
-    const row = h('section', { class: 'trow2 tprint' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, (+it.min || 0) + '′')),
-      h('div', { class: 'tbody' }, h('h3', {}, (i + 1) + '. ' + exTitle(it, e, p.items)),   // variabili sotto lo svolgimento, come in stampa
+    const e = exOf(it.id), svo = exSvo(it, e, p.items), m = +it.min || 0;
+    // Sinistra e destra: a schermo sempre una riga, con le immagini specchiate accanto e il lato nel titolo
+    const im0 = stripImgs(it, e, p.items), lx = it.lr ? lrRows(it, e, p.items, { title: '', imgs: im0 }, im0, m, t, null, () => '', true) : null, imgs = lx ? lx.imgs : im0;   // con le immagini delle variabili interne (it.vin)
+    const row = h('section', { class: 'trow2 tprint' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, lx ? m + '′ + ' + m + '′' : (+it.min || 0) + '′')),
+      h('div', { class: 'tbody' }, h('h3', {}, (i + 1) + '. ' + exTitle(it, e, p.items) + (lx ? lx.title : '')),   // variabili sotto lo svolgimento, come in stampa
         imgs.length ? h('div', { class: 'timgs' }, imgs.slice(0, 6).map((u, k) => h('button', { type: 'button', class: 'gth', onclick: () => lightbox(imgs, k) }, h('img', { src: thumb(u, 600), alt: 'Diagramma' })))) : '',
         svo ? h('p', { class: 'tsvo' }, svo) : '', varNotes(it, e, false, p.items).map(n => h('p', { class: 'tsvo' }, h('b', {}, n[0]), n[1] ? ' ' + n[1] : ''))));
-    t += +it.min || 0;
+    t += itMin(it);
     return row;
   });
   const fine = (+p.fine.min || p.fine.testo) ? h('section', { class: 'trow2 tprint tfine' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, (+p.fine.min || 0) + '′')),
