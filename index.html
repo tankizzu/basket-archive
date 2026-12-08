@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 f40292eb9a89...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 0ba3a97a5476...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1707,7 +1707,8 @@ function describeFrame(f) {
   const lab = e => e.role || (e.n != null && e.n !== '' ? (e.t === 'att' ? 'A' : e.t === 'dif' ? 'D' : '') + e.n : 'un giocatore'), MOV = ['dribble', 'cut', 'screen', 'slide'], ends = new Map(), out = [];
   const near = (e, x, y) => { const r = rs(e, f); let d = Math.hypot(r.x - x, r.y - y); (ends.get(e.id) || []).forEach(q => { d = Math.min(d, Math.hypot(q.x - x, q.y - y)); }); return d; };
   const best = (x, y, lim, ok) => { let b = null, bd = lim; st.els.forEach(e => { if (!ok(e)) return; const d = near(e, x, y); if (d < bd) { bd = d; b = e; } }); return b; };
-  const list = st.arrows.filter(a => a.f === f);
+  // catena di frecce unite: una sola azione, dalla partenza della prima alla punta della ultima
+  const list = st.arrows.filter(a => a.f === f && !jPrev(a)).map(a => { const l = jLast(a); return l === a ? a : Object.assign({}, a, { x2: l.x2, y2: l.y2, sh: l.sh }); });
   // chi esegue la freccia: stessa ricerca di Auto-Anima (elemento piu vicino alla partenza entro 2 m), in piu i punti di arrivo dei movimenti gia letti nel frame
   const acts = list.map(a => {
     if (isMark(a)) return null;
@@ -1894,6 +1895,37 @@ function at(G, s) {
   const p = G.pts[i - 1], q = G.pts[i], t = (s - p.s) / ((q.s - p.s) || 1), l = Math.hypot(q.x - p.x, q.y - p.y) || 1;
   return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t, tx: (q.x - p.x) / l, ty: (q.y - p.y) / l };
 }
+// ===== FRECCE UNITE IN CATENA =====
+// una freccia con il campo j parte dalla punta della freccia che ha quel id (stesso frame, stesso tipo): insieme si disegnano come un unico percorso con una sola punta in fondo.
+// Un j che indica una freccia che non esiste (o di altro tipo o frame) viene ignorato: la freccia torna a essere una freccia normale.
+const JOIN_D = 0.7, JOIN_DT = 1.1, JOIN_EL = 0.6;   // SOGLIA DI UNIONE, in metri di campo, tra il punto dove si inizia a disegnare e la punta esistente: JOIN_D con il mouse, JOIN_DT con il dito. JOIN_EL: raggio dal centro di un giocatore entro il quale vince sempre il giocatore (niente unione)
+const jPrev = a => (a.j == null || isMark(a)) ? null : (st.arrows.find(q => q.id === a.j && q.f === a.f && q.k === a.k && q !== a) || null);
+const jNext = a => (a.id == null || isMark(a)) ? null : (st.arrows.find(q => q.j === a.id && q.f === a.f && q.k === a.k && q !== a) || null);
+const jLast = a => { let n = 0; for (let q = jNext(a); q && n < 80; q = jNext(q), n++) a = q; return a; };
+// freccia che si sta disegnando in questo momento agganciata alla punta di a (solo per la anteprima: a si mostra gia senza punta)
+const jDrag = a => (drag && drag.arrow && drag.movedFar && !drag.pend && drag.j != null && drag.j === a.id) ? drag : null;
+// lunghezza (in pixel) dei tratti che precedono a nella catena e verso dello zig zag, per dare continuita a tratteggio, lineette e zig zag nel punto di unione
+function jInfo(a) {
+  let off = 0, zs = 1, n = 0;
+  for (let q = jPrev(a); q && n < 80; q = jPrev(q), n++) { const l = geom(q).L; off += l; if (Math.max(1, Math.floor(l / 10)) % 2 === 0) zs = -zs; }
+  return { off, zs };
+}
+// tracciato di tutta la catena a partire da a (stessa forma di geom): serve al movimento tra i frame
+function geomChain(a) {
+  const G = geom(a); let n = 0;
+  for (let q = jNext(a); q && n < 80; q = jNext(q), n++) { const H = geom(q), L0 = G.L; H.pts.forEach((p, i) => { if (i) G.pts.push({ x: p.x, y: p.y, s: L0 + p.s }); }); G.L = L0 + H.L; }
+  return G;
+}
+// punta libera (senza seguito) piu vicina, dello stesso tipo e nel frame corrente, entro la soglia. Se il punto e piu vicino a un giocatore che alla punta vince il giocatore (niente unione)
+function joinTip(k, x, y, touch) {
+  if (k === 'shot') return null;
+  let b = null, bd = touch ? JOIN_DT : JOIN_D;
+  st.arrows.forEach(a => { if (a.f !== cur || a.k !== k || isMark(a) || jNext(a)) return; const d = Math.hypot(a.x2 - x, a.y2 - y); if (d < bd) { bd = d; b = a; } });
+  if (!b) return null;
+  const noDif = k === 'dribble' || k === 'pass';
+  if (st.els.some(e => { if (e.t === 'cono' || (noDif && e.t === 'dif')) return false; const r = rs(e, cur); const de = Math.hypot(r.x - x, r.y - y); return de < bd || de < JOIN_EL; })) return null;
+  return b;
+}
 function drawMark(a, hl) {
   const ang = a.a == null ? -PI / 2 : a.a;
   if (a.k === 'reb') {
@@ -1927,34 +1959,40 @@ function drawMark(a, hl) {
 function drawArrow(a, hl, progress = 1) {
   if (isMark(a)) { drawMark(a, hl); return; }
   const G = geom(a); if (G.L < 3) return;
-  const k = a.k, head = k !== 'screen';
-  const E = head ? Math.max(0, G.L * progress - 12) : G.L * progress;
+  // catena: nxt = tratto che segue (questo tratto si disegna senza punta, senza barra e senza accorciamento finale); J = lunghezza dei tratti che precedono
+  const nxt = jNext(a) || jDrag(a), J = jInfo(a), p0 = progress;
+  // animazione delle frecce: la catena cresce come una freccia sola, un tratto dopo il precedente
+  if (progress < 1 && (nxt || J.off)) { let tot = J.off + G.L, n = 0; for (let q = jNext(a); q && n < 80; q = jNext(q), n++) tot += geom(q).L; progress = Math.min(1, (progress * tot - J.off) / G.L); if (progress <= 0) return; }
+  const k = a.k, head = k !== 'screen', sh = a.sh && !nxt;   // palleggio e tiro: il tratto finale del tiro vale solo per l ultimo tratto della catena
+  const E = (head && !nxt) ? Math.max(0, G.L * progress - 12) : G.L * progress;
   // palleggio e tiro: fine dello zig zag (Z) e lineette fissate sulla lunghezza totale, anche durante la animazione
-  const Ef = Math.max(0, G.L - 12), Zl = Math.min(34, Ef * 0.5), Z = k === 'dribble' && a.sh ? Ef - Zl : E;   // frecce corte: tratto diritto al massimo meta della freccia
-  if (progress < 0.05) return;
-  
+  const Ef = Math.max(0, G.L - 12), Zl = Math.min(34, Ef * 0.5), Z = k === 'dribble' && sh ? Ef - Zl : E;   // frecce corte: tratto diritto al massimo meta della freccia
+  if (p0 < 0.05) return;
+
   g.save(); g.strokeStyle = g.fillStyle = hl ? '#b9772f' : '#13202c';
   g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
   g.setLineDash(k === 'pass' ? [10, 8] : k === 'slide' ? [10, 6, 0.1, 6] : []);
+  if (J.off) g.lineDashOffset = J.off;   // catena: il tratteggio prosegue da dove finisce il tratto precedente
   g.beginPath(); g.moveTo(G.pts[0].x, G.pts[0].y);
   if (k === 'dribble') {
     const Zm = Math.min(E, Z), n = Math.max(1, Math.floor(Zm / 10));
-    for (let i = 1; i <= n; i++) { const p = at(G, Zm * i / n), o = i === n ? 0 : (i % 2 ? 6 : -6); g.lineTo(p.x - p.ty * o, p.y + p.tx * o); }
-    if (a.sh && E > Z) { G.pts.forEach(p => { if (p.s > Z && p.s <= E) g.lineTo(p.x, p.y); }); const e = at(G, E); g.lineTo(e.x, e.y); }
+    for (let i = 1; i <= n; i++) { const p = at(G, Zm * i / n), o = i === n ? 0 : (i % 2 ? 6 : -6) * J.zs; g.lineTo(p.x - p.ty * o, p.y + p.tx * o); }
+    if (sh && E > Z) { G.pts.forEach(p => { if (p.s > Z && p.s <= E) g.lineTo(p.x, p.y); }); const e = at(G, E); g.lineTo(e.x, e.y); }
   } else { G.pts.forEach(p => { if (p.s > 0 && p.s <= E) g.lineTo(p.x, p.y); }); const e = at(G, E); g.lineTo(e.x, e.y); }
   g.stroke(); g.setLineDash([]);
   if (k === 'shot') {
     g.lineWidth = 2.5; g.beginPath();
-    for (let s = 9; s < E - 3; s += 11) { const p = at(G, s); g.moveTo(p.x - p.ty * 7, p.y + p.tx * 7); g.lineTo(p.x + p.ty * 7, p.y - p.tx * 7); }
+    for (let s = ((9 - J.off) % 11 + 11) % 11; s < E - 3; s += 11) { const p = at(G, s); g.moveTo(p.x - p.ty * 7, p.y + p.tx * 7); g.lineTo(p.x + p.ty * 7, p.y - p.tx * 7); }
     g.stroke();
   }
-  if (k === 'dribble' && a.sh) {
+  if (k === 'dribble' && sh) {
     g.lineWidth = 2.5; g.beginPath();
     [Ef - Zl * 18 / 34, Ef - Zl * 26 / 34].forEach(s => { const q = Math.max(4, s); if (E < q) return; const p = at(G, q); g.moveTo(p.x - p.ty * 8, p.y + p.tx * 8); g.lineTo(p.x + p.ty * 8, p.y - p.tx * 8); });
     g.stroke();
   }
   const f = at(G, E), nx = -f.ty, ny = f.tx;
-  if (head) { g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(f.x - f.tx * 14 + nx * 7, f.y - f.ty * 14 + ny * 7); g.lineTo(f.x - f.tx * 14 - nx * 7, f.y - f.ty * 14 - ny * 7); g.closePath(); g.fill(); }
+  if (nxt) { }   // tratto interno di una catena: nessuna punta e nessuna barra
+  else if (head) { g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(f.x - f.tx * 14 + nx * 7, f.y - f.ty * 14 + ny * 7); g.lineTo(f.x - f.tx * 14 - nx * 7, f.y - f.ty * 14 - ny * 7); g.closePath(); g.fill(); }
   else { g.beginPath(); g.moveTo(f.x + nx * 13, f.y + ny * 13); g.lineTo(f.x - nx * 13, f.y - ny * 13); g.stroke(); }
   g.restore();
 }
@@ -2108,11 +2146,11 @@ function barDist(t, a, ux, uy) {
 }
 function bodyDist(t, a, ux, uy) { for (let r = 2.2; r > 0.05; r -= 0.02) if (inBody(t, a, ux * r, uy * r)) return r; return 0.4; }
 const R0 = { att: 0.45, dif: 0.45, palla: 0.35, cono: 0.35 };
-function snapArrow(k, x0, y0, x1, y1, free) {
+function snapArrow(k, x0, y0, x1, y1, free, fix) {   // fix: partenza fissata sulla punta di un altra freccia (frecce unite), non si aggancia al giocatore vicino
   const els = st.els.map(e => ({ e, r: rs(e, cur) }));
   const noDif = k === 'dribble' || k === 'pass';   // attrezzatura mai agganciata; palleggio e passaggio non si agganciano ai difensori
   const near = (x, y, skip, noBall) => { let b = null, bd = 1.0; els.forEach(o => { if (o.e === skip || (noBall && o.e.t === 'palla') || o.e.t === 'cono' || (noDif && o.e.t === 'dif')) return; const d = Math.hypot(o.r.x - x, o.r.y - y); if (d < bd) { bd = d; b = o; } }); return b; };
-  const A = near(x0, y0, null, false), cs = A ? A.r : { x: x0, y: y0 };
+  const A = fix ? null : near(x0, y0, null, false), cs = A ? A.r : { x: x0, y: y0 };
   let B = null, ce = { x: x1, y: y1 };
   if (k === 'shot') { if (!free) { ce = BASK(cs.y); B = 'hoop'; } }
   else if (k === 'pass' || k === 'screen') { const o = near(x1, y1, A && A.e, true); if (o) { B = o; ce = o.r; } }
@@ -2293,7 +2331,7 @@ function frameAt(i, moveProgress = 1) {
       let x = A.x + (B.x - A.x) * e, y = A.y + (B.y - A.y) * e;
       const tj = el.p[i + 1].tj, ar = tj && st.arrows.find(q => q.id === tj && q.f === i && !isMark(q));
       if (ar) {
-        const G = geom(ar), m = v => ({ x: (v.x - M) / S, y: (v.y - M) / S }), P0 = m(at(G, 0)), P1 = m(at(G, G.L)), Pe = m(at(G, G.L * e));
+        const G = geomChain(ar), m = v => ({ x: (v.x - M) / S, y: (v.y - M) / S }), P0 = m(at(G, 0)), P1 = m(at(G, G.L)), Pe = m(at(G, G.L * e));
         x = Pe.x + (1 - e) * (A.x - P0.x) + e * (B.x - P1.x); y = Pe.y + (1 - e) * (A.y - P0.y) + e * (B.y - P1.y);
       }
       const spn = el.p[i + 1].sp, pvt = el.p[i + 1].pv;
@@ -2365,7 +2403,7 @@ function dupFrame() {
   const i = cur, j = i + 1, idm = new Map();
   st.arrows.forEach(a => { if (a.f > i) a.f++; });
   const cp = st.arrows.filter(a => a.f === i).map(a => { const c = JSON.parse(JSON.stringify(a)); c.id = nid++; c.f = j; idm.set(a.id, c.id); return c; });
-  cp.forEach(c => { if (c.at != null && idm.has(c.at)) c.at = idm.get(c.at); });
+  cp.forEach(c => { if (c.at != null && idm.has(c.at)) c.at = idm.get(c.at); if (c.j != null) { if (idm.has(c.j)) c.j = idm.get(c.j); else delete c.j; } });   // frecce unite: la copia resta unita alle copie
   st.arrows.push(...cp);
   st.els.forEach(el => {
     const n = Object.assign({}, el.p[i], { o: true }); delete n.tj; delete n.sp; delete n.pv; el.p.splice(j, 0, n);   // o true = posa propria: spostando un giocatore nel frame originale la copia non cambia (con il + invece resta collegata)
@@ -2538,6 +2576,8 @@ $('autobtn').onclick = () => {
   const ball = st.els.find(e => e.t === 'palla');
   
   arrs.forEach(a => {
+    if (jPrev(a)) return;   // tratto interno di una catena di frecce unite: il movimento parte dalla prima freccia e arriva alla punta della ultima
+    const aEnd = jLast(a);
     let bestDist = 2, actor = null;
     st.els.forEach(el => {
        if (el.t === 'cono' || el.t === 'palla' || el.t === 'staff') return;
@@ -2546,8 +2586,8 @@ $('autobtn').onclick = () => {
        if (d < bestDist) { bestDist = d; actor = el; }
     });
     
-    const x = a.x2, y = a.y2;
-    const G = geom(a);
+    const x = aEnd.x2, y = aEnd.y2;
+    const G = geom(aEnd);
     const last = G.pts[G.pts.length - 1], prev = G.pts[Math.max(0, G.pts.length - 5)];
     const ang = Math.atan2(last.y - prev.y, last.x - prev.x);
     
@@ -2744,6 +2784,8 @@ cv.addEventListener('pointerdown', e => {
   if (ARRT.includes(tool)) {
     const hs = hit(p, true);
     drag = { arrow: true, x: p.x, y: p.y, rx: p.x, ry: p.y, x2: p.x, y2: p.y, k: tool === 'dshot' ? 'dribble' : tool, sh: tool === 'dshot', pend: hs, was: !!(hs && sel && sel.k === hs.k && sel.id === hs.id), movedFar: false, free: false };
+    // frecce unite: partenza vicina alla punta di una freccia dello stesso tipo, la nuova freccia parte da quella punta (jx, jy) e si unisce a lei (j)
+    const jt = joinTip(drag.k, p.x, p.y, e.pointerType === 'touch'); if (jt) { drag.j = jt.id; drag.f = cur; drag.jx = jt.x2; drag.jy = jt.y2; }
     if (tool === 'shot') { const d0 = drag; d0.holdT = setTimeout(() => { if (drag === d0 && !d0.movedFar) { d0.free = true; say('Direzione libera: trascina per scegliere dove tirare.'); fbSnap(d0.rx, d0.ry); } }, 450); }
     if (!hs) { sel = null; updateCtxMenus(); }
     cv.setPointerCapture(e.pointerId); render(); return;
@@ -2836,7 +2878,7 @@ cv.addEventListener('pointermove', e => {
     else { drag.pend = null; sel = null; updateCtxMenus(); }
   }
   if (drag.arrow) {
-    const o = snapArrow(drag.k, drag.rx, drag.ry, p.x, p.y, drag.free);
+    const jn = drag.j != null, o = snapArrow(drag.k, jn ? drag.jx : drag.rx, jn ? drag.jy : drag.ry, p.x, p.y, drag.free, jn);
     drag.x = o.x; drag.y = o.y; drag.x2 = o.x2; drag.y2 = o.y2;
     if (drag.k === 'pass' || drag.k === 'screen') { const sn = Math.hypot(o.x2 - p.x, o.y2 - p.y) > 0.01; if (sn && !drag.snE) fbSnap(o.x2, o.y2); drag.snE = sn; }   // punta agganciata a un giocatore: conferma solo quando si aggancia
     render(true, drag); return;
@@ -2859,8 +2901,9 @@ cv.addEventListener('pointermove', e => {
       if (drag.tar) { drag.tar.a = an(drag.tar.x, drag.tar.y); delete drag.tar.at; } else { const c = rs(drag.tel, cur); setPose(drag.tel, cur, { a: an(c.x, c.y) }); }
     }
     else if (drag.h === 'mid') { drag.tar.bx = r.x; drag.tar.by = r.y; }
-    else if (drag.h === 'start') { drag.tar.x = p.x; drag.tar.y = p.y; }
-    else { drag.tar.x2 = p.x; drag.tar.y2 = p.y; }
+    // frecce unite: spostando un estremo si sposta anche l estremo unito della freccia vicina (e i simboli agganciati alla sua punta)
+    else if (drag.h === 'start') { drag.tar.x = p.x; drag.tar.y = p.y; const pj = jPrev(drag.tar); if (pj) { pj.x2 = p.x; pj.y2 = p.y; st.arrows.forEach(m => { if (m.at === pj.id) placeEnd(m, pj); }); } }
+    else { drag.tar.x2 = p.x; drag.tar.y2 = p.y; const nj = jNext(drag.tar); if (nj) { nj.x = p.x; nj.y = p.y; st.arrows.forEach(m => { if (m.at === nj.id) placeEnd(m, nj); }); } }
     if (drag.tar && !isMark(drag.tar)) st.arrows.forEach(m => { if (m.at === drag.tar.id) placeEnd(m, drag.tar); });
   } else {
     let nx = Math.min(W, Math.max(0, p.x + drag.dx));
@@ -2925,7 +2968,11 @@ cv.addEventListener('pointermove', e => {
   }
   else if (drag && drag.arrow && drag.pend) { sel = drag.pend; updateCtxMenus(); render(); }
   else if (drag && drag.arrow) {
-    if (Math.hypot(drag.x2 - drag.x, drag.y2 - drag.y) >= 0.8) { snap(); const a = { id: nid++, f: cur, k: drag.k, x: drag.x, y: drag.y, x2: drag.x2, y2: drag.y2 }; if (drag.sh) { a.sh = true; a.shm = true; } st.arrows.push(a); sel = { k: 'ar', id: a.id }; updateCtxMenus(); say('Freccia aggiunta a questo frame. Trascina il pallino arancione per curvarla.');
+    if (Math.hypot(drag.x2 - drag.x, drag.y2 - drag.y) >= 0.8) { snap(); const a = { id: nid++, f: cur, k: drag.k, x: drag.x, y: drag.y, x2: drag.x2, y2: drag.y2 }; if (drag.sh) { a.sh = true; a.shm = true; }
+      // frecce unite: la freccia precedente deve esistere ancora, essere dello stesso tipo e non avere gia un seguito
+      const pj = drag.j != null ? st.arrows.find(q => q.id === drag.j && q.f === cur && q.k === a.k && !jNext(q)) : null;
+      if (pj) { a.j = pj.id; a.x = pj.x2; a.y = pj.y2; }
+      st.arrows.push(a); sel = { k: 'ar', id: a.id }; updateCtxMenus(); say(pj ? 'Frecce unite in un unico percorso.' : 'Freccia aggiunta a questo frame. Trascina il pallino arancione per curvarla.'); if (pj) fbSnap(a.x, a.y);
       // palleggio fino al canestro: il tiro si aggiunge con un secondo punto di annullamento, cosi Annulla toglie solo il tiro
       if (a.k === 'dribble' && !a.sh && nearHoop(a)) { snap(); a.sh = true; say('Palleggio e tiro: la freccia arriva al canestro. Annulla per togliere il tiro.'); } }
     else say('Trascina per disegnare la freccia.');
@@ -2934,7 +2981,7 @@ cv.addEventListener('pointermove', e => {
     const f0 = drag.fresh ? 0 : cur, h0 = drag.el.p[f0].h; magnet(drag.el, f0);
     if (drag.el.t === 'palla' && drag.el.p[f0].h && drag.el.p[f0].h !== h0) { const q = rs(drag.el, f0); fbSnap(q.x, q.y); }   // palla entrata in mano a un giocatore
     render();
-  } else if (drag && drag.h === 'end' && drag.moved && drag.tar && drag.tar.k === 'dribble' && !drag.tar.shm) {
+  } else if (drag && drag.h === 'end' && drag.moved && drag.tar && drag.tar.k === 'dribble' && !drag.tar.shm && !jNext(drag.tar)) {
     // punta del palleggio spostata: il tiro automatico segue la distanza dal canestro (non per le frecce Palleggio e tiro scelte dal menu)
     const ar = drag.tar, on = nearHoop(ar);
     if (on !== !!ar.sh) { snap(); if (on) { ar.sh = true; say('Palleggio e tiro: la freccia arriva al canestro. Annulla per togliere il tiro.'); } else { delete ar.sh; say('Palleggio: la freccia non arriva al canestro, tiro tolto.'); } render(); }
@@ -3471,7 +3518,7 @@ function swapAD(el) {
   sel = { k: 'el', id: el.id }; render(); say(to === 'att' ? 'Ora \u00e8 un attaccante.' : 'Ora \u00e8 un difensore.');
 }
 function autoCheck() {
-  const arrs = st.arrows.filter(a => a.f === cur && !isMark(a)), turns = st.arrows.filter(a => a.f === cur && a.k === 'turn');
+  const arrs = st.arrows.filter(a => a.f === cur && !isMark(a) && !jPrev(a)), turns = st.arrows.filter(a => a.f === cur && a.k === 'turn');   // frecce unite: conta solo la prima freccia della catena
   const cnt = new Map(); let orphan = 0;
   arrs.forEach(a => {
     let best = null, bd = 2;
@@ -3549,7 +3596,7 @@ $('redo').onclick = () => { if (busy()) return; if (play) stopPlay(); if (redo.l
 $('del').onclick = () => {
   if (msel.length > 1) { snap(); msel.forEach(id => releaseHolder(id)); st.els = st.els.filter(e => !msel.includes(e.id)); const n = msel.length; msel = []; sel = null; updateCtxMenus(); render(); sayUndo('Eliminati ' + n + ' elementi'); return; }
   if (!sel) { say('Seleziona prima un elemento (strumento Sposta).'); return; }
-  snap(); if (sel.k === 'el') { releaseHolder(sel.id); st.els = st.els.filter(e => e.id !== sel.id); } else st.arrows = st.arrows.filter(a => a.id !== sel.id);
+  snap(); if (sel.k === 'el') { releaseHolder(sel.id); st.els = st.els.filter(e => e.id !== sel.id); } else { st.arrows.forEach(a => { if (a.j === sel.id) delete a.j; }); st.arrows = st.arrows.filter(a => a.id !== sel.id); }   // frecce unite: il tratto che segue torna una freccia a parte, quello che precede riprende la punta
   sel = null; updateCtxMenus(); render(); sayUndo('Eliminato');
 };
 $('clr').onclick = () => { if (!st.els.length && !st.arrows.length) return; if (busy()) return; if (play) stopPlay(); snap(); st.els = []; st.arrows = []; sel = null; updateCtxMenus(); render(); sayUndo('Campo svuotato'); };
