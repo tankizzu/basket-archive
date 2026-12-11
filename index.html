@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 600c45aa04bd...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 8258b49cc2b7...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -571,6 +571,11 @@ html:has(.cr.ph),body:has(.cr.ph){overflow:hidden;overscroll-behavior:none}
 .cr #speedbtn{font-size:.95rem}
 .cr .ctx-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px;}
 .cr .ctx-grid button{padding:6px 2px; font-size:0.85rem; width:100%; text-align:center; height:36px; display:flex; justify-content:center; align-items:center;}
+.cr #hoopbtn{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%;padding:6px 10px;text-align:left}
+.cr #hoopbtn i{flex:none;box-sizing:border-box;width:20px;height:20px;border:2px solid var(--mute);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.cr #hoopbtn[aria-checked=true] i{background:var(--lane);border-color:var(--lane)}
+.cr #hoopbtn[aria-checked=true] i::after{content:"";width:5px;height:10px;margin-top:-2px;border:solid var(--on-lane);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.cr #pmenu hr{width:100%;border:0;border-top:2px solid var(--line);margin:2px 0}
 .cr{max-width:860px;margin:0 auto;font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
 /* pulsanti a larghezza automatica: carattere di sistema come prima, per non ridurne la larghezza */
 .cr .top-bar button,.cr #phsub > button,.cr #bar button,.cr #expanel button,.cr .trow button,.cr #zreset,.cr #zmode,.cr #phresx{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -1283,7 +1288,7 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   }));
   const dl = h('datalist', { id: 'sugg' }, [...set].sort((x, y) => x.localeCompare(y, 'it')).slice(0, 800).map(v => h('option', { value: v })));
   // ricerca libera: si escludono le colonne tecniche (link, ID, JSON delle variabili); delle variabili si cercano solo i nomi
-  const NOSRC = new Set(['Variabili', 'Immagine', 'Video', 'Diagramma', 'ID', 'Sostituisce', 'Stato', 'Approvato', 'ImmagineId', 'HaDiagramma', 'Data', '__kind', 'Programma']);
+  const NOSRC = new Set(['Variabili', 'Immagine', 'Video', 'Diagramma', 'ID', 'Sostituisce', 'Precedenti', 'Stato', 'Approvato', 'ImmagineId', 'HaDiagramma', 'Data', '__kind', 'Programma']);
   const srcText = d => Object.keys(d).filter(k => !NOSRC.has(k)).map(k => d[k]).concat(parseVars(d['Variabili']).map(v => [v.nome, v.testo].filter(Boolean).join(' '))).join(' ');
   const draw = () => {
     const t = norm(q.value), r = range(), sg = ord.value === 'asc' ? 1 : -1;
@@ -1601,6 +1606,8 @@ const Creator = (() => {
     <button data-cone="cinesino" role="menuitem"><svg width="26" height="26" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="#e8892b" stroke="#13202c" stroke-width="1.5"/><circle cx="15" cy="15" r="4" fill="#fff" stroke="#13202c" stroke-width="1.3"/></svg><span>Cinesino</span></button>
   </div>
   <div id="pmenu" role="menu" aria-label="Posizioni" hidden>
+    <button id="hoopbtn" type="button" role="menuitemcheckbox" aria-checked="true"><i aria-hidden="true"></i><span>Guarda il canestro</span></button>
+    <hr>
     <div class="ctx-grid">
       <button data-ctx="top" style="grid-column:1/3;">Centro / Top</button>
       <button data-ctx="g_sx">G SX</button><button data-ctx="g_dx">G DX</button>
@@ -1629,6 +1636,7 @@ const cv = $('c'), tutEl = $('tut'), msgEl = $('msg'), tl = $('tl');
 let st = { els: [], arrows: [], desc: [''], nF: 1 }, cur = 0, full = false, tool = 'att', sel = null, drag = null, hist = [], redo = [], play = null, nid = 1;
 let mac = { on: false, k: '', step: 0, p1: null }; 
 let magnetOn = false, conoV = 'cono', pick = null, speed = 1, courtT = 'std', rot = 0, msel = [], staffV = 'C';
+let hoopOn = true; try { hoopOn = localStorage.getItem('bk_hoop') !== '0'; } catch (e) { }   // Guarda il canestro: scelta salvata sul dispositivo, mai nel diagramma
 let g = cv.getContext('2d');
 const Hm = () => full ? 28 : (courtT === '3x3' ? 11 : 14);
 const baseW = () => 2 * M + W * S, baseH = () => 2 * M + Hm() * S;
@@ -2069,6 +2077,8 @@ const ballAt = (H, hs) => { const s = hs || 1; return { x: H.x + Math.cos(H.a) *
 const BASK = y => ({ x: 7.5, y: (full && y > 14) ? 26.425 : 1.575 });
 const nearHoop = a => { const B = BASK(a.y2); return Math.hypot(a.x2 - B.x, a.y2 - B.y) <= 1.25; };   // punta della freccia dentro lo smile (raggio 1,25 m) del canestro piu vicino
 const backA = (x, y) => { const B = BASK(y); return Math.atan2(y - B.y, x - B.x); };
+// rotazione di un giocatore arrivato in x, y: attaccante verso il canestro, difensore di spalle; gli altri elementi tengono a
+const hoopA = (t, x, y, a) => t === 'att' ? Math.atan2(BASK(y).y - y, 7.5 - x) : t === 'dif' ? backA(x, y) : a;
 // Magneti del difensore attorno all'attaccante (angolo rispetto alla linea attaccante-canestro):
 // 0 davanti, ±4 tre quarti davanti, ±1 di lato, ±5 di fianco, ±3 diagonale alle spalle, ±6 quasi alle spalle, 2 alle spalle
 const DSLOT = { 4: 0.475, 1: 0.95, 5: PI / 2, 3: PI - 0.95, 6: PI - 0.475 };
@@ -2866,7 +2876,7 @@ cv.addEventListener('pointermove', e => {
     msel.forEach(id => {
       const el = st.els.find(q => q.id === id); if (!el || ((el.t === 'palla' || el.t === 'dif') && el.p[cur].h)) return;
       const o = drag.orig.get(id), nx = Math.min(W, Math.max(0, o.x + dx)), ny = Math.min(Hm(), Math.max(0, o.y + dy));
-      let na = rs(el, cur).a; if (el.t === 'att') na = Math.atan2(BASK(ny).y - ny, 7.5 - nx); else if (el.t === 'dif') na = backA(nx, ny);
+      let na = rs(el, cur).a; if (hoopOn) na = hoopA(el.t, nx, ny, na);
       setPose(el, cur, { x: nx, y: ny, a: na });
     });
     render(); return;
@@ -2911,8 +2921,10 @@ cv.addEventListener('pointermove', e => {
     let nx = Math.min(W, Math.max(0, p.x + drag.dx));
     let ny = Math.min(Hm(), Math.max(0, p.y + drag.dy));
     let na = drag.el ? drag.el.p[drag.fresh ? 0 : cur].a : 0, difSnap = false;
+    const turn = hoopOn || drag.fresh;   // interruttore Guarda il canestro; un giocatore appena messo nasce sempre orientato
+    if (drag.a0 === undefined) drag.a0 = na;   // rotazione di partenza: un difensore che passa accanto a un attaccante poi la riprende
 
-    if (drag.el && drag.el.t === 'att') {
+    if (turn && drag.el && drag.el.t === 'att') {
         let bx = 7.5, byy = (full && ny > 14) ? 26.425 : 1.575;
         na = Math.atan2(byy - ny, bx - nx);
     }
@@ -2927,7 +2939,7 @@ cv.addEventListener('pointermove', e => {
         if (best) {
             nx = best.x; ny = best.y;
             let bx = 7.5, byy = (full && ny > 14) ? 26.425 : 1.575;
-            na = Math.atan2(byy - ny, bx - nx);
+            if (turn) na = Math.atan2(byy - ny, bx - nx);
         }
         // conferma solo quando il magnete fissa il giocatore in una zona nuova (al primo movimento si registra la zona di partenza)
         const mz = best ? best.x + ',' + best.y : '';
@@ -2935,7 +2947,7 @@ cv.addEventListener('pointermove', e => {
     }
 
     if (drag.el && drag.el.t === 'dif') {
-      na = backA(nx, ny);
+      na = turn ? backA(nx, ny) : drag.a0;
       const A = attNear(nx, ny, drag.fresh ? 0 : cur, 1.6);
       if (A) { const q = difSlot(A, drag.fresh ? 0 : cur, { x: nx, y: ny }, drag.el.id); nx = q.x; ny = q.y; na = q.a; }
       if ((A ? A.id : 0) !== drag.snapA) { drag.snapA = A ? A.id : 0; if (A) fbSnap(nx, ny); }   // conferma solo al cambio di attaccante
@@ -3001,7 +3013,6 @@ host.querySelectorAll('[data-ctx]').forEach(b => {
     
     snap();
     const q = rs(el, cur);
-    const by = q.y <= 14 ? 1.575 : 26.425;
     const action = b.dataset.ctx;
     
     let z = ZONES.find(z => z.id === action);
@@ -3011,8 +3022,8 @@ host.querySelectorAll('[data-ctx]').forEach(b => {
        ny = (full && q.y > 14) ? 28 - z.y : z.y;
     }
     
-    let na = Math.atan2(by - ny, 7.5 - nx);
-    
+    let na = hoopOn ? hoopA(el.t, nx, ny, q.a) : q.a;
+
     setPose(el, cur, { x: nx, y: ny, a: na });
     $('pmenu').hidden = true;
     $('posbtn').setAttribute('aria-expanded', 'false');
@@ -3020,11 +3031,23 @@ host.querySelectorAll('[data-ctx]').forEach(b => {
     render();
   });
 });
+// GUARDA IL CANESTRO (prima voce delle Posizioni rapide): riacceso, gira subito i giocatori del frame corrente; durante il play cambia solo la scelta
+const hoopBtn = $('hoopbtn'); hoopBtn.setAttribute('aria-checked', String(hoopOn));
+hoopBtn.onclick = () => {
+  if (busy()) return;
+  hoopOn = !hoopOn; hoopBtn.setAttribute('aria-checked', String(hoopOn));
+  try { localStorage.setItem('bk_hoop', hoopOn ? '1' : '0'); } catch (e) { }
+  if (hoopOn && !play) {
+    const q = el => hoopA(el.t, el.p[cur].x, el.p[cur].y, 0), todo = st.els.filter(el => (el.t === 'att' || (el.t === 'dif' && !el.p[cur].h)) && Math.abs(dA(q(el), el.p[cur].a || 0)) > 1e-3);
+    if (todo.length) { snap(); todo.forEach(el => setPose(el, cur, { a: q(el) })); render(); }
+  }
+  say(hoopOn ? 'Guarda il canestro acceso: gli attaccanti si girano verso il canestro, i difensori liberi gli danno le spalle.' : 'Guarda il canestro spento: i giocatori tengono la loro rotazione.');
+};
 
 const AT = ' La freccia resta nel frame in cui la disegni. Non si aggancia a coni e attrezzatura. Tocca un elemento per selezionarlo; per spostarlo scegli lo strumento Sposta (la manina).';
 const TUT = {
-  att: 'Attacco: tocca il campo per aggiungere un giocatore (fino a 20). Compare in tutti i frame. Trascinalo per spostarlo. Guarda automaticamente verso il canestro.',
-  dif: 'Difesa: tocca il campo per aggiungere un difensore (fino a 20). Avvicinalo a un attaccante: compare il cerchio arancione con 12 magneti (i pallini) e il difensore si aggancia al pi\u00f9 vicino: davanti, tre quarti, di lato, di fianco, in diagonale alle spalle, alle spalle. Da agganciato guarda sempre l\u2019attaccante, anche nell\u2019animazione. Lontano dagli attaccanti ha le spalle a canestro.',
+  att: 'Attacco: tocca il campo per aggiungere un giocatore (fino a 20). Compare in tutti i frame. Trascinalo per spostarlo. Guarda automaticamente verso il canestro: per tenere la sua rotazione quando lo sposti, spegni Guarda il canestro nelle Posizioni rapide.',
+  dif: 'Difesa: tocca il campo per aggiungere un difensore (fino a 20). Avvicinalo a un attaccante: compare il cerchio arancione con 12 magneti (i pallini) e il difensore si aggancia al pi\u00f9 vicino: davanti, tre quarti, di lato, di fianco, in diagonale alle spalle, alle spalle. Da agganciato guarda sempre l\u2019attaccante, anche nell\u2019animazione. Lontano dagli attaccanti ha le spalle a canestro; con Guarda il canestro spento (nelle Posizioni rapide) tiene la sua rotazione.',
   staff: 'Staff: tocca il campo per aggiungere un allenatore [C], un assistente allenatore [AC] o un appoggio [A]. Con il menu accanto al pulsante scegli quale.',
   cono: 'Cono: tocca il campo per posizionarlo. Dal menu accanto al pulsante scegli cono, birillo o cinesino. Compare in tutti i frame.',
   palla: 'Palla: tocca il campo per posizionarla. Avvicinala a destra o sinistra di un attaccante per agganciarla alla mano corrispondente.',
@@ -3638,7 +3661,7 @@ const TOUR = [
   { sel: '#c', t: 'Il campo', x: 'Qui disegni. Tocca il campo per aggiungere l\u2019elemento scelto a sinistra; trascina un elemento per spostarlo; toccalo per selezionarlo e far comparire le maniglie (il pallino arancione ruota o curva).' },
   { sel: '#autobtn', t: 'Auto-Anima', x: 'Disegna le frecce della tua giocata e clicca qui: il sistema crea un nuovo frame (parti dall\u2019ultimo) e muove i giocatori lungo il percorso delle frecce, curve comprese. Nel tiro si muove solo il pallone. Si disattiva (diventa grigio) se una freccia non parte da un elemento o se un elemento ha pi\u00f9 di un movimento nello stesso frame. Capisce anche i simboli: Consegnato (la palla passa al compagno vicino), Giro Frontale/Dorsale (il giocatore, attacco o difesa, ruota di mezzo giro nel verso della freccia) e Rimbalzo (la palla va al giocatore pi\u00f9 vicino o resta sul simbolo).' },
   { sel: '#macrobtn', t: 'Macro', x: 'Aggiunge azioni pronte (Dai e Vai, Pick & Roll, Consegna: il portatore va incontro al compagno, la palla passa di mano e il compagno parte verso il canestro). Cliccalo, scegli l\u2019azione e tocca gli attaccanti: se mancano giocatori o palla li crea lui.' },
-  { sel: '#posbtn', force: true, t: 'Posizioni rapide', pre: () => { posbtn.style.display = 'flex'; }, post: () => updateCtxMenus(), x: 'Compare quando selezioni un giocatore: apre l\u2019elenco delle posizioni (Top, Guardie, Ali, Post, Angoli, Tiro libero, Sotto canestro) e ci porta il giocatore con un clic.' },
+  { sel: '#posbtn', force: true, t: 'Posizioni rapide', pre: () => { posbtn.style.display = 'flex'; }, post: () => updateCtxMenus(), x: 'Compare quando selezioni un giocatore: apre l\u2019elenco delle posizioni (Top, Guardie, Ali, Post, Angoli, Tiro libero, Sotto canestro) e ci porta il giocatore con un clic. La prima voce, Guarda il canestro, decide se i giocatori si girano da soli quando li sposti: spenta, tengono la loro rotazione.' },
   { sel: '.frs', noph: 1, t: 'Frame selezionato', x: 'Le frecce \u2039 \u203a spostano il frame selezionato a sinistra o a destra nella sequenza.' },
   { sel: '[data-tool="att"]', t: 'Attacco', x: 'Aggiunge un giocatore in attacco (fino a 20), numerato. Compare in tutti i frame. Il pallino arancione lo ruota.' },
   { sel: '[data-tool="dif"]', t: 'Difesa', x: 'Aggiunge un difensore (D1, D2\u2026, fino a 20). Compare in tutti i frame. Avvicinalo a un attaccante per agganciarlo: davanti fa muro, di lato concede quel lato, dietro lo marca alle spalle. Guarda sempre l\u2019attaccante.' },
@@ -4534,9 +4557,11 @@ let EXCACHE = null;
 async function loadEx(force) {
   if (force) delete LISTS.esercizi;
   for (let n = 0; (!EXCACHE || force) && n < 3; n++) {
-    const p = getList('esercizi'), list = await p, by = {}, repl = {};
+    const p = getList('esercizi'), list = await p, by = {}, repl = {}, near = {};   // near = distanza della versione vecchia (0 = collegamento diretto)
     if (LISTS.esercizi !== p) continue;   // elenco svuotato da una scrittura durante il caricamento: si riscarica
-    list.forEach(e => { e.__kind = 'esercizi'; by[e.ID] = e; if (e['Sostituisce']) repl[e['Sostituisce']] = e.ID; });
+    list.forEach(e => { e.__kind = 'esercizi'; by[e.ID] = e; if (e['Sostituisce']) { repl[e['Sostituisce']] = e.ID; near[e['Sostituisce']] = 0; } });
+    // tutte le versioni precedenti (il server manda solo le schede attive): vince la distanza minore, a parita la scheda piu recente, cioe la prima letta
+    list.forEach(e => (Array.isArray(e.Precedenti) ? e.Precedenti : []).forEach((x, i) => { if (near[x] === undefined || i < near[x]) { repl[x] = e.ID; near[x] = i; } }));
     EXCACHE = { list, by, repl }; force = false;
   }
   return EXCACHE;
@@ -4583,6 +4608,82 @@ const vinVars = (it, e, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all
 const stripImgs = (it, e, all) => it.txt ? [] : exImgs(it, e, all).concat(...vinVars(it, e, all).map(x => x.imgs));   // immagini della striscia: esercizio, poi variabili interne
 // Variabili da scrivere sotto lo svolgimento: [nome, testo]. Solo scritta scelte in it.vt e, fuori dalla attivazione, quelle interne (it.vin)
 const varNotes = (it, e, att, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const k = vtKey(v, i), on = vtText(v, att) ? Array.isArray(it.vt) && it.vt.indexOf(k) >= 0 : !att && !!vinOf(it, k); return on ? [vtName(v, i), String(v.testo || '').trim()] : null; }).filter(Boolean); };
+// DOPO MODIFICA ESERCIZIO: il programma aperto segue la nuova versione della scheda (old = scheda di partenza, cur = scheda nuova)
+const varNm = v => String((v && v.nome) || '').trim();
+const txNorm = s => String(s || '').split('\r').join('').trim();   // confronto dei testi senza differenze di fine riga
+// per ogni variabile vecchia la posizione della nuova (-1 = eliminata): stesso nome, poi immagini o disegno in comune, poi stesso testo, poi stessa posizione
+function varMatch(ov, nv) {
+  const m = ov.map(() => -1), used = nv.map(() => false);
+  [(o, n) => varNm(o) && varNm(o) === varNm(n),
+    (o, n) => (o.dg && o.dg === n.dg) || varImgs(o).some(u => varImgs(n).indexOf(u) >= 0),
+    (o, n) => txNorm(o.testo) && txNorm(o.testo) === txNorm(n.testo),
+    (o, n, i, j) => i === j].forEach(f => ov.forEach((o, i) => {
+    if (m[i] >= 0) return;
+    const k = nv.findIndex((n, j) => !used[j] && f(o, n, i, j));
+    if (k >= 0) { m[i] = k; used[k] = true; }
+  }));
+  return m;
+}
+// immagini scelte x.s dalla variabile a alla variabile b: restano le scelte ancora presenti, le immagini nuove sono scelte, tutte = s assente.
+// Se delle scelte non resta nessuna si torna a tutte (nessuna scelta resta solo se era gia vuota)
+function sFollow(x, a, b) {
+  if (!Array.isArray(x.s)) return;
+  const was = varImgs(a), now = varImgs(b), on = x.s.map(j => was[j]);
+  const s = now.map((u, j) => was.indexOf(u) < 0 || on.indexOf(u) >= 0 ? j : -1).filter(j => j >= 0);
+  if (s.length === now.length || (x.s.length && !s.length)) delete x.s; else x.s = s;
+}
+// Modifica prog sul posto (le voci restano gli stessi oggetti). Restituisce { texts: testi personalizzati sostituiti [{ it, testo }], added: variabili nuove, removed: variabili eliminate }
+function progFollow(prog, old, cur, varItems, pend) {   // pend (facoltativo) = testi sostituiti in precedenza e non ancora rimessi, stessa forma di texts
+  const ov = parseVars(old['Variabili']), nv = parseVars(cur['Variabili']), m = varMatch(ov, nv), texts = [];
+  const news = nv.map((v, k) => k).filter(k => m.indexOf(k) < 0), hasImg = v => !vtText(v, false);
+  const mine = it => exOf(it.id) === cur, ex = prog.items.filter(it => mine(it) && !isVarIt(it)), own = prog.items.filter(it => mine(it) && isVarIt(it));
+  const att = attEx(prog).filter(mine), first = ex[0] || null;
+  const toVt = news.filter(k => !hasImg(nv[k])), toOwn = news.filter(k => hasImg(nv[k]));   // per la prima copia: da scrivere in vt, da aggiungere come voce sua
+  const retext = (it, a, b) => { if (!it.testo || txNorm(a) === txNorm(b)) return; texts.push({ it, testo: it.testo }); it.testo = ''; };
+  ex.concat(att).forEach(it => retext(it, old['Svolgimento'], cur['Svolgimento']));
+  // voci variabile: variabile vecchia di ogni voce, con la stessa regola di varOf ma sulla scheda di partenza (prima di cambiare le voci)
+  const from = own.map(o => {
+    const vi = +o.vi || 0; if (ov[vi] && varNm(ov[vi]) === o.var) return vi;
+    const k = o.var ? ov.findIndex(v => varNm(v) === o.var) : -1; if (k >= 0) return k;
+    return !ov[vi] || (o.var !== '' && own.some(x => x !== o && x.var === varNm(ov[vi]))) ? -1 : vi;
+  });
+  own.forEach((o, n) => {
+    const i = from[n], k = i >= 0 ? m[i] : -1;
+    if (k < 0) { o.vi = Math.max(9, nv.length); return; }   // eliminata: la voce resta, ma il suo indice non deve indicare una altra variabile, neanche aggiunta in seguito
+    retext(o, ov[i].testo, nv[k].testo);
+    if (first && !o.testo && +o.min === 10 && !o.lr && !o.txt && hasImg(ov[i]) && !hasImg(nv[k]) && !texts.some(x => x.it === o) && !(pend || []).some(x => x.it === o)) { toVt.push(k); prog.items.splice(prog.items.indexOf(o), 1); return; }   // ora solo scritta: passa in vt, ma solo se intatta (testo, minuti e scelte della voce si perderebbero)
+    sFollow(o, ov[i], nv[k]);
+    o.var = varNm(nv[k]); o.vi = k; o.tit = title(cur) + varLabel(nv[k], k); o.img = varImgs(nv[k])[0] || '';
+  });
+  // scelte dentro le voci esercizio: inAtt = attivazione (tutte le variabili in vt)
+  const follow = (it, inAtt, plus) => {
+    const had = Array.isArray(it.vt), vt = [], add = k => { const x = vtKey(nv[k], k); if (vt.indexOf(x) < 0) vt.push(x); };
+    (had ? it.vt : []).forEach(x => ov.forEach((v, i) => {
+      if (m[i] < 0 || vtKey(v, i) !== x || !vtText(v, inAtt)) return;
+      if (vtText(nv[m[i]], inAtt)) add(m[i]); else if (it === first) toOwn.push(m[i]);   // ora con immagini: voce sua
+    }));
+    if (!inAtt && Array.isArray(it.vin)) {
+      const vin = [];
+      it.vin.forEach(x => ov.forEach((v, i) => {
+        if (!x || m[i] < 0 || vtKey(v, i) !== x.k || !hasImg(v)) return;
+        const k = m[i]; if (!hasImg(nv[k])) { add(k); return; }   // ora solo scritta
+        const y = Object.assign({}, x, { k: vtKey(nv[k], k) }); sFollow(y, v, nv[k]);
+        if (!vin.some(z => z.k === y.k)) vin.push(y);
+      }));
+      if (vin.length) it.vin = vin; else delete it.vin;
+    }
+    plus.forEach(add);
+    if (had || vt.length) it.vt = vt;
+  };
+  ex.forEach(it => follow(it, false, it === first ? toVt : []));
+  att.forEach(it => follow(it, true, news));
+  if (first && toOwn.length) {   // voci nuove subito dopo l esercizio e le sue variabili
+    const add = varItems(cur).filter(x => toOwn.indexOf(x.vi) >= 0 && !prog.items.some(o => isVarIt(o) && mine(o) && (f => f && f.i === x.vi)(varOf(o, cur, prog.items))));
+    let j = prog.items.indexOf(first) + 1; while (j < prog.items.length && isVarIt(prog.items[j]) && mine(prog.items[j])) j++;
+    prog.items.splice(j, 0, ...add);
+  }
+  return { texts, added: news.length, removed: m.filter(k => k < 0).length };
+}
 // Orario: con l'ora d'inizio (solo in stampa) si vedono gli orari veri, altrimenti i minuti dall'inizio
 const tLabel = (t, s0) => s0 == null ? t + '′' : m2hm(s0 + t);
 // SINISTRA E DESTRA: diagrammi specchiati per la stampa. Fonti di una voce: diagramma dell esercizio (immagini in L.imgs, nello stesso ordine dei frame)
@@ -4833,6 +4934,7 @@ async function newTraining(ed, draft) {
   // BOZZA: bz passa da una sessione all altra del modulo (Aggiungi esercizi, Modifica esercizio, Stampa senza salvare) dentro draft.
   // base = stato all apertura (si salva solo se diverso), last = ultimo stato scritto, done = allenamento salvato nell archivio,
   // t = data e ora dell ultima bozza scritta (o ripresa) da questo lavoro: la bozza corrente e sua solo se ha la stessa t.
+  // texts = testi personalizzati sostituiti dopo Modifica esercizio [{ it, testo }]: solo in memoria, bz non si scrive mai nella bozza.
   // Una bozza corrente con t diversa (vecchia, o scritta da un altra scheda) non si sovrascrive e non si cancella: passa fra le precedenti
   const bz = draft && draft.bz ? draft.bz : { base: null, last: null, done: false, t: null }, bzId = ed ? ed.ID : '';
   let bzT = 0, bzBox = null;
@@ -5046,7 +5148,8 @@ async function newTraining(ed, draft) {
     archive('esercizi', { sel: new Map(), cancel: back2, done: chosen => { add(chosen); back2(); } });
   }
   function editEx(e) {   // modifica dell esercizio nell archivio; salvando o annullando si torna al modulo com era (le voci seguono la nuova versione tramite exOf)
-    bzNow(); const stt = { vals: collect(), prog, bz };
+    // edFrom = scheda di partenza, edIts = voci che oggi la usano (anche ferme a una versione precedente): usate una volta sola al ritorno
+    bzNow(); const stt = { vals: collect(), prog, bz, edFrom: e, edIts: prog.items.concat(prog.inizio.ex).filter(o => exOf(o.id) === e) };
     EDITRET ={ id: e.ID, done: () => { EDITRET = null; newTraining(ed, stt); } };
     newForm(e);
   }
@@ -5058,6 +5161,35 @@ async function newTraining(ed, draft) {
     const had = x => prog.items.some(o => isVarIt(o) && exOf(o.id) === me && (f => f && f.i === x.vi)(varOf(o, me, prog.items)));   // voce variabile rimasta nel programma
     if (!again) prog.items.push(...varItems(e).filter(x => !had(x)));   // subito dopo l esercizio
   }));
+  // RITORNO DA MODIFICA ESERCIZIO: con una scheda nuova (ID diverso) il programma la segue. Avviso solo a video, mai nei dati ne nella bozza
+  let edBox = '', edMsg = '';
+  if (draft && draft.edFrom) {
+    const was = draft.edFrom, its = draft.edIts || [], now = exOf(was.ID); delete draft.edFrom; delete draft.edIts;
+    if (now && String(now.ID) !== String(was.ID)) {
+      its.forEach(o => { o.id = now.ID; });   // prima di progFollow: il server manda solo le schede approvate, da una versione piu vecchia la nuova non si raggiunge
+      const fu = progFollow(prog, was, now, varItems, bz.texts);
+      edMsg = 'Esercizio aggiornato nell’allenamento. Ricordati di salvare.';
+      bz.texts = (bz.texts || []).filter(x => !fu.texts.some(y => y.it === x.it)).concat(fu.texts);   // stessa voce sostituita due volte: vale il testo piu recente
+    }
+  }
+  // testi sostituiti (bz.texts, solo in memoria) ancora da rimettere: voce ancora nel programma e senza un testo nuovo
+  const edIn = x => prog.items.indexOf(x.it) >= 0 || prog.inizio.ex.indexOf(x.it) >= 0;
+  const edTodo = () => (bz.texts || []).filter(x => !x.it.testo && edIn(x));
+  if (edMsg || edTodo().length) {
+    const lab = h('p', { style: 'margin:0' }, edMsg);
+    edBox = h('div', { class: 'msg', role: 'status' }, lab);
+    if (edTodo().length) {
+      lab.textContent = (edMsg ? edMsg + ' ' : '') + 'Lo svolgimento che avevi personalizzato è stato sostituito con quello nuovo.';
+      const row = h('div', { class: 'row', style: 'margin:6px 0 0' }, h('button', { type: 'button', onclick: () => {
+        const todo = edTodo(); todo.forEach(x => { x.it.testo = x.testo; });
+        bz.texts = (bz.texts || []).filter(x => todo.indexOf(x) < 0 && edIn(x));   // restano solo le voci con un testo nuovo scritto a mano: il vecchio non va perso
+        if (bz.texts.length) lab.textContent = (edMsg ? edMsg + ' ' : '') + 'Una voce ha già un testo nuovo: per rimettere il tuo, premi prima «Ripristina l’originale» in quella voce.';
+        else if (edMsg) { row.remove(); lab.textContent = edMsg; } else edBox.remove();
+        drawList(); bzLater();
+      } }, 'Rimetti il mio testo'));
+      edBox.append(row);
+    }
+  }
   const out = h('div', { 'aria-live': 'polite' });
   const tooMany = () => { if (prog.items.length <= 60) return false; out.replaceChildren(h('p', { class: 'msg err' }, 'Massimo 60 voci nel programma: ne hai ' + prog.items.length + '. Togline alcune.')); return true; };   // stesso limite di saveTraining
   let code; const fillCode = codeField(ctl, c => { code = c; });
@@ -5139,7 +5271,7 @@ async function newTraining(ed, draft) {
     if (on) side.append(btn, addB, ordB, printB, dlB, out, sum, fog);
     else { list.before(addB, ordB); list.after(sum, fog); acts.before(out); acts.append(btn, printB, dlB); }
   };
-  show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'), bzBox || '', form);
+  show(back(), h('h2', {}, ed ? 'Modifica allenamento' : 'Nuovo allenamento'), edBox, bzBox || '', form);
   sidePlace(); if (wideQ.addEventListener) { wideQ.addEventListener('change', sidePlace); TSIDE_OFF = () => wideQ.removeEventListener('change', sidePlace); }
   drawList();
   bzLater();   // ritorno da Aggiungi esercizi o da Modifica esercizio: il programma puo essere cambiato fuori dal modulo
