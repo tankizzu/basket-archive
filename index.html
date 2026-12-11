@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 8258b49cc2b7...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 21c61418f28b...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -203,11 +203,12 @@ dialog.small{max-width:360px}
 .lchip button,.lchip button.lx{min-height:44px}.lchip button.lx{min-width:44px;padding:6px 12px;color:var(--mute);border-left:1px solid var(--line);font-size:1.1rem;line-height:1}
 .lchip.on{border-color:var(--wood);box-shadow:inset 0 -3px 0 var(--wood)}.lchip.on button:first-child{color:var(--wood)}
 .sinput{display:flex;gap:8px;align-items:stretch}.sinput input{flex:1;min-width:0;margin:0}
+.stime{align-items:center}.stime select{flex:1;min-width:0;margin:0;min-height:46px;cursor:pointer}.stime select:disabled{opacity:.5;cursor:default}
 .pickico{display:none}
 @supports selector(::-webkit-calendar-picker-indicator) and (not (-moz-appearance:none)){
 .sdlg .sinput{position:relative}
-.sdlg .sinput input[type=date],.sdlg .sinput input[type=time]{position:relative;padding-right:60px}
-.sdlg .sinput input[type=date]::-webkit-calendar-picker-indicator,.sdlg .sinput input[type=time]::-webkit-calendar-picker-indicator{position:absolute;top:0;right:0;width:52px;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.sdlg .sinput input[type=date]{position:relative;padding-right:60px}
+.sdlg .sinput input[type=date]::-webkit-calendar-picker-indicator{position:absolute;top:0;right:0;width:52px;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
 .sdlg .pickico{display:flex;align-items:center;justify-content:center;position:absolute;top:0;right:0;bottom:0;width:52px;box-sizing:border-box;font-size:1.45rem;line-height:1;border:2px solid var(--lane);border-radius:4px;background:var(--lane);color:var(--on-lane);box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none}
 .sdlg .sinput:hover .pickico,.sdlg .sinput input:focus-visible+.pickico{filter:brightness(1.15);outline:3px solid var(--wood);outline-offset:1px}
 }
@@ -4542,7 +4543,7 @@ const dayIt = v => { const m = /^\x27?(\d{4})-(\d{2})-(\d{2})/.exec(String(v || 
 const parseProg = v => { try { const o = JSON.parse(v || '{}'); return { inizio: o.inizio || { min: 0, testo: '' }, items: Array.isArray(o.items) ? o.items : [], fine: o.fine || { min: 0, testo: '' } }; } catch (e) { return { inizio: { min: 0, testo: '' }, items: [], fine: { min: 0, testo: '' } }; } };
 function trainTitle(d) { return String(d['Obiettivo'] || '').trim().split('\n')[0].slice(0, 90) || 'Allenamento'; }
 const attEx = p => Array.isArray(p.inizio && p.inizio.ex) ? p.inizio.ex : [];   // esercizi dell'archivio dentro l'attivazione
-// SINISTRA E DESTRA: voce da fare sui due lati (it.lr = 1, it.lrp = 2 = due righe in stampa). I minuti della voce valgono per lato
+// SINISTRA E DESTRA: voce da fare sui due lati (it.lr = 1, it.lrp = 2 = due righe in stampa, it.lrn = 1 = diagrammi specchiati nascosti, sempre una riga). I minuti della voce valgono per lato
 const itMin = it => (+it.min || 0) * (it.lr ? 2 : 1);
 const progMin = p => (+(p.inizio && p.inizio.min) || 0) + p.items.reduce((n, it) => n + itMin(it), 0) + (+p.fine.min || 0);
 function trainCard(d) {
@@ -4604,7 +4605,7 @@ const vtNote = (it, e, att, all) => { if (!e || isVarIt(it) || !Array.isArray(it
 const vinOf = (it, k) => (Array.isArray(it.vin) ? it.vin : []).find(x => x && x.k === k) || null;
 const firstCopy = (it, e, all) => !all || all.find(o => !isVarIt(o) && exOf(o.id) === e) === it;
 const vinVars = (it, e, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const x = !vtText(v, false) && vinOf(it, vtKey(v, i)); return x ? { v, i, imgs: selImgs(varImgs(v), x.s) } : null; }).filter(Boolean); };
-// SOLO SCRITTO: voce del programma senza diagrammi (it.txt = 1, assente = voce normale). vt, vin, s, lr e lrp restano nei dati
+// SOLO SCRITTO: voce del programma senza diagrammi (it.txt = 1, assente = voce normale). vt, vin, s, lr, lrp e lrn restano nei dati
 const stripImgs = (it, e, all) => it.txt ? [] : exImgs(it, e, all).concat(...vinVars(it, e, all).map(x => x.imgs));   // immagini della striscia: esercizio, poi variabili interne
 // Variabili da scrivere sotto lo svolgimento: [nome, testo]. Solo scritta scelte in it.vt e, fuori dalla attivazione, quelle interne (it.vin)
 const varNotes = (it, e, att, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const k = vtKey(v, i), on = vtText(v, att) ? Array.isArray(it.vt) && it.vt.indexOf(k) >= 0 : !att && !!vinOf(it, k); return on ? [vtName(v, i), String(v.testo || '').trim()] : null; }).filter(Boolean); };
@@ -4729,23 +4730,27 @@ function lrRows(it, e, all, r, im, m, t, s0, span, one) {   // one = sempre una 
   const o1 = { min: m + '′+' + m + '′', lrs: 1, span: span(t, 2 * m) };
   if (!mir.some(Boolean)) return Object.assign(r, o1, { title: r.title + ' · eseguire anche sul lato opposto' });
   const nm = side === 'R' ? ['Destra', 'Sinistra'] : side === 'L' ? ['Sinistra', 'Destra'] : ['Lato 1', 'Lato 2'];
-  if (+it.lrp === 2 && !one) {
+  if (+it.lrp === 2 && !one && !it.lrn) {
     const lt = side === 'R' ? ['lato destro', 'lato sinistro'] : side === 'L' ? ['lato sinistro', 'lato destro'] : ['lato 1', 'lato 2'], im2 = im.map((u, k) => mir[k] || u), t0 = r.title;
     return [Object.assign(r, { title: t0 + ' (' + lt[0] + ')' }),
       Object.assign({}, r, { time: tLabel(t + m, s0), span: span(t + m, m), title: t0 + ' (' + lt[1] + ')', imgs: im2.slice(0, SHEET_MAXIMG), nimg: im2.length })];
   }
-  const im1 = im.concat(mir.filter(Boolean));
+  const im1 = it.lrn ? im : im.concat(mir.filter(Boolean));   // lrn = 1: specchiati nascosti, solo le originali
   return Object.assign(r, o1, { title: r.title + ' · ' + nm[0] + ' ' + m + '′ → ' + nm[1] + ' ' + m + '′', imgs: im1.slice(0, SHEET_MAXIMG), nimg: im1.length });
 }
 
 // Dati della seduta (data, ora, luogo): non si salvano nell'archivio, si chiedono solo per stampare
 let SESSION = { day: '', time: '', place: '' };
 function askSession(go, label) {
-  const day = h('input', { type: 'date', 'aria-label': 'Data' }), time = h('input', { type: 'time', step: '900', 'aria-label': 'Ora d’inizio' }), place = h('input', { type: 'text', placeholder: 'Palestra…', 'aria-label': 'Luogo' });
-  day.value = SESSION.day; time.value = SESSION.time; place.value = SESSION.place;
-  // passi di 15 minuti: alcuni selettori (Android) ignorano step, quindi si arrotonda anche a mano; massimo 23:45 per restare nello stesso giorno
-  const q15 = v => { if (!v) return ''; const p = String(v).split(':'), r = Math.min(1425, Math.round(((+p[0] || 0) * 60 + (+p[1] || 0)) / 15) * 15); return String(Math.floor(r / 60)).padStart(2, '0') + ':' + String(r % 60).padStart(2, '0'); };
-  time.addEventListener('change', () => { time.value = q15(time.value); });
+  const day = h('input', { type: 'date', 'aria-label': 'Data' }), place = h('input', { type: 'text', placeholder: 'Palestra…', 'aria-label': 'Luogo' });
+  day.value = SESSION.day; place.value = SESSION.place;
+  // ORA: due elenchi (ora e quarti), mai il selettore nativo che si apre sulla ora corrente. Senza ora i minuti sono bloccati e il valore resta vuoto
+  const p2 = n => String(n).padStart(2, '0'), s0 = hm2m(SESSION.time), t0 = s0 == null ? ['', '00'] : m2hm(Math.min(1425, Math.round(s0 / 15) * 15)).split(':');
+  const hh = h('select', { id: 'sess-ora', 'aria-label': 'Ora d’inizio: ora' }, h('option', { value: '' }, '--'), Array.from({ length: 24 }, (x, n) => h('option', { value: p2(n) }, p2(n))));
+  const mm = h('select', { 'aria-label': 'Ora d’inizio: minuti' }, ['00', '15', '30', '45'].map(v => h('option', { value: v }, v)));
+  hh.value = t0[0]; mm.value = t0[1];
+  const hhSet = () => { mm.disabled = !hh.value; if (!hh.value) mm.value = '00'; };
+  hh.addEventListener('change', hhSet); hhSet();
   // niente showPicker (bloccato dentro la pagina Apps Script): il pulsante grande è il selettore nativo reso trasparente, sotto resta solo una icona decorativa
   const pico = ico => h('span', { class: 'pickico', 'aria-hidden': 'true' }, ico);
   const fieldRow = (lab, el, b) => h('label', { class: 'sfield' }, h('span', {}, lab), h('div', { class: 'sinput' }, el, b || ''));
@@ -4790,10 +4795,11 @@ function askSession(go, label) {
     saveL(list().concat(v), r => { if (r.includes(v)) { sel = v; place.value = ''; } else lmsg.textContent = 'Luogo non aggiunto: la lista è piena.'; });
   } }, '+ Aggiungi');
   drawL(); if (!CONFIG_OK) configReady().then(() => { lcode.hidden = !CONFIG.needsCode; if (!sel && list().includes(place.value.trim())) { sel = place.value.trim(); place.value = ''; } drawL(); });
-  const ok = h('button', { type: 'button', class: 'go', onclick: () => { time.value = q15(time.value); SESSION = { day: day.value, time: time.value, place: place.value.trim() || sel }; cfm.close(); go(SESSION); } }, label || 'Stampa');
+  const ok = h('button', { type: 'button', class: 'go', onclick: () => { SESSION = { day: day.value, time: hh.value ? hh.value + ':' + mm.value : '', place: place.value.trim() || sel }; cfm.close(); go(SESSION); } }, label || 'Stampa');
   cfm.replaceChildren(h('div', { class: 'dinner sdlg' }, h('h2', {}, label === 'Scarica PDF' ? 'Dati per il PDF' : 'Dati per la stampa'),
     h('p', { class: 'snote' }, 'Facoltativi, non vengono salvati.'),
-    fieldRow('Data', day, pico('📅')), fieldRow('Ora d’inizio', time, pico('🕒')),
+    fieldRow('Data', day, pico('📅')),
+    h('div', { class: 'sfield', role: 'group', 'aria-label': 'Ora d’inizio' }, h('label', { for: 'sess-ora' }, 'Ora d’inizio'), h('div', { class: 'sinput stime' }, hh, h('span', { 'aria-hidden': 'true' }, ':'), mm)),
     h('div', { class: 'sfield', role: 'group', 'aria-label': 'Luogo' }, h('span', {}, 'Luogo'), lbox, h('div', { class: 'sinput' }, place, addL), lcode, lmsg),
     h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => cfm.close() }, 'Annulla'), ok)));
   cfm.classList.add('small'); cfm.addEventListener('close', () => cfm.classList.remove('small'), { once: true });
@@ -4967,7 +4973,7 @@ async function newTraining(ed, draft) {
   const durTxt = (min, lr) => 'dura ' + (+min || 0) + '′' + (lr ? ' + ' + (+min || 0) + '′' : '');   // Sinistra e destra: minuti per lato
   const timeCol = (t0, min, lr) => h('div', { class: 'tcol' }, h('b', {}, tLabel(t0, null)), h('small', {}, durTxt(min, lr)));
   // SINISTRA E DESTRA (solo voci del programma): casella, scelta della stampa (solo con diagramma modificabile) e nota con il totale
-  const lrNote = (it, can) => 'Totale ' + itMin(it) + '′ · ' + (it.txt ? 'in stampa comparirà «eseguire anche sul lato opposto»' : can ? 'il diagramma dell’altro lato viene specchiato in automatico (se non è possibile, in stampa comparirà «eseguire anche sul lato opposto»)' : 'questo esercizio non ha un disegno modificabile: in stampa comparirà «eseguire anche sul lato opposto»');
+  const lrNote = (it, can) => 'Totale ' + itMin(it) + '′ · ' + (it.txt ? 'in stampa comparirà «eseguire anche sul lato opposto»' : can && it.lrn ? 'solo il diagramma originale, con i due lati nel titolo (se non è possibile, in stampa comparirà «eseguire anche sul lato opposto»)' : can ? 'il diagramma dell’altro lato viene specchiato in automatico (se non è possibile, in stampa comparirà «eseguire anche sul lato opposto»)' : 'questo esercizio non ha un disegno modificabile: in stampa comparirà «eseguire anche sul lato opposto»');
   const lrBox = (it, e) => {
     const can = lrCan(it, e, prog.items), cb = h('input', { type: 'checkbox' }); cb.checked = !!it.lr;
     cb.addEventListener('change', () => { if (cb.checked) it.lr = 1; else delete it.lr; drawList(); });
@@ -4976,8 +4982,11 @@ async function newTraining(ed, draft) {
       r.addEventListener('change', () => { if (!r.checked) return; if (v === 2) it.lrp = 2; else delete it.lrp; drawSum(); });
       return h('label', {}, r, lab);
     };
+    const mb = h('input', { type: 'checkbox' }); mb.checked = !it.lrn;   // diagrammi specchiati: spenta = lrn, la scelta delle righe (lrp) resta nei dati
+    mb.addEventListener('change', () => { if (mb.checked) delete it.lrn; else it.lrn = 1; drawList(); });
     return h('div', { class: 'tvars tlr' }, h('label', {}, cb, 'Sinistra e destra'),
-      it.lr && can ? h('div', { class: 'tvmode', role: 'radiogroup', 'aria-label': 'Stampa' }, h('span', {}, 'Stampa:'), rad(1, 'una riga'), rad(2, 'due righe')) : '',
+      it.lr && can ? h('label', {}, mb, 'Mostra i diagrammi specchiati') : '',
+      it.lr && can && !it.lrn ? h('div', { class: 'tvmode', role: 'radiogroup', 'aria-label': 'Stampa' }, h('span', {}, 'Stampa:'), rad(1, 'una riga'), rad(2, 'due righe')) : '',
       it.lr ? h('small', { class: 'tlrn' }, lrNote(it, can)) : '');
   };
   // SOLO SCRITTO (solo voci del programma): casella, senza cancellare le altre scelte della voce
@@ -5120,7 +5129,7 @@ async function newTraining(ed, draft) {
     // foglio stampato: 1 striscia per titolo e attivazione, 1 per ogni voce (2 per Sinistra e destra su due righe con diagramma); oltre 8 solo avviso, la stampa resta possibile
     // attivazione compatta con esercizi: niente striscia di testa (fascia sopra il primo esercizio, stessa regola di sheetFit)
     const top = !!(prog.inizio.mini && prog.items.length && (+prog.inizio.min || prog.inizio.testo));
-    const two = it => !!it.lr && +it.lrp === 2 && lrCan(it, exOf(it.id), prog.items), some = prog.items.some(it => it.txt);
+    const two = it => !!it.lr && +it.lrp === 2 && !it.lrn && lrCan(it, exOf(it.id), prog.items), some = prog.items.some(it => it.txt);
     const strips = (top ? 0 : 1) + prog.items.reduce((k, it) => k + (two(it) ? 2 : 1), 0);
     const count = n => { const pg = Math.ceil(n / 4);
       fog.className = 'tsum' + (n > 8 ? ' over' : '');
@@ -5137,7 +5146,7 @@ async function newTraining(ed, draft) {
   const vtJson = it => Object.assign(Array.isArray(it.vt) && it.vt.length ? { vt: it.vt.slice() } : {},
     Array.isArray(it.vin) && it.vin.length ? { vin: it.vin.map(x => Array.isArray(x.s) ? { k: x.k, s: x.s.slice() } : { k: x.k }) } : {});   // vin solo sulle voci centrali (in attivazione non si crea)
   const sJson = it => Array.isArray(it.s) ? { s: it.s.slice() } : {};   // immagini scelte di una voce variabile
-  const lrJson = it => it.lr ? Object.assign({ lr: 1 }, +it.lrp === 2 ? { lrp: 2 } : {}) : {};   // Sinistra e destra (assenti = voce normale)
+  const lrJson = it => it.lr ? Object.assign({ lr: 1 }, +it.lrp === 2 ? { lrp: 2 } : {}, it.lrn ? { lrn: 1 } : {}) : {};   // Sinistra e destra (assenti = voce normale)
   const progJson = () => JSON.stringify({ inizio: Object.assign({ min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, prog.inizio.mini ? { mini: true } : {}), items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it), lrJson(it), it.txt ? { txt: 1 } : {})), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
   const addB = h('button', { type: 'button', class: 'dbtn' }, '+ Aggiungi esercizi dall’archivio');
   let sorting = false;   // lista compatta Riordina aperta (vedi drawList)
@@ -5723,7 +5732,7 @@ async function trainView(d, o) {
   t = +p.inizio.min || 0;
   const rows = p.items.map((it, i) => {
     const e = exOf(it.id), svo = exSvo(it, e, p.items), m = +it.min || 0;
-    // Sinistra e destra: a schermo sempre una riga, con le immagini specchiate accanto e il lato nel titolo
+    // Sinistra e destra: a schermo sempre una riga, con le immagini specchiate accanto (non con lrn) e il lato nel titolo
     const im0 = stripImgs(it, e, p.items), lx = it.lr ? lrRows(it, e, p.items, { title: '', imgs: im0 }, im0, m, t, null, () => '', true) : null, imgs = lx ? lx.imgs : im0;   // con le immagini delle variabili interne (it.vin)
     const row = h('section', { class: 'trow2 tprint' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, lx ? m + '′ + ' + m + '′' : (+it.min || 0) + '′')),
       h('div', { class: 'tbody' }, tSplit(h('h3', {}, (i + 1) + '. ' + exTitle(it, e, p.items) + (lx ? lx.title : '')), imgs,   // variabili sotto lo svolgimento, come in stampa
