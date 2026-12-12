@@ -13,7 +13,7 @@
 // Le cache dei caratteri, dei dati e delle immagini restano tra una versione e l'altra dell'app;
 // dati e immagini si cancellano con "Scollega questo dispositivo" (ponte.js).
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v28';
+const CACHE = PREFISSO + 'v30';
 // stessi nomi usati in ponte.js
 const CACHE_DATI = PREFISSO + 'dati';
 const CACHE_IMG = PREFISSO + 'img-v1';
@@ -22,10 +22,17 @@ const ATTESA = 3000;
 const WIKI = ['01_blocchi_generici', '02a_portare_blocco_palla', '02b_portare_blocco_senza_palla',
   '03_pick_and_roll_completo', '03_pick_and_roll_completo_2', '04_pick_and_pop', '04_pick_and_pop_2',
   '05_blocchi_in_serie', '05_blocchi_in_serie_2', '06_difesa_sopra_e_uscita',
-  '07_insegnare_passo1_senza_difesa', '07_insegnare_passo1_senza_difesa_2',
-  '08_passo2_difesa_passiva', '08_passo2_difesa_passiva_2',
-  '09_passo3_2contro2', '09_passo3_2contro2_2', '09_passo3_2contro2_3',
-  '10_passo4_3contro3', '10_passo4_3contro3_2'].map(n => 'wiki/' + n + '.png');
+  '07_insegnare_passo1_senza_difesa', '07_insegnare_passo1_senza_difesa_2', '08_passo2_difesa_passiva',
+  '08_passo2_difesa_passiva_2', '09_passo3_2contro2', '09_passo3_2contro2_2', '09_passo3_2contro2_3',
+  '10_passo4_3contro3', '10_passo4_3contro3_2', '00_legenda_simboli', '10_blocco_verticale',
+  '10_blocco_verticale_2', '11_dai_e_vai', '11_dai_e_vai_2', '12_ribaltamento', '12_ribaltamento_2',
+  '13_coppie_da_fermi', '14_coppie_in_corsa', '14_coppie_in_corsa_2', '14_coppie_in_corsa_3',
+  '15_due_contro_uno', '16_passa_e_segui', '16_passa_e_segui_2', '17_passaggio_tre_tempi',
+  '19_tipi_di_passaggio', '20_smarcarsi_a_v', '20_smarcarsi_a_v_2',
+  '21_taglio_dietro', '21_taglio_dietro_2', '22_difesa_sotto', '23_difesa_cambio', '24_difesa_uscita_forte',
+  '25_difesa_contenimento_basso', '26_difesa_raddoppio', '27_difesa_forzare_fondo', '28_angolo_cieco',
+  '28_angolo_cieco_2', '29_angolo_orizzontale', '29_angolo_orizzontale_2', '30_usare_ricciolo',
+  '31_usare_uscita_fuori', '32_posizione_bloccante', '33_distanze_blocco', '34_tenere_la_palla'].map(n => 'wiki/' + n + '.png');
 const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg', ...WIKI];
 
 // Caratteri Google (Barlow): cache a parte, che resta tra una versione e l'altra dell'app.

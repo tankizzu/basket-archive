@@ -64,6 +64,20 @@
   const MSG_SOLO_RETE = 'Sei offline: questa funzione richiede la rete.';
   const MSG_AVVISO = 'Offline: stai vedendo i dati salvati';
   const MSG_AVVISO_SERVER = 'Server non raggiungibile: stai vedendo i dati salvati';   // rete presente, ponte no
+  const MSG_AGGIORNA = 'Dati salvati, aggiornamento in corso…';
+  const MSG_NUOVI = 'Ci sono dati nuovi: tocca per aggiornare';
+  const MSG_NUOVI_LAVORO = 'Ci sono dati nuovi: salva o chiudi il lavoro aperto, poi tocca qui';
+  // APERTURA RAPIDA: elenchi e impostazioni. Se il ponte non risponde entro PRESTO ms e c'e' una copia salvata,
+  // si mostra la copia (avviso MSG_AGGIORNA) e la risposta vera, quando arriva, si salva per la volta dopo;
+  // se e' diversa da quella mostrata l'avviso diventa MSG_NUOVI (tocco = ricarica la pagina, mai con lavoro aperto).
+  // Diagrammi (getDiagram, getVarDiagram) esclusi: servono per modificare e devono essere quelli del foglio.
+  // Solo alla prima chiamata di ogni funzione e argomenti nella pagina, e mai dopo che e' partita una scrittura
+  // (anche se non riuscita o scaduta: potrebbe essere arrivata al server): dopo un salvataggio, una duplicazione
+  // o un'eliminazione l'elenco deve arrivare dal foglio, non da una copia di prima.
+  const RAPIDE = new Set(['getConfig', 'getExercises']);
+  const PRESTO = 4000;
+  let scritto = false;
+  const giaRapide = new Set();
   const conCache = typeof caches !== 'undefined';   // Cache API: solo su https (GitHub Pages) o localhost (APK)
   const senzaRete = () => navigator.onLine === false;
   // epoca: cresce a ogni "Scollega"; i salvataggi partiti prima non scrivono piu'
@@ -99,6 +113,7 @@
   // cancella dati e immagini salvati ("Scollega"): dopo le scritture gia' in fila
   function cancellaSalvati() {
     epoca++;
+    inAttesa = 0; nuovi = false; disegnaAvviso();   // copie e dati nuovi di prima non contano piu'
     codaImg.length = 0; visteImg.clear();
     if (!conCache) return Promise.resolve();
     codaDati = codaDati.then(() => Promise.all([caches.delete(CACHE_DATI), caches.delete(CACHE_IMG)]))
@@ -110,15 +125,29 @@
   // cosi' i lettori di schermo lo annunciano. Sparisce alla prima chiamata riuscita in rete.
   // Il testo dipende da navigator.onLine e si aggiorna agli eventi online/offline.
   const STILE_AVVISO = '#ba-offline{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;max-width:calc(100% - 24px);padding:6px 12px;border:2px solid var(--wood,#c2410c);border-radius:4px;background:var(--card,#fff);color:var(--ink,#1a1410);font-weight:600;font-size:.9rem;line-height:1.3;text-align:center;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.15)}'
-    + '#ba-offline:empty{padding:0;border:0;box-shadow:none}';
-  let inSalvati = false, avviso = null;
+    + '#ba-offline:empty{padding:0;border:0;box-shadow:none}'
+    + '#ba-offline button{min-height:32px;margin:0;padding:2px 4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}'
+    + '#ba-offline button:focus-visible{outline:3px solid var(--wood,#c2410c);outline-offset:2px}';
+  // nuovi = arrivati dal ponte dati diversi da quelli mostrati (resta fino al tocco); inAttesa = copie rapide
+  // mostrate la cui risposta vera non e' ancora arrivata
+  let inSalvati = false, avviso = null, nuovi = false, inAttesa = 0;
   function avvisoOffline(si) {
     inSalvati = si;
     disegnaAvviso();
   }
+  function testoAvviso() {
+    if (nuovi) return lavoroAperto() ? MSG_NUOVI_LAVORO : MSG_NUOVI;
+    if (inSalvati) return senzaRete() ? MSG_AVVISO : MSG_AVVISO_SERVER;
+    return inAttesa > 0 ? MSG_AGGIORNA : '';
+  }
+  function tocco() {
+    if (!nuovi) return;
+    if (lavoroAperto()) { disegnaAvviso(); return; }   // il lavoro aperto non si perde: prima va salvato o chiuso
+    location.reload();
+  }
   function disegnaAvviso() {
     if (!avviso) {
-      if (!inSalvati) return;
+      if (!testoAvviso()) return;
       if (!document.body) { document.addEventListener('DOMContentLoaded', disegnaAvviso, { once: true }); return; }
       if (!document.getElementById('ba-offline-stile')) { const s = el('style', { id: 'ba-offline-stile' }); s.textContent = STILE_AVVISO; document.head.appendChild(s); }
       avviso = el('div', { id: 'ba-offline', role: 'status', 'aria-live': 'polite' });
@@ -126,8 +155,16 @@
       setTimeout(disegnaAvviso, 100);
       return;
     }
-    const t = inSalvati ? (senzaRete() ? MSG_AVVISO : MSG_AVVISO_SERVER) : '';
-    if (avviso.textContent !== t) avviso.textContent = t;   // stesso testo: non si riscrive (niente annunci ripetuti)
+    const t = testoAvviso(), pulsante = avviso.querySelector('button');
+    // stesso testo e stessa forma: non si riscrive (niente annunci ripetuti)
+    if (avviso.textContent !== t || !!pulsante !== nuovi) {
+      // solo l'avviso dei dati nuovi si tocca: e' un pulsante vero (tastiera e lettori di schermo);
+      // gli altri lasciano passare i tocchi alla pagina
+      avviso.textContent = '';
+      if (nuovi) { const b = el('button', { type: 'button' }, t); b.addEventListener('click', tocco); avviso.appendChild(b); }
+      else avviso.textContent = t;
+    }
+    avviso.style.pointerEvents = nuovi ? 'auto' : '';
   }
   window.addEventListener('online', () => { if (avviso) disegnaAvviso(); });
   window.addEventListener('offline', () => { if (avviso) disegnaAvviso(); });
@@ -182,6 +219,7 @@
     // senza rete non si aspetta il ponte (e non si consuma un tentativo di chiave)
     if (senzaRete()) return LETTURE.has(fn) ? daSalvati(fn, args, null) : Promise.reject(new Error(SOLO_RETE.has(fn) ? MSG_SOLO_RETE : MSG_SCRITTURA));
     if (!verificata && inProva) { const dopo = () => chiama(fn, args); return inProva.then(dopo, dopo); }
+    if (!LETTURE.has(fn) && !SOLO_RETE.has(fn) && fn !== 'ping') scritto = true;   // da qui niente copie rapide
     const ep = epoca;
     const p = posta(fn, args, url, chiave).then(q => {
       const err = String(q.errore || 'Errore del server.');
@@ -208,7 +246,40 @@
       throw e;
     });
     if (!verificata) { inProva = p; const fine = () => { if (inProva === p) inProva = null; }; p.then(fine, fine); }
-    return p;
+    const kr = fn + '|' + JSON.stringify(args || []);
+    if (!RAPIDE.has(fn) || !conCache || scritto || giaRapide.has(kr)) return p;
+    giaRapide.add(kr);
+    return rapida(fn, args, p, ep);
+  }
+  // p = chiamata al ponte gia' partita. Prima risposta tra p e la copia salvata dopo PRESTO ms (senza copia si aspetta p).
+  function rapida(fn, args, p, ep) {
+    return new Promise((ok, ko) => {
+      let fatto = false, mostrata = null;
+      const t = setTimeout(() => {
+        leggiDati(fn, args).then(x => {
+          if (fatto || !x || ep !== epoca) return;
+          fatto = true;
+          try { mostrata = JSON.stringify(x.r); } catch (e) { mostrata = null; }
+          inAttesa++; disegnaAvviso();
+          ok(x.r);
+        });
+      }, PRESTO);
+      const dopo = r => {
+        if (ep !== epoca) return;   // dopo "Scollega": contatore gia' azzerato, dati cancellati
+        inAttesa--;
+        let diversi = false;
+        try { diversi = mostrata !== JSON.stringify(r); } catch (e) { diversi = true; }
+        if (diversi) nuovi = true;
+        disegnaAvviso();
+      };
+      p.then(r => {
+        clearTimeout(t);
+        if (!fatto) { fatto = true; ok(r); } else dopo(r);
+      }, e => {
+        clearTimeout(t);
+        if (!fatto) { fatto = true; ko(e); } else if (ep === epoca) { inAttesa--; avvisoOffline(true); }   // copia gia' mostrata: resta, con l'avviso del server non raggiungibile
+      });
+    });
   }
 
   // ------------------------------------------------------------------ google.script.run

@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 21c61418f28b...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 bf0e7b8bad1b...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -50,15 +50,16 @@ button,select,input,textarea{font:inherit;color:inherit}
 .menu.home>:nth-child(2){--hico:url("data:image/svg+xml,%3Csvg xmlns=%22http:%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%221%22%2F%3E%3Cpath d=%22M7 9h10M7 13h10M7 17h6%22%2F%3E%3C%2Fsvg%3E")}
 .menu.home>:nth-child(3){--hico:url("data:image/svg+xml,%3Csvg xmlns=%22http:%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 20h20M3 20a9 9 0 0 1 18 0M9 20v-6h6v6%22%2F%3E%3C%2Fsvg%3E")}
 .menu.home>:nth-child(4){--hico:url("data:image/svg+xml,%3Csvg xmlns=%22http:%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z%22%2F%3E%3C%2Fsvg%3E")}
-@media (min-width:760px){.menu.home{grid-template-columns:repeat(5,minmax(0,1fr))}.menu.home>:last-child{grid-column:auto}}
+@media (min-width:760px){.menu.home .big{padding-right:70px}.menu.home{grid-template-columns:repeat(5,minmax(0,1fr))}.menu.home>:last-child{grid-column:auto}}
 @media (max-width:360px){.menu.home{grid-template-columns:minmax(0,1fr)}.menu.home>:first-child,.menu.home>:last-child{grid-column:auto}}
 /* pulsanti ← Home / ← indietro: come il pulsante Home del Basket Drawing tool */
 .back:not(.cr .back){display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 16px;margin-bottom:16px;font:inherit;font-size:1rem;font-weight:700;border:2px solid var(--lane);border-radius:4px;background:var(--lane);color:var(--on-lane);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .back:not(.cr .back):hover{filter:brightness(1.08)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .bar input,.bar select{padding:10px;border:2px solid var(--line);border-radius:4px;background:var(--card);flex:1;min-width:150px}
-.grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.grid>.card{width:min(var(--cw,160px),100%);flex:none}.grid>.msg{width:100%}
-.card{background:var(--card);border:2px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;padding:0;box-shadow:none}
+.grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.grid>.card{width:min(var(--cw,160px),100%);flex:none}
+@media (max-width:400px){.grid>.card{width:calc(50% - 7px)}main .zoom{display:none}}   /* telefono stretto: sempre due colonne, lo zoom non servirebbe */.grid>.msg{width:100%}
+.card{background:var(--card);border:2px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;padding:0;box-shadow:none;display:flex;flex-direction:column;justify-content:flex-start}
 .card img{width:calc(100% - 8px);margin:4px;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block;border:3px solid var(--line);border-radius:4px}
 .card .noimg{width:calc(100% - 8px);margin:4px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:var(--paper);color:var(--mute);border:3px dashed var(--line);border-radius:4px;font-size:.9em}
 .card div{padding:10px 12px}
@@ -94,16 +95,17 @@ details.dd[open] summary{border-bottom:1px solid var(--line)}
 .pick input[type=text]{margin-top:6px}
 h1{text-align:center}
 .dinner{padding:20px}
-.dbar{display:flex;gap:10px;justify-content:flex-end;position:sticky;top:0;background:var(--card);padding:0 0 12px;z-index:1}
+.dbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;position:sticky;top:0;background:var(--card);padding:0 0 12px;z-index:1}
 .dbar button{padding:10px 20px;border-radius:4px;font-weight:700;cursor:pointer;border:2px solid var(--lane)}
+@media (max-width:560px){.dbar button{padding:10px 14px}}
 .editbtn{background:var(--lane);color:var(--on-lane)}.closebtn{background:var(--card);color:var(--lane)}
 .todo{border-left:4px solid var(--wood);padding-left:10px}
 .hint{color:var(--wood);font-weight:600;font-size:.85rem}
 .dbar .delbtn{margin-right:auto;background:var(--card);color:var(--danger);border-color:var(--danger)}
 .fab{position:fixed;right:16px;bottom:16px;padding:10px 18px;border-radius:4px;border:2px solid var(--lane);background:var(--card);color:var(--lane);font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
 .row button{padding:10px 18px;border-radius:4px;font-weight:700;cursor:pointer;border:2px solid var(--lane);background:var(--card);color:var(--lane)}
-.row .go{background:var(--lane);color:var(--on-lane)}.row .danger{background:var(--danger);border-color:var(--danger);color:var(--on-lane)}
+.row .go{background:var(--lane);color:var(--on-lane)}.row .delbtn{background:var(--card);color:var(--danger);border-color:var(--danger)}.row .danger{background:var(--danger);border-color:var(--danger);color:var(--on-lane)}
 .fld small{font-weight:400;color:var(--mute)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .th{width:110px;text-align:center}
@@ -218,6 +220,7 @@ dialog.small{max-width:360px}
 .tbody details summary{cursor:pointer;color:var(--lane);font-weight:600}
 .tbody details textarea{margin-top:6px}.tmod{color:var(--wood);font-weight:400}
 .tsum{font-weight:700;padding:8px 12px;border-radius:4px;background:var(--card);border:2px solid var(--line)}.tsum.over{color:var(--danger);border-color:var(--danger)}
+.uso{margin:-8px 0 12px;color:var(--mute);font-weight:600}.tnote{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--wood);background:var(--card);border-radius:4px}.tnote p{margin:4px 0 0;white-space:pre-wrap}
 .tview h2{margin-bottom:8px}.tmeta2{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 14px}.tmeta2 dt{color:var(--mute)}.tmeta2 dd{margin:0;font-weight:600}
 .tobj2{margin-bottom:16px}.tobj2 p{margin:2px 0 0;white-space:pre-wrap}
 .tprint{margin-bottom:10px;break-inside:avoid}.tprint h3{margin:0;font-size:1.05rem}
@@ -237,7 +240,7 @@ form.tform.tsideon{grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-item
 .tsideon>.tside button.go{background:var(--lane);color:var(--on-lane)}.tsideon>.tside button:disabled{opacity:.5;cursor:default}.tsideon>.tside button:not(:disabled):hover{border-color:var(--wood)}
 .tsideon>.tside p{margin:0}.tsideon>.tside .tsum{font-size:.9rem}
 @media print{.noprint,.fab,.zoom,.back{display:none!important}body{background:#fff;color:#000}main{padding:0;max-width:none}.tbody{border-color:#999}.timgs{grid-template-columns:repeat(3,1fr)}}
-.credit{position:fixed;left:12px;bottom:10px;z-index:3;font-size:.75rem;color:var(--mute);background:var(--paper);padding:2px 8px;border-radius:99px;opacity:.9;pointer-events:none}
+.credit{position:static;margin:24px 16px 12px;font-size:.75rem;color:var(--mute)}   /* in fondo alla pagina: non copre piu il contenuto */
 @media print{.credit{position:static;margin-top:16px;background:none;padding:0}}
 .sheet{display:none}
 @media print{
@@ -290,11 +293,16 @@ form.tform.tsideon{grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-item
 .ddwrap{position:relative}.ddwrap>.big{width:100%;height:100%}
 .ddmenu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:10;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--card);border:2px solid var(--lane);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .ddmenu[hidden]{display:none}
+.fbtn{display:none}.flt{display:contents}.xf{display:none;margin-top:-8px}.xf.on{display:flex}
+.more{flex:none;margin-left:auto}.more>.ddmenu{left:auto;right:0;min-width:260px}.more .ddmenu .dbtn{width:100%;text-align:left}
+@media (max-width:560px){.abar>input[type=search]{flex:1 1 100%}.fbtn{display:block;flex:1}.abar .xbtn{display:none}.flt{display:none;order:3}
+  .arch.fopen .flt,.arch.fopen .xf{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.arch .xf.on{display:none}.arch.fopen .xf.on,.arch.fopen .xf{display:grid}
+  .flt select,.xf select{min-width:0;width:100%}}
 .ddi{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
 .ddi:hover,.ddi:focus-visible{background:var(--paper)}.ddi b{display:block;font-size:1.05rem}.ddi small{display:block;color:var(--mute)}
 .zoom{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--card);border:2px solid var(--line);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:5}
 .zoom input{width:120px;padding:0;border:0;background:none}
-.zoom button{width:32px;height:32px;padding:0;border-radius:4px;border:2px solid var(--lane);background:var(--card);color:var(--lane);font-weight:700;font-size:1.1rem;line-height:1;cursor:pointer}
+.zoom button{width:40px;height:40px;padding:0;border-radius:4px;border:2px solid var(--lane);background:var(--card);color:var(--lane);font-weight:700;font-size:1.1rem;line-height:1;cursor:pointer}
 .zoom button:disabled{opacity:.35;cursor:default}
 .wcat{margin:18px 0 6px;font-size:1.05rem}
 .wlist{display:grid;gap:6px}
@@ -594,7 +602,7 @@ dialog[open]::backdrop{animation:mvFade var(--motion-200) var(--ease-out)}
 button{transition:opacity var(--motion-100) var(--ease-out),border-color var(--motion-150) var(--ease-out)}
 button:not(:disabled):active{opacity:.75}
 @media (hover:hover){
-.actions button:not(:disabled):hover,.row button:not(.danger):not(:disabled):hover,.dbar button:not(.delbtn):hover,.dbtn:not(:disabled):hover,.lbn:not(:disabled):hover,.zoom button:not(:disabled):hover,.fab:hover,.card:hover,.wl:hover{border-color:var(--wood)}
+.actions button:not(:disabled):hover,.row button:not(.danger):not(.delbtn):not(:disabled):hover,.dbar button:not(.delbtn):hover,.dbtn:not(:disabled):hover,.lbn:not(:disabled):hover,.zoom button:not(:disabled):hover,.fab:hover,.card:hover,.wl:hover{border-color:var(--wood)}
 .cr button:not(:disabled):not([aria-pressed=true]):not(.warn):not(.go):hover{border-color:var(--lane)}
 .cr [role=menu] button:not(:disabled):hover{background-color:var(--paper)}
 }
@@ -620,6 +628,7 @@ button:not(:disabled):active{opacity:.75}
 .cr .frov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;white-space:nowrap;font-family:var(--fcond);font-weight:800;font-size:clamp(2rem,10vw,4.5rem);letter-spacing:.03em;color:rgba(19,32,44,.4);animation:crFr .8s ease-out forwards}
 @keyframes crFr{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wb{font-weight:700;text-decoration:underline;text-decoration-color:#e8892b;text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -661,6 +670,194 @@ button:not(:disabled):active{opacity:.75}
      Dopo ogni modifica: Esegui il deployment > Gestisci deployment > matita > Nuova versione.
      ===================================================================== -->
 <div id="wiki-pagine" hidden>
+<pagina nome="simboli-dei-diagrammi" capitolo="Per iniziare" titolo="Simboli dei diagrammi">
+Tutti i diagrammi della Wiki sono disegnati con il creatore di diagrammi dell'app, quindi i simboli sono gli stessi che usi quando disegni un esercizio. Il canestro è sempre in alto.
+
+[[immagine:00_legenda_simboli.png||I simboli usati nei diagrammi.|700px]]
+
+## I giocatori
+
+Gli attaccanti sono blu e hanno un numero (1, 2, 3...). I difensori sono rossi e hanno la D davanti al numero: il D3 marca il 3. La mezzaluna colorata sta dietro, sulla schiena: il giocatore guarda dalla parte opposta. È importante nei blocchi, dove conta come è girato il bloccante (vedi [[blocco-nel-dettaglio|Il blocco nel dettaglio]]).
+
+## Le frecce
+
+Linea continua: movimento senza palla (taglio). Linea a zig zag: palleggio. Linea tratteggiata: passaggio. Linea con le lineette: tiro. Linea a tratto e punto: scivolamento del difensore. Linea che finisce con una barra (T): blocco, la barra è il punto in cui il bloccante si ferma.
+
+## Gli altri simboli
+
+Due lineette affiancate: arresto a un tempo. Due lineette sfalsate: arresto a due tempi, il piede più avanti è il perno. Tre lineette: consegnato, la palla passa di mano a un compagno vicino. R nel quadrato: rimbalzo. Freccia curva: giro frontale o dorsale.
+
+## Le fasi
+
+Quando un'azione ha più momenti, le immagini sono affiancate e numerate Fase 1, Fase 2...: ogni fase parte dalle posizioni in cui finisce la precedente.
+</pagina>
+<pagina nome="come-si-passa" madre="passaggio" titolo="Come si esegue un passaggio">
+La tecnica si impara sul passaggio a due mani dal petto: le stesse regole valgono poi per tutti gli altri passaggi.
+
+[[immagine:34_tenere_la_palla.png||Pronti a passare: palla davanti al petto, gomiti vicini al corpo, ginocchia piegate, sguardo in avanti. Nel riquadro le mani: dita aperte sui lati della palla e pollici dietro.|520px]]
+
+## Le mani
+
+Dita aperte sui lati della palla, **pollici dietro**, la palla tenuta con i polpastrelli e **non con il palmo**. I gomiti stanno vicini al corpo, la palla davanti al petto, pronta a partire.
+
+## Il movimento in tre tempi
+
+[[immagine:17_passaggio_tre_tempi.png||Dal petto: palla al petto e ginocchia piegate, passo verso il compagno, braccia distese con i pollici che finiscono in basso.|900px]]
+
+**1. Pronti**: palla al petto, gomiti vicini, ginocchia piegate, peso sugli avampiedi.
+
+**2. Il passo**: si fa un passo verso il compagno mentre le braccia spingono. Il peso va in avanti e il passaggio diventa forte senza bisogno di caricare le braccia. Con i più piccoli è la correzione più importante: senza il passo il passaggio è debole e arriva a parabola.
+
+**3. La chiusura**: braccia distese verso il bersaglio, polsi che girano verso l'esterno. Alla fine **i pollici guardano in basso e i palmi in fuori**. La palla gira all'indietro e arriva più facile da prendere.
+
+## Il bersaglio
+
+Si passa **alle mani del compagno**, oppure **dalla parte opposta al suo difensore**. Se il compagno è marcato stretto, la palla va dove il difensore non può arrivare, anche se il compagno deve fare un passo per prenderla.
+
+## Lo sguardo
+
+Si guarda tutto il campo, non solo il compagno. Chi guarda fisso dove passerà avvisa il difensore. Si impara a vedere con la coda dell'occhio e a passare senza guardare in modo evidente.
+
+Parole da usare con i ragazzi: **passo e passa**; **pollici giù**; **guarda il campo, non il compagno**.
+</pagina>
+<pagina nome="tipi-di-passaggio" madre="passaggio" titolo="I tipi di passaggio">
+[[immagine:19_tipi_di_passaggio.png||Dal petto la palla va diritta; il battuto a terra rimbalza a due terzi della strada, sotto le braccia alte del difensore; il passaggio sopra la testa scavalca il difensore che ha le braccia basse.|900px]]
+
+**Passaggio a due mani dal petto**: il più usato, teso e preciso, quando tra chi passa e chi riceve non c'è un difensore. Si usa sulle distanze medie, per esempio tra la punta e l'ala.
+
+**Passaggio battuto a terra**: la palla tocca il campo a circa **due terzi della strada**, più vicino al compagno, e arriva all'altezza della vita. Serve per passare sotto le braccia del difensore, per esempio per servire un compagno che taglia o un lungo vicino a canestro. È più lento del passaggio dal petto: non va usato sulle distanze lunghe.
+
+**Passaggio sopra la testa**: a due mani, partendo con la palla sopra la fronte e **senza portarla dietro la testa**, perché il difensore la può rubare da dietro. Serve per scavalcare il difensore, per il primo passaggio del contropiede dopo il rimbalzo o per passare dentro l'area a un lungo.
+
+**Passaggio a una mano**: dal fianco, facendo un passo laterale per uscire dal difensore che chiude il passaggio dal petto. Si può fare diretto o battuto a terra.
+
+**Passaggio lungo a una mano (baseball)**: la palla parte dall'orecchio, come un lancio. Si usa nel contropiede, per servire un compagno che corre verso il canestro avversario.
+
+**Consegnato**: la palla passa di mano tra due compagni vicinissimi. Chi consegna protegge la palla con il corpo e la lascia nelle mani del compagno che gli passa accanto. Nei diagrammi è il simbolo con tre lineette (vedi [[simboli-dei-diagrammi]]).
+
+## Come scegliere
+
+Se tra te e il compagno non c'è nessuno: **dal petto**. Se il difensore ha le braccia alte: **battuto a terra**. Se le ha basse o è più piccolo: **sopra la testa**. Se ti chiude davanti: un passo di lato e **passaggio a una mano**. Se il compagno è lontano e corre: **baseball**.
+</pagina>
+<pagina nome="ricevere-la-palla" madre="passaggio" titolo="Ricevere la palla">
+Chi riceve fa la sua parte: senza una buona ricezione anche il passaggio migliore va perso.
+
+## Smarcarsi
+
+Prima di ricevere ci si libera dal difensore con un **cambio di direzione** o un **cambio di velocità**. Il movimento più semplice è la **V**: si va verso il canestro portando con sé il difensore, poi si torna fuori di scatto verso la palla.
+
+[[immagine:20_smarcarsi_a_v.png|Fase 1]]
+[[immagine:20_smarcarsi_a_v_2.png|Fase 2]]
+Spiegazione: il 2 scende verso il canestro e porta con sé il D2, poi esce di scatto verso l'ala: l'1 gli passa nel momento in cui si stacca dal difensore.
+
+## Ricevere
+
+**Il bersaglio**: si mostrano le mani dalla parte lontana dal difensore, per dire al compagno dove passare.
+
+**Andare incontro alla palla**: si fa un passo verso il pallone e lo si blocca con due mani. Aspettare la palla da fermi permette al difensore di intercettarla.
+
+**Pronti a giocare**: appena ricevuto, ci si gira fronte a canestro, in posizione di **triplice minaccia**: pronti a tirare, palleggiare o passare.
+
+Parole da usare con i ragazzi: **mani a bersaglio**; **vai incontro alla palla**; **prendi e guarda il canestro**.
+</pagina>
+<pagina nome="leggere-la-difesa" madre="passaggio" titolo="Leggere la difesa">
+Prima di passare si guarda il difensore del compagno.
+
+Se è **tra la palla e il compagno**, il passaggio diretto è a rischio: meglio un battuto a terra, un passaggio sopra la testa o una finta. Se il difensore è **staccato**, il passaggio dal petto è il più veloce.
+
+## Quando il difensore anticipa: il taglio dietro
+
+Se il difensore si mette tra la palla e il compagno per impedirgli di ricevere, il compagno taglia **dietro di lui**, verso il canestro, e riceve un **battuto a terra**.
+
+[[immagine:21_taglio_dietro.png|Fase 1]]
+[[immagine:21_taglio_dietro_2.png|Fase 2]]
+Spiegazione: il D2 anticipa il 2 sulla linea di passaggio; il 2 taglia dietro di lui verso il canestro, l'1 lo serve con un battuto a terra e il 2 tira da sotto.
+
+## La finta di passaggio
+
+La finta sposta il difensore: si finge di passare da una parte per aprire lo spazio dall'altra. Deve essere credibile, con la palla e lo sguardo, ma veloce.
+
+## Passare o palleggiare
+
+Un passaggio è più veloce di un palleggio. Se un compagno è libero più avanti, la palla va passata, non portata. Ogni secondo in più dà tempo alla difesa di sistemarsi. Vedi anche [[ribaltare-la-palla|ribaltare la palla]].
+</pagina>
+<pagina nome="dai-e-vai" madre="passaggio" titolo="Il dai e vai">
+La prima cosa da fare dopo un passaggio è muoversi. Il dai e vai è il gioco a due più semplice: **passo e taglio** verso il canestro per ricevere di nuovo.
+
+[[immagine:11_dai_e_vai.png|Fase 1]]
+[[immagine:11_dai_e_vai_2.png|Fase 2]]
+Spiegazione: l'1 passa al 2 in ala e taglia subito verso il canestro, davanti al D1 che si è girato a guardare la palla; il 2 gli ripassa la palla e l'1 tira da sotto.
+
+Il momento giusto per tagliare è quando il difensore **gira la testa** per seguire la palla. Il taglio va fatto **davanti al difensore**, tra lui e la palla, per poter ricevere. Se il difensore resta davanti, si taglia dietro (vedi [[leggere-la-difesa|leggere la difesa]]).
+</pagina>
+<pagina nome="ribaltare-la-palla" madre="passaggio" titolo="Ribaltare la palla">
+Passare da un lato all'altro del campo costringe tutta la difesa a spostarsi. Spesso il difensore che deve correre verso il nuovo lato arriva in ritardo e lascia un tiro o una penetrazione.
+
+[[immagine:12_ribaltamento.png|Fase 1]]
+[[immagine:12_ribaltamento_2.png|Fase 2]]
+Spiegazione: il 2 passa all'1 in punta, il D1 esce sull'1; l'1 passa subito al 3 sull'altro lato. Il D3, che era in aiuto, deve uscire sul 3; il D2 si stacca verso l'area.
+
+Più la palla gira veloce, meno tempo ha la difesa per sistemarsi: ogni passaggio va fatto **appena ricevuto**, se il compagno è libero.
+</pagina>
+<pagina nome="insegnare-il-passaggio" madre="passaggio" titolo="Insegnare il passaggio">
+Gli esercizi vanno dal più semplice al più difficile: prima la tecnica da fermi, poi in movimento, poi con il difensore e infine dentro il gioco.
+
+## 1. A coppie da fermi
+
+[[immagine:13_coppie_da_fermi.png||A coppie, uno di fronte all'altro a 3-4 metri. L'allenatore chiama il tipo di passaggio.|420px]]
+
+Dal petto, battuto a terra, sopra la testa, a una mano. L'allenatore controlla **passo**, **pollici giù** e **bersaglio**. Quando la tecnica è buona si allarga la distanza.
+
+## 2. A coppie in corsa
+
+[[immagine:14_coppie_in_corsa.png|Fase 1]]
+[[immagine:14_coppie_in_corsa_2.png|Fase 2]]
+[[immagine:14_coppie_in_corsa_3.png|Fase 3]]
+Spiegazione: l'1 e il 2 corrono paralleli verso il canestro passandosi la palla senza palleggiare; ogni passaggio va davanti al compagno, dove arriverà. Alla fine il 2 riceve e tira in corsa.
+
+La palla va passata **davanti al compagno che corre**, non dove si trova adesso.
+
+## 3. Due contro uno in mezzo
+
+[[immagine:15_due_contro_uno.png||L'1 e il 2 si passano la palla, il D1 in mezzo prova a toccarla: l'1 passa con un battuto a terra lontano dalle sue braccia.|420px]]
+
+Il difensore in mezzo obbliga a **scegliere il passaggio giusto**: battuto a terra se ha le braccia alte, sopra la testa se le ha basse, una finta e un passo di lato se chiude davanti. Chi perde la palla va in mezzo.
+
+## 4. Passa e segui
+
+[[immagine:16_passa_e_segui.png|Fase 1]]
+[[immagine:16_passa_e_segui_2.png|Fase 2]]
+Spiegazione: quattro gruppi agli angoli di un quadrato segnato dai coni. L'1 passa al 2 e corre in fondo alla fila del 2; il 5 prende il suo posto. Il 2 passa al 3 e segue il passaggio, e così via.
+
+Allena passaggio e ricezione in movimento: **chi passa segue la palla**, chi riceve va incontro alla palla. Si cambia verso e tipo di passaggio ogni giro; con due palloni diventa più difficile.
+
+## 5. Dai e vai
+
+2 contro 0, poi 2 contro 1 e 2 contro 2: passaggio, taglio davanti al difensore, ricezione e tiro. Il diagramma è in [[dai-e-vai|il dai e vai]].
+
+## 6. Ribaltamento
+
+3 contro 3 a metà campo con la regola che si può tirare solo dopo aver cambiato lato con la palla almeno una volta. Vedi [[ribaltare-la-palla|ribaltare la palla]].
+
+## 7. Gioco dei passaggi
+
+3 contro 3 o 4 contro 4 a metà campo **senza palleggio**: si segna solo passando. Obbliga a smarcarsi (vedi [[ricevere-la-palla|ricevere la palla]]) e a passare dopo una finta.
+
+## Errori comuni da correggere
+
+Guardare fisso il compagno prima di passare: il difensore capisce dove va la palla.
+Passaggi lenti e a parabola: il difensore ha il tempo di arrivare.
+Passare da fermi, senza il passo verso il compagno.
+Battuto a terra che rimbalza troppo vicino a chi passa: arriva alto e lento.
+Passare a un compagno marcato invece che a uno libero.
+Portare la palla dietro la testa nel passaggio sopra la testa.
+Dopo il passaggio restare fermi a guardare.
+Ricevere da fermi, senza andare incontro alla palla.
+
+Parole da usare con i ragazzi: **passo e passa**; **pollici giù**; **mani a bersaglio**; **vai incontro alla palla**; **passa e muoviti**.
+
+Fonti: Breakthrough Basketball (Passing Fundamentals); Coach's Clipboard (Passing). Illustrazioni della tecnica disegnate per questa Wiki.
+</pagina>
 
 <pagina nome="come-si-scrive" capitolo="Per iniziare" titolo="Come si scrive la wiki">
 Questa è una pagina di esempio: sostituiscila con le tue.
@@ -683,17 +880,23 @@ Vedi anche [[passaggio]] e [[come-si-scrive]].
 </pagina>
 
 <pagina nome="passaggio" madre="fondamentali-offensivi" titolo="Il passaggio">
-Scrivi qui la spiegazione del passaggio.
+[[immagine:12_ribaltamento_2.png||Esempio: l'1 ha appena ricevuto in punta e passa subito al 3 sull'altro lato. Il D3, che era in aiuto vicino all'area, deve correre fuori sul 3; il D2 si stacca verso il centro.|420px]]
 
-Collegato a [[tiro]].
+Il passaggio è il modo più veloce per muovere la palla: la palla corre più di qualsiasi giocatore. Una squadra che passa bene costringe la difesa a muoversi di continuo, e una difesa che si muove prima o poi lascia un buco.
+
+Un buon passaggio arriva al compagno **nel punto giusto**, **al momento giusto** e **in modo che possa subito giocare**: tirare, palleggiare o passare.
+
+Passare bene non è solo tecnica: bisogna vedere il campo, capire dove sono i difensori e scegliere il passaggio giusto. Per questo il passaggio si insegna insieme alla ricezione e al movimento senza palla.
+
+La tecnica di base è in [[come-si-passa|come si passa]]; i diversi modi di passare sono in [[tipi-di-passaggio|i tipi di passaggio]]. Per chi riceve vedi [[ricevere-la-palla|ricevere la palla]]; per scegliere quando e dove passare vedi [[leggere-la-difesa|leggere la difesa]]. Due giochi semplici che nascono dal passaggio sono il [[dai-e-vai]] e il [[ribaltare-la-palla|ribaltamento]]. Per l'allenamento, con gli esercizi disegnati, vedi [[insegnare-il-passaggio]].
 </pagina>
 
 <pagina nome="blocchi" capitolo="Gioco d'attacco" titolo="I blocchi">
 [[immagine:01_blocchi_generici.png||Esempio: a destra, blocco sulla palla: il 5 blocca il difensore D1 e l'1 parte in palleggio verso l'ala destra sfiorando il blocco. A sinistra, blocco lontano dalla palla: il 4 blocca il D2 e il 2 taglia dentro l'area; riceve il passaggio dell'1 e tira.]]
 
-Il blocco è un'azione con cui un attaccante (il bloccante) si mette fermo sulla strada del difensore di un compagno, per liberarlo. Chi sfrutta il blocco è l'utilizzatore.
+Il **blocco** è un'azione con cui un attaccante (il **bloccante**) si mette fermo sulla strada del difensore di un compagno, per liberarlo. Chi sfrutta il blocco è l'**utilizzatore**.
 
-Il blocco serve a creare un vantaggio: un tiro libero da marcatura, una penetrazione, un passaggio a un compagno smarcato o un cambio difensivo favorevole (per esempio un lungo che deve marcare un piccolo).
+Il blocco serve a creare un **vantaggio**: un tiro libero da marcatura, una penetrazione, un passaggio a un compagno smarcato o un cambio difensivo favorevole (per esempio un lungo che deve marcare un piccolo).
 
 Ogni blocco ha tre protagonisti: il bloccante, l'utilizzatore e il difensore dell'utilizzatore. A questi si aggiunge quasi sempre il difensore del bloccante, che deve decidere come aiutare.
 
@@ -703,24 +906,45 @@ Per giocarli bene servono due abilità diverse: [[portare-un-blocco|come si port
 </pagina>
 
 <pagina nome="portare-un-blocco" madre="blocchi" titolo="Come si porta un blocco">
-Il bloccante deve essere fermo nel momento del contatto. Il blocco è regolare se il bloccante è fermo, con i piedi a terra e dentro il proprio cilindro (lo spazio verticale occupato dal suo corpo), e se rispetta le distanze previste dal regolamento.
+Il bloccante deve essere **fermo nel momento del contatto**. Il blocco è regolare se il bloccante è fermo, con i piedi a terra e dentro il proprio **cilindro** (lo spazio verticale occupato dal suo corpo), e se rispetta le distanze previste dal regolamento.
 
 [[immagine:02a_portare_blocco_palla.png|Blocco sul giocatore con la palla|Il 5 sale dal fondo e si piazza fermo sul D1 in ala destra; l'1 passa spalla a spalla con il bloccante, va in palleggio verso il canestro e tira.]]
 [[immagine:02b_portare_blocco_senza_palla.png|Blocco su un giocatore senza palla|Il 4 scende dalla punta e blocca il D3; il 3 taglia dall'ala sinistra verso la lunetta, riceve il passaggio dell'1 e tira.]]
 
-Le distanze, secondo il regolamento FIBA: se il difensore è fermo e vede il bloccante, il blocco può essere portato vicinissimo, senza contatto. Se il difensore è fermo ma il bloccante arriva da dietro o di lato, fuori dal suo campo visivo, bisogna lasciare un passo normale. Se il difensore è in movimento, la distanza dipende dalla sua velocità: da uno a due passi normali.
+## La posizione
 
-La posizione: piedi divaricati circa alla larghezza delle spalle, ginocchia piegate, peso sugli avampiedi. Le braccia restano vicine al corpo, per esempio incrociate davanti al petto. Allargare braccia o gambe per "trattenere" il difensore è fallo (senza "abbracciarlo" o trattenerlo realmente con le mani).
+[[immagine:32_posizione_bloccante.png||Due modi di tenere le braccia: incrociate davanti al petto o in guardia da pugile. In tutti e due i casi piedi alla larghezza delle spalle e ginocchia piegate.|800px]]
 
-L'angolo: il blocco va portato sul corpo del difensore, con il petto rivolto verso il punto in cui l'utilizzatore vuole andare. Un buon riferimento è mettere il proprio fianco sul fianco del difensore dalla parte dove l'utilizzatore passerà.
+**Piedi** divaricati circa alla larghezza delle spalle, **ginocchia piegate**, peso sugli avampiedi. Le **braccia** restano vicine al corpo, per esempio incrociate davanti al petto. Allargare braccia o gambe per "trattenere" il difensore è fallo (senza "abbracciarlo" o trattenerlo realmente con le mani).
 
-Dopo il blocco il bloccante non ha finito: deve rendersi pericoloso. Può tagliare verso il canestro, aprirsi per un tiro o andare incontro alla palla. Il momento migliore per muoversi è quando il difensore si è impegnato sull'utilizzatore. Vedi [[blocco-sulla-palla]].
+## Le distanze
+
+[[immagine:33_distanze_blocco.png||Le tre distanze del regolamento FIBA: dipendono da cosa vede il difensore e da quanto corre.|900px]]
+
+Secondo il regolamento FIBA: se il difensore è **fermo e vede** il bloccante, il blocco può essere portato vicinissimo, senza contatto. Se il difensore è **fermo ma il bloccante arriva da dietro** o di lato, fuori dal suo campo visivo, bisogna lasciare **un passo normale**. Se il difensore è **in movimento**, la distanza dipende dalla sua velocità: **da uno a due passi** normali.
+
+## L'angolo
+
+Il blocco va portato **sul corpo del difensore**, con il **petto verso il difensore** e la **schiena (il sedere) rivolta verso il punto in cui l'utilizzatore vuole andare**. Un buon riferimento è mettere il proprio fianco sul fianco del difensore dalla parte dove l'utilizzatore passerà. I dettagli sono in [[blocco-nel-dettaglio|Il blocco nel dettaglio]].
+
+[[immagine:10_blocco_verticale.png|Fase 1]]
+[[immagine:10_blocco_verticale_2.png|Fase 2]]
+Spiegazione: il 4 scende e blocca il D3 con il petto verso il difensore e la schiena verso l'ala; il 3 esce dal blocco spalla a spalla verso l'ala e riceve il passaggio dell'1.
+
+## Dopo il blocco
+
+Il bloccante non ha finito: deve **rendersi pericoloso**. Può tagliare verso il canestro, aprirsi per un tiro o andare incontro alla palla. Il momento migliore per muoversi è quando il difensore si è impegnato sull'utilizzatore. Vedi [[blocco-sulla-palla]].
 
 [[immagine:03_pick_and_roll_completo.png|Fase 1]]
 [[immagine:03_pick_and_roll_completo_2.png|Fase 2]]
 Spiegazione: il 5 blocca il D1; l'1 sfrutta il blocco in palleggio verso destra; il 5 fa il giro dorsale e taglia verso il canestro, riceve il passaggio dell'1 e tira.
 
-Errori comuni: bloccare in movimento (fallo in attacco); bloccare il vuoto, cioè lontano dal difensore; uscire dal blocco troppo presto; dimenticarsi di rendersi pericolosi dopo.
+## Errori comuni
+
+**Bloccare in movimento** (fallo in attacco).
+**Bloccare il vuoto**, cioè lontano dal difensore.
+**Uscire dal blocco troppo presto.**
+**Dimenticarsi di rendersi pericolosi** dopo il blocco.
 </pagina>
 
 <pagina nome="blocco-nel-dettaglio" madre="portare-un-blocco" titolo="Il blocco nel dettaglio">
@@ -728,87 +952,126 @@ Questa pagina entra nei dettagli tecnici del bloccante: come mettere piedi e cor
 
 ## Piedi e corpo
 
-Arrivare di corsa, poi fermarsi: il bloccante arriva sul blocco di corsa, per anticipare il difensore, e si ferma del tutto prima del contatto. Il modo più sicuro per essere fermi è l'arresto a un tempo, a piedi pari; va bene anche l'arresto a due tempi, purché al momento del contatto i piedi siano fermi. In sintesi: scatta, piazzati, stacca.
+**Arrivare di corsa, poi fermarsi**: il bloccante arriva sul blocco di corsa, per anticipare il difensore, e si ferma del tutto prima del contatto. Il modo più sicuro per essere fermi è l'**arresto a un tempo**, a piedi pari; va bene anche l'arresto a due tempi, purché al momento del contatto i piedi siano fermi. In sintesi: **scatta, piazzati, stacca**.
 
-La base: piedi alla larghezza delle spalle o poco più, ben piantati; ginocchia piegate, busto leggermente in avanti, sedere basso, peso sugli avampiedi. Una base troppo larga è un errore: un piede o un ginocchio che sporge e aggancia il difensore è fallo. Il regolamento non fissa una misura: dice solo che la distanza tra i piedi dipende dall'altezza del giocatore.
+**La base**: piedi alla larghezza delle spalle o poco più, ben piantati; ginocchia piegate, busto leggermente in avanti, sedere basso, peso sugli avampiedi. Una base troppo larga è un errore: un piede o un ginocchio che sporge e aggancia il difensore è fallo. Il regolamento non fissa una misura: dice solo che la distanza tra i piedi dipende dall'altezza del giocatore.
 
-Le braccia: stanno raccolte davanti al corpo, per proteggersi e per far vedere all'arbitro che non si spinge né si trattiene. Per i ragazzi la soluzione più semplice è incrociarle davanti al petto. Con i più grandi alcuni allenatori preferiscono la guardia da pugile: mani all'altezza del mento e avambracci un po' staccati dal corpo, per assorbire l'urto sugli avambracci e avere le mani già pronte a ricevere dopo il blocco. Le braccia possono stare davanti al busto ma non oltre la linea dei piedi.
+**Le braccia**: stanno raccolte davanti al corpo, per proteggersi e per far vedere all'arbitro che non si spinge né si trattiene. Per i ragazzi la soluzione più semplice è incrociarle davanti al petto. Con i più grandi alcuni allenatori preferiscono la **guardia da pugile**: mani all'altezza del mento e avambracci un po' staccati dal corpo, per assorbire l'urto sugli avambracci e avere le mani già pronte a ricevere dopo il blocco. Le braccia possono stare davanti al busto ma non oltre la linea dei piedi.
 
-Il contatto: il bloccante resta basso e fermo e assorbe l'urto con avambracci e busto, senza andare incontro al difensore. Dopo essersi piazzato non deve più muovere i piedi, allungare il ginocchio, allargare gambe o gomiti, girarsi verso il difensore o seguirlo: sono tutti blocchi irregolari.
+[[immagine:32_posizione_bloccante.png||Braccia incrociate per i ragazzi, guardia da pugile per i più grandi.|800px]]
 
-Parole da usare con i ragazzi: corri, fermati, statua; piedi incollati; braccia a scudo; sedere basso.
+**Il contatto**: il bloccante resta basso e fermo e assorbe l'urto con avambracci e busto, senza andare incontro al difensore. Dopo essersi piazzato non deve più muovere i piedi, allungare il ginocchio, allargare gambe o gomiti, girarsi verso il difensore o seguirlo: sono tutti blocchi irregolari.
+
+Parole da usare con i ragazzi: **corri, fermati, statua**; **piedi incollati**; **braccia a scudo**; **sedere basso**.
 
 ## Dove portare il blocco sul difensore
 
-Sul corpo, non vicino: il blocco va portato sul corpo del difensore. Se si blocca largo, il difensore scivola via. Il bersaglio più usato è l'anca del difensore.
+**Sul corpo, non vicino**: il blocco va portato sul corpo del difensore. Se si blocca largo, il difensore scivola via. Il bersaglio più usato è l'**anca del difensore**.
 
 Nel blocco sulla palla il bloccante si mette sul fianco del difensore, dalla parte in cui l'utilizzatore vuole passare. Molti allenatori mirano all'anca più vicina al canestro, così il difensore fa fatica a passare sotto.
 
 Non tutti gli allenatori insegnano allo stesso modo: c'è chi fa mettere il bloccante di fronte al difensore, all'altezza del petto, e chi, nel blocco sulla palla, preferisce bloccare un punto del campo invece della persona, per scegliere l'angolo senza dipendere da dove si trova il difensore.
 
-La distanza dipende da cosa vede il difensore. Se è fermo e vede il bloccante, ci si può mettere vicinissimi, senza contatto. Se è fermo ma non vede il bloccante (succede nel blocco cieco), bisogna lasciargli un passo normale. Se è in movimento, da uno a due passi, in base alla sua velocità.
+[[immagine:33_distanze_blocco.png||Le distanze dal difensore secondo il regolamento.|900px]]
 
-Quanto tenere il blocco: finché l'utilizzatore non è passato, cioè finché la sua spalla non ha superato l'anca del bloccante. Contro una difesa che aspetta (contenimento basso, forzare verso il fondo) conviene tenere un attimo in più; contro una difesa aggressiva basta toccare e partire subito.
+**La distanza** dipende da cosa vede il difensore. Se è fermo e vede il bloccante, ci si può mettere vicinissimi, senza contatto. Se è fermo ma non vede il bloccante (succede nel blocco cieco), bisogna lasciargli un passo normale. Se è in movimento, da uno a due passi, in base alla sua velocità.
 
-Il segnale: il bloccante avvisa il compagno con la voce e con un gesto, per esempio il pugno alzato, così l'utilizzatore sa dove sarà il blocco.
+**Quanto tenere il blocco**: finché l'utilizzatore non è passato, cioè finché la sua spalla non ha superato l'anca del bloccante. Contro una difesa che aspetta (contenimento basso, forzare verso il fondo) conviene tenere un attimo in più; contro una difesa aggressiva basta toccare e partire subito.
 
-Il lavoro è in due: l'utilizzatore aspetta che il bloccante sia fermo, porta il proprio difensore lontano dal blocco con un passo o una finta e poi passa spalla a spalla. Vedi [[usare-un-blocco]].
+**Il segnale**: il bloccante avvisa il compagno con la voce e con un gesto, per esempio il pugno alzato, così l'utilizzatore sa dove sarà il blocco.
+
+**Il lavoro è in due**: l'utilizzatore aspetta che il bloccante sia fermo, porta il proprio difensore lontano dal blocco con un passo o una finta e poi passa spalla a spalla. Vedi [[usare-un-blocco]].
 
 ## L'angolo del blocco
 
-La regola generale: il sedere del bloccante guarda verso il punto in cui deve andare il compagno. Se l'angolo è sbagliato, il difensore gira attorno al blocco.
+La regola generale: **il sedere del bloccante guarda verso il punto in cui deve andare il compagno**. Se l'angolo è sbagliato, il difensore gira attorno al blocco. Nei diagrammi la mezzaluna colorata è la schiena del giocatore.
 
-Blocco verticale (in discesa): schiena verso la palla. Con le spalle parallele alla linea di fondo il difensore passa sotto; con le spalle troppo aperte verso la linea laterale passa sopra.
+**Blocco verticale (in discesa)**: schiena verso la palla. Con le spalle parallele alla linea di fondo il difensore passa sotto; con le spalle troppo aperte verso la linea laterale passa sopra.
 
-Blocco cieco: schiena verso il canestro, quasi dritti dietro il difensore, appena angolati perché il difensore di solito arretra in diagonale. Ricordare il passo di distanza: il difensore non vede il blocco.
+[[immagine:10_blocco_verticale.png|Fase 1]]
+[[immagine:10_blocco_verticale_2.png|Fase 2]]
+Spiegazione: blocco verticale. Il 4 scende e si ferma sul D3 con la schiena verso l'ala; il 3 esce verso l'ala e riceve.
 
-Blocco orizzontale: il bloccante attraversa l'area e blocca il difensore sul fianco, con la schiena verso il punto in cui il compagno vuole ricevere.
+**Blocco cieco**: schiena verso il canestro, quasi dritti dietro il difensore, appena angolati perché il difensore di solito arretra in diagonale. Ricordare il passo di distanza: il difensore non vede il blocco.
 
-Blocco in allontanamento (flare): schiena verso la linea laterale, dove il compagno si apre per il tiro.
+[[immagine:28_angolo_cieco.png|Fase 1]]
+[[immagine:28_angolo_cieco_2.png|Fase 2]]
+Spiegazione: blocco cieco. Il 4 sale dalla lunetta e si ferma alle spalle del D2, con la schiena verso il canestro; il 2 taglia verso il canestro passandogli accanto.
 
-Blocco sulla palla: la schiena guarda dove il palleggiatore vuole andare con il primo palleggio. Un buon punto di partenza è un angolo di circa 45 gradi, con la schiena verso l'angolo del campo: così per il difensore è difficile sia passare sopra sia passare sotto.
+**Blocco orizzontale**: il bloccante attraversa l'area e blocca il difensore sul fianco, con la schiena verso il punto in cui il compagno vuole ricevere.
 
-Girare all'ultimo momento: il bloccante prende l'angolo appena prima del contatto, così il difensore non può capire in anticipo da che parte arriverà il blocco.
+[[immagine:29_angolo_orizzontale.png|Fase 1]]
+[[immagine:29_angolo_orizzontale_2.png|Fase 2]]
+Spiegazione: blocco orizzontale. Il 4 attraversa l'area e blocca il D5 con la schiena verso il lato della palla; il 5 passa sopra il blocco verso la palla.
 
-Adattarsi alla difesa: se il difensore impedisce di usare il blocco (forzare verso il fondo), il bloccante può girarsi e bloccare dall'altra parte prima che il blocco venga usato, oppure rifare il blocco dopo, per far cambiare direzione al palleggiatore. Se il difensore passa sotto, si rifà il blocco dall'altro lato, così deve passare sopra. Se la difesa cambia o esce forte, il bloccante può tagliare verso il canestro prima ancora del contatto (slip).
+**Blocco in allontanamento (flare)**: schiena verso la linea laterale, dove il compagno si apre per il tiro.
 
-Parole da usare con i ragazzi: sedere dove va il compagno; schiena alla palla (blocco verticale); sedere al canestro (blocco cieco); gira all'ultimo.
+**Blocco sulla palla**: la schiena guarda dove il palleggiatore vuole andare con il primo palleggio. Un buon punto di partenza è un angolo di circa 45 gradi, con la schiena verso l'angolo del campo: così per il difensore è difficile sia passare sopra sia passare sotto.
+
+**Girare all'ultimo momento**: il bloccante prende l'angolo appena prima del contatto, così il difensore non può capire in anticipo da che parte arriverà il blocco.
+
+**Adattarsi alla difesa**: se il difensore impedisce di usare il blocco (forzare verso il fondo), il bloccante può girarsi e bloccare dall'altra parte prima che il blocco venga usato, oppure rifare il blocco dopo, per far cambiare direzione al palleggiatore. Se il difensore passa sotto, si rifà il blocco dall'altro lato, così deve passare sopra. Se la difesa cambia o esce forte, il bloccante può tagliare verso il canestro prima ancora del contatto (**slip**).
+
+Parole da usare con i ragazzi: **sedere dove va il compagno**; **schiena alla palla** (blocco verticale); **sedere al canestro** (blocco cieco); **gira all'ultimo**.
 
 ## Cosa dice il regolamento
 
-Secondo il regolamento FIBA (articolo 33) il blocco è regolare se, al momento del contatto, il bloccante è fermo, dentro il proprio cilindro, con entrambi i piedi a terra. È irregolare se il bloccante si muove al momento del contatto, se blocca fuori dal campo visivo di un difensore fermo senza lasciargli un passo normale, o se non lascia a un difensore in movimento lo spazio per fermarsi o cambiare direzione (da uno a due passi). Chi subisce un blocco regolare è responsabile del contatto.
+Secondo il regolamento FIBA (**articolo 33**) il blocco è regolare se, al momento del contatto, il bloccante è **fermo, dentro il proprio cilindro, con entrambi i piedi a terra**. È irregolare se il bloccante si muove al momento del contatto, se blocca fuori dal campo visivo di un difensore fermo senza lasciargli un passo normale, o se non lascia a un difensore in movimento lo spazio per fermarsi o cambiare direzione (da uno a due passi). Chi subisce un blocco regolare è responsabile del contatto.
 
-Il cilindro è lo spazio occupato dal giocatore: davanti arriva al palmo delle mani, dietro ai glutei, ai lati al bordo esterno di braccia e gambe.
+Il **cilindro** è lo spazio occupato dal giocatore: davanti arriva al palmo delle mani, dietro ai glutei, ai lati al bordo esterno di braccia e gambe.
 
 ## Esercizi per insegnarlo
 
-Statua (senza difesa): il bloccante scatta verso un cono, si ferma a piedi pari e prende la posizione con le braccia a scudo. L'allenatore spinge piano spalle e fianchi: se i piedi si muovono, si ripete.
+**Statua** (senza difesa): il bloccante scatta verso un cono, si ferma a piedi pari e prende la posizione con le braccia a scudo. L'allenatore spinge piano spalle e fianchi: se i piedi si muovono, si ripete.
 
-Corri, fermati, conta (2 contro 1, difensore fermo): il bloccante arriva di corsa, si ferma alla distanza giusta e tiene la posizione; il compagno parte solo quando il bloccante è fermo e passa spalla a spalla. Si alternano blocchi visti e non visti dal difensore, per imparare la regola del passo.
+**Corri, fermati, conta** (2 contro 1, difensore fermo): il bloccante arriva di corsa, si ferma alla distanza giusta e tiene la posizione; il compagno parte solo quando il bloccante è fermo e passa spalla a spalla. Si alternano blocchi visti e non visti dal difensore, per imparare la regola del passo.
 
-Freccia sul sedere: un cono indica dove deve andare il compagno e il bloccante deve girare il sedere verso il cono. Tre varianti: blocco verticale, blocco cieco, flare.
+**Freccia sul sedere**: un cono indica dove deve andare il compagno e il bloccante deve girare il sedere verso il cono. Tre varianti: blocco verticale, blocco cieco, flare.
 
-2 contro 2 sul blocco verticale: il compagno prepara il difensore con un passo verso il canestro e poi sceglie l'uscita guardando il difensore (ricciolo, apertura, taglio dietro); il bloccante può tagliare dentro.
+**2 contro 2 sul blocco verticale**: il compagno prepara il difensore con un passo verso il canestro e poi sceglie l'uscita guardando il difensore (ricciolo, apertura, taglio dietro); il bloccante può tagliare dentro.
 
-2 contro 2 sul blocco sulla palla, con il difensore che forza verso il fondo: il bloccante deve girare il blocco dall'altra parte o rifarlo, scegliendo l'angolo all'ultimo momento.
+**2 contro 2 sul blocco sulla palla**, con il difensore che forza verso il fondo: il bloccante deve girare il blocco dall'altra parte o rifarlo, scegliendo l'angolo all'ultimo momento.
 
 Fonti: regolamento FIBA (art. 33, testo italiano FIP); manuale allenatori FIBA; Coach's Clipboard; Better Basketball; Canada Basketball; altri allenatori (Breakthrough Basketball, Hooper University).
 </pagina>
 
 <pagina nome="usare-un-blocco" madre="blocchi" titolo="Come si usa un blocco">
-L'utilizzatore ha la responsabilità di rendere efficace il blocco. Il principio di base è: prima preparare, poi aspettare, poi passare vicino.
+L'utilizzatore ha la responsabilità di rendere efficace il blocco. Il principio di base è: **prima preparare, poi aspettare, poi passare vicino**.
 
-Preparare: prima di usare il blocco, portare il proprio difensore nella direzione opposta con una finta o qualche passo. Così il difensore si stacca dal punto in cui c'è il blocco e lo trova sulla sua strada.
+## Preparare, aspettare, passare vicino
 
-Aspettare: non partire finché il bloccante non è fermo e piazzato. Partire troppo presto rovina il blocco e spesso provoca un fallo del bloccante.
+**Preparare**: prima di usare il blocco, portare il proprio difensore nella direzione opposta con una finta o qualche passo. Così il difensore si stacca dal punto in cui c'è il blocco e lo trova sulla sua strada.
 
-Passare vicino: l'utilizzatore passa spalla a spalla con il bloccante, senza lasciare spazio in cui il difensore possa infilarsi.
+**Aspettare**: non partire finché il bloccante non è fermo e piazzato. Partire troppo presto rovina il blocco e spesso provoca un fallo del bloccante.
 
-Leggere la difesa: non esiste un solo modo giusto di uscire da un blocco. Se il difensore segue da dietro, si esce a ricciolo stretto verso il canestro. Se il difensore passa sotto il blocco, ci si ferma e si tira o ci si apre fuori. Se il difensore anticipa la direzione, si cambia strada e si taglia dietro (backdoor). Se il difensore si stacca molto, ci si allontana dal blocco (flare) per un tiro.
+**Passare vicino**: l'utilizzatore passa **spalla a spalla** con il bloccante, senza lasciare spazio in cui il difensore possa infilarsi.
 
-Con la palla: nel [[blocco-sulla-palla]] chi palleggia attacca in modo da obbligare il difensore a prendere una decisione, tenendo la testa alta per vedere il bloccante e gli aiuti.
+## Leggere la difesa
 
-Errori comuni: non preparare il blocco; partire prima che il compagno sia fermo; passare largo; scegliere sempre la stessa uscita senza guardare il difensore.
+Non esiste un solo modo giusto di uscire da un blocco: si guarda il difensore e si sceglie.
+
+**Il difensore segue da dietro**: si esce a **ricciolo** stretto verso il canestro.
+
+[[immagine:30_usare_ricciolo.png||Ricciolo: il D3 insegue il 3 da dietro; il 3 gira stretto attorno al 4 e taglia verso il canestro.|420px]]
+
+**Il difensore passa sotto il blocco**: ci si ferma e si tira, oppure ci si **apre fuori**.
+
+[[immagine:31_usare_uscita_fuori.png||Uscita fuori: il D3 passa sotto il blocco, dalla parte del canestro; il 3 si apre verso l'ala, libero per ricevere e tirare.|420px]]
+
+**Il difensore anticipa la direzione**: si cambia strada e si **taglia dietro** (backdoor). Vedi anche [[leggere-la-difesa|il taglio dietro nel passaggio]].
+
+**Il difensore si stacca molto**: ci si allontana dal blocco (**flare**) per un tiro.
+
+## Con la palla
+
+Nel [[blocco-sulla-palla]] chi palleggia attacca in modo da obbligare il difensore a prendere una decisione, tenendo la **testa alta** per vedere il bloccante e gli aiuti.
+
+## Errori comuni
+
+**Non preparare** il blocco.
+**Partire prima** che il compagno sia fermo.
+**Passare largo.**
+Scegliere **sempre la stessa uscita** senza guardare il difensore.
 </pagina>
 
 <pagina nome="blocco-sulla-palla" madre="blocchi" titolo="Il blocco sulla palla">
@@ -816,17 +1079,29 @@ Errori comuni: non preparare il blocco; partire prima che il compagno sia fermo;
 [[immagine:04_pick_and_pop_2.png|Fase 2]]
 Spiegazione: pick and pop. Fase 1: il 4 blocca il D1 in punta e l'1 usa il blocco in palleggio verso l'ala destra. Fase 2: il D4 esce sull'1, il 4 invece di tagliare si apre all'indietro, in punta, e riceve il passaggio dell'1.
 
-È il blocco portato al giocatore con la palla, chiamato anche pick and roll. È una delle situazioni più usate nel basket di oggi, a tutti i livelli.
+È il blocco portato al giocatore con la palla, chiamato anche **pick and roll**. È una delle situazioni più usate nel basket di oggi, a tutti i livelli.
 
-Pick and roll (blocca e taglia): dopo il blocco il bloccante gira verso il canestro, aprendosi per ricevere il passaggio. Il giro avviene di solito ruotando sul piede più vicino al canestro, mantenendo il difensore dietro la schiena.
+## Cosa fa il bloccante dopo il blocco
 
-Pick and pop (blocca e apri): dopo il blocco il bloccante si apre verso l'esterno, per un tiro o per far circolare la palla. Funziona bene con un bloccante che sa tirare.
+**Pick and roll (blocca e taglia)**: dopo il blocco il bloccante gira verso il canestro, aprendosi per ricevere il passaggio. Il giro avviene di solito ruotando sul piede più vicino al canestro, mantenendo il difensore dietro la schiena.
 
-Short roll: il bloccante si ferma a metà strada, nella zona del tiro libero, per ricevere e decidere: tiro, passaggio o penetrazione.
+[[immagine:03_pick_and_roll_completo.png|Fase 1]]
+[[immagine:03_pick_and_roll_completo_2.png|Fase 2]]
+Spiegazione: pick and roll. Il 5 blocca il D1, l'1 va in palleggio verso destra, il 5 gira e taglia verso il canestro e riceve.
 
-Dove si porta: centrale (davanti al canestro, lontano dalle linee), laterale (su un lato del campo) oppure in transizione, appena superata la metà campo.
+**Pick and pop (blocca e apri)**: dopo il blocco il bloccante si apre verso l'esterno, per un tiro o per far circolare la palla. Funziona bene con un bloccante che sa tirare.
 
-Le scelte di chi ha la palla: usare il blocco e tirare, penetrare verso il canestro, passare al bloccante, passare al compagno lasciato libero dall'aiuto difensivo, oppure rifiutare il blocco e andare nella direzione opposta.
+**Short roll**: il bloccante si ferma a metà strada, nella zona del tiro libero, per ricevere e decidere: tiro, passaggio o penetrazione.
+
+**Slip**: il bloccante taglia verso il canestro prima ancora del contatto, quando la difesa cambia o esce forte.
+
+## Dove si porta
+
+**Centrale** (davanti al canestro, lontano dalle linee), **laterale** (su un lato del campo) oppure **in transizione**, appena superata la metà campo.
+
+## Le scelte di chi ha la palla
+
+Usare il blocco e **tirare**, **penetrare** verso il canestro, **passare al bloccante**, passare al **compagno lasciato libero** dall'aiuto difensivo, oppure **rifiutare il blocco** e andare nella direzione opposta.
 
 Vedi anche [[portare-un-blocco]], [[usare-un-blocco]] e [[difesa-sui-blocchi]].
 </pagina>
@@ -837,41 +1112,85 @@ Vedi anche [[portare-un-blocco]], [[usare-un-blocco]] e [[difesa-sui-blocchi]].
 
 È il blocco portato a un compagno che non ha la palla, per liberarlo e fargli ricevere in una posizione utile.
 
-Blocco verticale (o in discesa): il bloccante scende verso il canestro e blocca un compagno che risale verso l'esterno per ricevere, per esempio in ala o in punta.
+## I tipi di blocco
 
-Blocco cieco (backscreen): il bloccante blocca il difensore alle spalle, dalla parte del campo che il difensore non vede. L'utilizzatore taglia verso il canestro. Attenzione alla distanza: con un difensore fermo che non vede il blocco bisogna lasciare un passo normale.
+**Blocco verticale (o in discesa)**: il bloccante scende verso il canestro e blocca un compagno che risale verso l'esterno per ricevere, per esempio in ala o in punta.
 
-Blocco orizzontale (cross screen): il bloccante si muove in orizzontale, di solito vicino all'area, per liberare un compagno che passa da un lato all'altro.
+[[immagine:10_blocco_verticale.png|Fase 1]]
+[[immagine:10_blocco_verticale_2.png|Fase 2]]
+Spiegazione: il 4 scende e blocca il D3; il 3 esce verso l'ala e riceve il passaggio dell'1.
 
-Blocco in allontanamento (flare): il bloccante blocca il difensore dal lato della palla e l'utilizzatore si allontana dalla palla, verso l'esterno, per un tiro.
+**Blocco cieco (backscreen)**: il bloccante blocca il difensore alle spalle, dalla parte del campo che il difensore non vede. L'utilizzatore taglia verso il canestro. Attenzione alla distanza: con un difensore fermo che non vede il blocco bisogna lasciare **un passo normale**.
 
-Doppio blocco e blocchi in serie: due bloccanti uno accanto all'altro (doppio blocco) oppure uno dopo l'altro (blocchi in serie, staggered). Rendono più difficile la vita al difensore che deve inseguire.
+[[immagine:28_angolo_cieco.png|Fase 1]]
+[[immagine:28_angolo_cieco_2.png|Fase 2]]
+Spiegazione: il 4 sale dalla lunetta e blocca alle spalle il D2; il 2 taglia verso il canestro.
 
-Blocco sul bloccante: chi ha appena bloccato riceve a sua volta un blocco da un terzo compagno. È un modo efficace per liberare un giocatore che la difesa non si aspetta.
+**Blocco orizzontale (cross screen)**: il bloccante si muove in orizzontale, di solito vicino all'area, per liberare un compagno che passa da un lato all'altro.
+
+[[immagine:29_angolo_orizzontale.png|Fase 1]]
+[[immagine:29_angolo_orizzontale_2.png|Fase 2]]
+Spiegazione: il 4 attraversa l'area e blocca il D5; il 5 passa sopra il blocco verso il lato della palla.
+
+**Blocco in allontanamento (flare)**: il bloccante blocca il difensore dal lato della palla e l'utilizzatore si allontana dalla palla, verso l'esterno, per un tiro.
+
+**Doppio blocco e blocchi in serie**: due bloccanti uno accanto all'altro (doppio blocco) oppure uno dopo l'altro (blocchi in serie, staggered), come nel diagramma in alto. Rendono più difficile la vita al difensore che deve inseguire.
+
+**Blocco sul bloccante**: chi ha appena bloccato riceve a sua volta un blocco da un terzo compagno. È un modo efficace per liberare un giocatore che la difesa non si aspetta.
 
 Vedi anche [[usare-un-blocco]] per le letture dell'utilizzatore.
 </pagina>
 
 <pagina nome="difesa-sui-blocchi" madre="blocchi" titolo="La difesa sui blocchi">
-[[immagine:06_difesa_sopra_e_uscita.png||Passare sopra: il 5 blocca il D1 e l'1 parte in palleggio verso l'ala destra; il D1 scivola tra l'1 e il bloccante e continua a seguire l'1.]]
+La difesa sui blocchi funziona solo se i difensori **comunicano**. Il difensore del bloccante deve avvisare il compagno con voce chiara e in anticipo, per esempio gridando **blocco a destra** o **blocco a sinistra**.
 
-La difesa sui blocchi funziona solo se i difensori comunicano. Il difensore del bloccante deve avvisare il compagno con voce chiara e in anticipo, per esempio gridando blocco a destra o blocco a sinistra.
+Nei diagrammi qui sotto il blocco è sempre lo stesso: il 5 blocca il D1 e l'1 parte in palleggio verso destra. Cambia solo la risposta della difesa (linee a tratto e punto).
 
-Passare sopra: il difensore dell'utilizzatore segue l'attaccante passando tra lui e il bloccante. È la scelta più aggressiva, adatta contro chi tira bene.
+## Passare sopra
 
-Passare sotto: il difensore passa dietro il bloccante, cioè dalla parte del canestro. Concede spazio per il tiro ma protegge dalla penetrazione: adatto contro chi tira poco.
+Il difensore dell'utilizzatore segue l'attaccante passando **tra lui e il bloccante**. È la scelta più aggressiva, adatta contro chi tira bene.
 
-Cambio: i due difensori si scambiano gli attaccanti. È semplice ma può creare accoppiamenti sfavorevoli, per esempio un piccolo contro un lungo vicino al canestro.
+[[immagine:06_difesa_sopra_e_uscita.png||Passare sopra: il D1 scivola tra l'1 e il bloccante e continua a seguire l'1.|420px]]
 
-Uscita forte (show o hedge): il difensore del bloccante esce per un momento davanti a chi palleggia, per rallentarlo e dare tempo al compagno di rientrare, poi torna sul proprio uomo.
+## Passare sotto
 
-Contenimento basso (drop): il difensore del bloccante resta arretrato, vicino all'area, per proteggere il canestro e il taglio del bloccante, lasciando però spazio per il tiro dalla media distanza.
+Il difensore passa **dietro il bloccante**, cioè dalla parte del canestro. Concede spazio per il tiro ma protegge dalla penetrazione: adatto contro chi tira poco.
 
-Forzare verso il fondo (ice o blue): nel blocco laterale, il difensore impedisce a chi palleggia di usare il blocco e lo spinge verso la linea di fondo, dove il compagno lo aspetta.
+[[immagine:22_difesa_sotto.png||Passare sotto: il D1 passa dietro il 5, dalla parte del canestro, e ritrova l'1 dall'altra parte.|420px]]
 
-Raddoppio (trap): i due difensori vanno insieme sul giocatore con la palla. Toglie la palla dalle mani del giocatore pericoloso, ma lascia un attaccante libero: gli altri difensori devono ruotare.
+## Cambio
 
-Sui [[blocco-lontano-dalla-palla|blocchi lontano dalla palla]] valgono le stesse scelte (seguire, passare sotto, cambiare), con un'attenzione in più: il difensore del bloccante deve aiutare per un attimo sul taglio dell'utilizzatore.
+I due difensori **si scambiano gli attaccanti**. È semplice ma può creare accoppiamenti sfavorevoli, per esempio un piccolo contro un lungo vicino al canestro.
+
+[[immagine:23_difesa_cambio.png||Cambio: il D5 esce sull'1, il D1 prende il 5 che taglia verso il canestro.|420px]]
+
+## Uscita forte (show o hedge)
+
+Il difensore del bloccante esce per un momento **davanti a chi palleggia**, per rallentarlo e dare tempo al compagno di rientrare, poi torna sul proprio uomo.
+
+[[immagine:24_difesa_uscita_forte.png||Uscita forte: il D5 esce davanti all'1 per fermarlo, il D1 passa sopra il blocco e rientra; poi il D5 torna sul 5.|420px]]
+
+## Contenimento basso (drop)
+
+Il difensore del bloccante resta **arretrato, vicino all'area**, per proteggere il canestro e il taglio del bloccante, lasciando però spazio per il tiro dalla media distanza.
+
+[[immagine:25_difesa_contenimento_basso.png||Contenimento basso: il D5 arretra verso il canestro, il D1 insegue l'1 passando sopra il blocco.|420px]]
+
+## Forzare verso il fondo (ice o blue)
+
+Nel blocco laterale, il difensore **impedisce a chi palleggia di usare il blocco** e lo spinge verso la linea di fondo, dove il compagno lo aspetta.
+
+[[immagine:27_difesa_forzare_fondo.png||Forzare verso il fondo: il D1 si mette dalla parte del blocco e spinge l'1 verso la linea di fondo; il D5 lo aspetta lì.|420px]]
+
+## Raddoppio (trap)
+
+I due difensori vanno **insieme sul giocatore con la palla**. Toglie la palla dalle mani del giocatore pericoloso, ma lascia un attaccante libero: gli altri difensori devono ruotare.
+
+[[immagine:26_difesa_raddoppio.png||Raddoppio: il D5 e il D1 chiudono insieme l'1; il 5 taglia verso il canestro e gli altri difensori devono ruotare su di lui.|420px]]
+
+## Sui blocchi lontano dalla palla
+
+Sui [[blocco-lontano-dalla-palla|blocchi lontano dalla palla]] valgono le stesse scelte (**seguire, passare sotto, cambiare**), con un'attenzione in più: il difensore del bloccante deve aiutare per un attimo sul taglio dell'utilizzatore.
 </pagina>
 
 <pagina nome="insegnare-i-blocchi" madre="blocchi" titolo="Insegnare i blocchi">
@@ -879,40 +1198,44 @@ Sui [[blocco-lontano-dalla-palla|blocchi lontano dalla palla]] valgono le stesse
 
 Non esiste un'età giusta per insegnare il blocco: conta il livello della squadra. Due squadre della stessa annata possono essere pronte in momenti molto diversi. Le età qui sotto sono solo un orientamento.
 
-Prima di cominciare, la squadra dovrebbe avere queste basi: palleggiare con entrambe le mani a testa alta, fermarsi con un arresto corretto, passare la palla con precisione, occupare gli spazi senza ammucchiarsi e giocare un 1 contro 1 con un minimo di lettura del difensore. Se queste basi mancano, il blocco crea solo confusione.
+Prima di cominciare, la squadra dovrebbe avere queste **basi**: palleggiare con entrambe le mani a testa alta, fermarsi con un arresto corretto, passare la palla con precisione, occupare gli spazi senza ammucchiarsi e giocare un 1 contro 1 con un minimo di lettura del difensore. Se queste basi mancano, il blocco crea solo confusione.
 
-Minibasket (indicativamente fino a 11 anni): più che il blocco come tecnica, si lavora sull'idea di aiutare un compagno a liberarsi, con giochi e situazioni semplici. Non servono regole e letture.
+**Minibasket** (indicativamente fino a 11 anni): più che il blocco come tecnica, si lavora sull'idea di aiutare un compagno a liberarsi, con giochi e situazioni semplici. Non servono regole e letture.
 
-Under 13 e Under 14 (indicativamente 12-14 anni): il blocco corretto (fermo, braccia al corpo, distanze), il primo blocco sulla palla e il blocco verticale lontano dalla palla, seguendo i passi 1, 2 e 3 qui sotto.
+**Under 13 e Under 14** (indicativamente 12-14 anni): il blocco corretto (fermo, braccia al corpo, distanze), il primo blocco sulla palla e il blocco verticale lontano dalla palla, seguendo i passi 1, 2 e 3 qui sotto.
 
-Under 15 e Under 16 (indicativamente 14-16 anni): le letture dell'utilizzatore e del bloccante, le prime scelte difensive (passare sopra, passare sotto, cambio) e il 3 contro 3 e 4 contro 4 del passo 4.
+**Under 15 e Under 16** (indicativamente 14-16 anni): le letture dell'utilizzatore e del bloccante, le prime scelte difensive (passare sopra, passare sotto, cambio) e il 3 contro 3 e 4 contro 4 del passo 4.
 
-Under 17 e oltre: tutte le varianti (blocchi in serie, blocco sul bloccante, pick and pop, short roll) e le difese più organizzate (uscita forte, contenimento basso, forzare verso il fondo, raddoppio), dentro i giochi della squadra.
+**Under 17 e oltre**: tutte le varianti (blocchi in serie, blocco sul bloccante, pick and pop, short roll) e le difese più organizzate (uscita forte, contenimento basso, forzare verso il fondo, raddoppio), dentro i giochi della squadra.
 
-Segnali che la squadra è pronta per il passo successivo: i blocchi sono fermi senza che l'allenatore lo ricordi, l'utilizzatore aspetta il compagno e sceglie l'uscita guardando il difensore, il bloccante si muove dopo il blocco.
+**Segnali che la squadra è pronta** per il passo successivo: i blocchi sono fermi senza che l'allenatore lo ricordi, l'utilizzatore aspetta il compagno e sceglie l'uscita guardando il difensore, il bloccante si muove dopo il blocco.
 
-Conviene insegnare i blocchi per passi, aggiungendo una difficoltà alla volta.
+## I quattro passi
 
-Passo 1, senza difesa: posizione del bloccante, piedi fermi e braccia al corpo; l'utilizzatore prepara, aspetta e passa spalla a spalla. Si lavora anche sul movimento del bloccante dopo il blocco.
+Conviene insegnare i blocchi **per passi**, aggiungendo una difficoltà alla volta. Prima dei passi servono gli esercizi sul bloccante da solo: vedi **Statua**, **Corri, fermati, conta** e **Freccia sul sedere** in [[blocco-nel-dettaglio|Il blocco nel dettaglio]].
+
+**Passo 1, senza difesa**: posizione del bloccante, piedi fermi e braccia al corpo; l'utilizzatore prepara, aspetta e passa spalla a spalla. Si lavora anche sul movimento del bloccante dopo il blocco.
 
 [[immagine:07_insegnare_passo1_senza_difesa.png|Passo 1, fase 1|Un cono al posto del difensore: il 5 si piazza fermo sul cono e l'1 parte in palleggio sfiorando il blocco.]]
 [[immagine:07_insegnare_passo1_senza_difesa_2.png|Passo 1, fase 2|L'1 va verso l'ala destra; il 5 gira sul piede perno e taglia verso il canestro, riceve il passaggio dell'1 e va a canestro in palleggio.]]
 
-Passo 2, difesa passiva: un difensore che si muove poco e su indicazione dell'allenatore. L'utilizzatore impara a guardare il difensore e scegliere l'uscita.
+**Passo 2, difesa passiva**: un difensore che si muove poco e su indicazione dell'allenatore. L'utilizzatore impara a guardare il difensore e scegliere l'uscita.
 
 [[immagine:08_passo2_difesa_passiva.png|Passo 2, fase 1|Difesa passiva, il D1 resta quasi fermo: il 5 blocca il D1 e l'1 parte in palleggio sfiorando il blocco.]]
 [[immagine:08_passo2_difesa_passiva_2.png|Passo 2, fase 2|L'1 va verso l'ala destra; il 5 gira e taglia verso il canestro, riceve il passaggio dell'1 e va a canestro in palleggio.]]
 
-Passo 3, 2 contro 2: bloccante e utilizzatore contro due difensori veri. Qui nasce la collaborazione e la lettura della difesa. Si può partire dal [[blocco-sulla-palla]], che è il più frequente.
+**Passo 3, 2 contro 2**: bloccante e utilizzatore contro due difensori veri. Qui nasce la collaborazione e la lettura della difesa. Si può partire dal [[blocco-sulla-palla]], che è il più frequente.
 
 [[immagine:09_passo3_2contro2.png|Passo 3, fase 1|2 contro 2: il 5 blocca il D1 e l'1 parte in palleggio, con il D1 che lo segue.]]
 [[immagine:09_passo3_2contro2_2.png|Passo 3, fase 2|L'1 va in palleggio verso l'ala destra, sempre seguito dal D1.]]
 [[immagine:09_passo3_2contro2_3.png|Passo 3, fase 3|Il D5 esce sull'1; il 5 taglia verso il canestro, riceve il passaggio dell'1 in lunetta e va a canestro in palleggio.]]
 
-Passo 4, 3 contro 3 e 4 contro 4: si aggiungono gli aiuti difensivi e le scelte di passaggio verso il compagno lasciato libero.
+**Passo 4, 3 contro 3 e 4 contro 4**: si aggiungono gli aiuti difensivi e le scelte di passaggio verso il compagno lasciato libero.
 
 [[immagine:10_passo4_3contro3.png|Passo 4, fase 1|3 contro 3: il 5 blocca il D1 in ala destra e l'1 attacca in palleggio verso la lunetta; il D2 si stacca dal 2 per aiutare e il 2 scivola nell'angolo sinistro.]]
 [[immagine:10_passo4_3contro3_2.png|Passo 4, fase 2|L'1 legge la difesa e ha due soluzioni: passare al 5, che dopo il giro sul piede perno taglia verso il canestro, oppure al 2 rimasto libero nell'angolo. Chi riceve tira.]]
+
+## Per i più giovani
 
 Per i più giovani conviene concentrarsi sulla correttezza del blocco (fermo, braccia al corpo, distanze) e sull'idea di aiutare un compagno, più che sulle diverse letture.
 
@@ -929,18 +1252,21 @@ Per trovare gli esercizi sui blocchi dell'archivio scrivi blocco nella casella d
 // ===== MODIFICA QUI: scelte e ordine del form =====
 // Le liste sono ESEMPI: sostituiscile con le tue. Ogni voce tra apici, separata da virgola.
 const OPT = {
-  'Fondamentale': ['Tiro', 'Passaggio', 'Palleggio', 'Difesa'],
+  'Fondamentale': ['Tiro', 'Passaggio', 'Palleggio', 'Difesa', 'Rimbalzo', 'Lavoro di piedi', 'Gioco senza palla', 'Lettura e decisione'],
   'Fase allenamento': ['Attivazione / riscaldamento', 'Fase iniziale – didattica', 'Fase centrale – didattica con difensore', 'Fase di verifica – agonistica', 'Defaticamento', 'Preparazione fisica'],
   'Tecnica': ['Arresto e tiro', 'Tiro in sospensione', 'Terzo tempo', 'Passaggio a due mani', 'Passaggio di rimbalzo', 'Cambio di mano', 'Posizione difensiva', 'Scivolamento'],
   'Situazione di gioco': ['1 contro 0', '1 contro 1', '2 contro 1', '2 contro 2', '3 contro 2', '3 contro 3', '4 contro 4', '5 contro 5'],
   'Fase di gioco': ['Attacco', 'Difesa', 'Transizione offensiva', 'Transizione difensiva'],
-  'Età/Categoria': ['Minibasket', 'Under 13', 'Under 14', 'Under 15', 'Under 16', 'Under 18', 'Senior'],
-  'Attrezzatura': ['Palloni', 'Coni', 'Cerchi', 'Scaletta', 'Ostacoli', 'Casacche', 'Cronometro'],
+  'Età/Categoria': ['Minibasket', 'Under 13', 'Under 14', 'Under 15', 'Under 16', 'Under 17', 'Under 18', 'Under 19', 'Senior'],
+  'Attrezzatura': ['Palloni', 'Coni', 'Cerchi', 'Scaletta', 'Ostacoli', 'Casacche', 'Cronometro', 'Elastici', 'Palle mediche', 'Sedie/manichini', 'Canestro piccolo'],
   'Spazio/Area del campo': ['Un canestro', 'Mezzo campo', 'Campo intero', 'Area dei 3 secondi', 'Spazio ridotto'],
+  'Giocatori': ['fino a 4', 'da 5 a 8', 'da 9 a 12', '13 o pi\u00f9'],   // una sola scelta (facoltativa). Niente "5-8": il foglio lo trasformerebbe in una data
+  'Canestri': ['1', '2', '4 o pi\u00f9'],
+  'Intensit\u00e0': ['Bassa', 'Media', 'Alta'],
   'Tipo': ['Offensivo', 'Difensivo']   // tipo di SCHEMA
 };
 // L'ORDINE di questa lista e' l'ordine del form. [nome campo, etichetta, tipo, obbligatorio]
-// Tipi: text (riga), area (testo lungo), multi (scelta multipla, usa OPT), radio (una sola scelta, usa OPT), img (immagine). Obbligatorio: 1
+// Tipi: text (riga), area (testo lungo), number (minuti), multi (scelta multipla, usa OPT), radio (una sola scelta, usa OPT; se non obbligatoria si puo togliere), img (immagine). Obbligatorio: 1
 const FIELDS = [
   ['Immagine', 'Immagini o diagrammi', 'img', 1],
   ['Obiettivo', 'Obiettivo', 'area'],
@@ -953,6 +1279,10 @@ const FIELDS = [
   ['Età/Categoria', 'Età / Categoria', 'multi'],
   ['Attrezzatura', 'Attrezzatura', 'multi'],
   ['Spazio/Area del campo', 'Spazio / area del campo', 'multi'],
+  ['Giocatori', 'Giocatori', 'radio'],
+  ['Canestri', 'Canestri', 'radio'],
+  ['Durata tipica', 'Durata tipica (minuti)', 'number'],
+  ['Intensit\u00e0', 'Intensit\u00e0', 'radio'],
   ['Varianti', 'Varianti', 'area'],
   ['Variabili', 'Variabili', 'variants'],
   ['Video/Link', 'Video / link', 'area'],
@@ -966,7 +1296,8 @@ const FIELDS = [
 const TRAIN_FIELDS = [
   ['Obiettivo', 'Obiettivo', 'area', 1],
   ['Et\u00e0/Categoria', 'Categoria', 'text'],
-  ['Durata', 'Durata prevista (minuti)', 'number']
+  ['Durata', 'Durata prevista (minuti)', 'number'],
+  ['Note dopo la seduta', 'Note dopo la seduta (solo per te, non va in stampa)', 'area']
 ];
 // Modulo "Nuovo schema": stesso formato di FIELDS. Se aggiungi un campo, aggiungilo anche in Code.gs (SCHEMA_FIELDS).
 const SCHEMA_FIELDS = [
@@ -990,10 +1321,12 @@ function readWiki() {
 const WIKI = readWiki();
 // Le immagini della wiki stanno nella cartella wiki del sito GitHub della app: nel testo si scrive solo il nome del file.
 const WIKI_IMG = 'https://tankizzu.github.io/basket-archive/wiki/';
+// **testo** = grassetto sottolineato (tipi di passaggio, parole chiave)
+function wikiBold(s) { return String(s).split(/(\*\*[^*]+\*\*)/).map(x => /^\*\*[^*]+\*\*$/.test(x) ? h('strong', { class: 'wb' }, x.slice(2, -2)) : x); }
 function wikiLinks(par) {
-  return String(par).split(/(\[\[[^\]]+\]\])/).map(tok => {
+  return String(par).split(/(\[\[[^\]]+\]\])/).flatMap(tok => {
     const mm = /^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/.exec(tok);
-    if (!mm) return tok;
+    if (!mm) return wikiBold(tok);
     const id = mm[1].trim(), pg = WIKI.find(p => p.id === id), label = (mm[2] || (pg ? pg.title : id)).trim();
     return pg ? h('a', { class: 'wk', href: '#', onclick: e => { if (e && e.preventDefault) e.preventDefault(); wikiPage(id); } }, label) : h('span', { class: 'wk miss', title: 'Pagina non trovata: ' + id }, label);
   });
@@ -1197,6 +1530,14 @@ function dropdown(label, sub, items) {
   btn.onclick = () => { const open = menu.hidden; closeMenus(); menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
   return h('div', { class: 'ddwrap' }, btn, menu);
 }
+// Menu "Altro" (pulsante con i puntini): contiene pulsanti gia pronti, che restano uguali (stesse funzioni)
+function moreMenu(items) {
+  const btn = h('button', { type: 'button', class: 'dbtn', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Altri strumenti' }, '\u22ef Altro');
+  const menu = h('div', { class: 'ddmenu', hidden: '' }, items);
+  menu.addEventListener('click', () => closeMenus());   // dopo l azione del pulsante scelto il menu si chiude
+  btn.onclick = () => { const open = menu.hidden; closeMenus(); menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  return h('div', { class: 'ddwrap more' }, btn, menu);
+}
 function closeMenus() { document.querySelectorAll('.ddmenu').forEach(m => { m.hidden = true; const b = m.previousSibling; if (b && b.setAttribute) b.setAttribute('aria-expanded', 'false'); }); }
 document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('.ddwrap'))) closeMenus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
@@ -1259,6 +1600,13 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   const ages = [...new Set(DATA.flatMap(d => split(d['Et\u00e0/Categoria'])))].sort();
   const a = kind !== 'esercizi' ? null : h('select', { 'aria-label': 'Et\u00e0' }, h('option', { value: '' }, 'Tutte le et\u00e0'), ages.map(x => h('option', {}, x)));
   const fa = kind !== 'esercizi' ? null : h('select', { 'aria-label': 'Fase dell\u2019allenamento' }, h('option', { value: '' }, 'Tutte le fasi'), OPT['Fase allenamento'].map(x => h('option', {}, x)));
+  // PIU FILTRI (solo esercizi): Giocatori, Canestri, Intensita. Con un filtro attivo gli esercizi senza quel dato non compaiono
+  const XF = kind !== 'esercizi' ? [] : [['Giocatori', 'Giocatori: tutti'], ['Canestri', 'Canestri: tutti'], ['Intensit\u00e0', 'Intensit\u00e0: tutte']]
+    .map(([k, all]) => ({ k, sel: h('select', { 'aria-label': k }, h('option', { value: '' }, all), OPT[k].map(x => h('option', { value: x }, k + ': ' + x))) }));   // il nome resta visibile anche dopo la scelta
+  const xrow = XF.length ? h('div', { class: 'bar xf' }, XF.map(x => x.sel)) : '';
+  const xbtn = XF.length ? h('button', { type: 'button', class: 'dbtn xbtn', 'aria-expanded': 'false' }) : null;
+  const xupd = () => { const n = XF.filter(x => x.sel.value).length, on = xrow.classList.contains('on'); xbtn.textContent = (on ? 'Meno filtri' : 'Pi\u00f9 filtri') + (n ? ' (' + n + ')' : ''); xbtn.setAttribute('aria-expanded', String(on)); };
+  if (xbtn) { xbtn.onclick = () => { xrow.classList.toggle('on'); xupd(); }; XF.forEach(x => x.sel.addEventListener('input', xupd)); xupd(); }
   // filtro e ordine per data di modifica (colonna Data): non vengono salvati, ripartono da "sempre" e "pi\u00f9 recenti"
   const per = h('select', { 'aria-label': 'Data di modifica' }, h('option', { value: '' }, 'Modificati: sempre'), h('option', { value: '7' }, 'Ultimi 7 giorni'), h('option', { value: '30' }, 'Ultimi 30 giorni'),
     h('option', { value: '90' }, 'Ultimi 3 mesi'), h('option', { value: 'anno' }, 'Quest\u2019anno'), h('option', { value: 'annoprec' }, 'Anno scorso'),
@@ -1267,7 +1615,7 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   const d1 = h('input', { type: 'date', 'aria-label': 'Modificati dal' }), d2 = h('input', { type: 'date', 'aria-label': 'Modificati fino al' });
   const lbs = 'display:flex;align-items:center;gap:6px;flex:1;min-width:150px';
   const drow = h('div', { class: 'bar', style: 'align-items:center;margin-top:-8px' }, h('label', { style: lbs }, 'Dal', d1), h('label', { style: lbs }, 'al', d2),
-    h('button', { type: 'button', class: 'dbtn', onclick: () => { per.value = ''; d1.value = ''; d2.value = ''; drow.style.display = 'none'; draw(); } }, 'Cancella date'));
+    h('button', { type: 'button', class: 'dbtn', onclick: () => { per.value = ''; d1.value = ''; d2.value = ''; drow.style.display = 'none'; draw(); fupd(); } }, 'Cancella date'));
   drow.style.display = 'none';   // .bar ha display:flex, quindi non basterebbe usare hidden
   const ymd = (v, end) => { const p = String(v).split('-').map(Number); return end ? new Date(p[0], p[1] - 1, p[2], 23, 59, 59, 999).getTime() : new Date(p[0], p[1] - 1, p[2]).getTime(); };   // ora locale
   const range = () => {   // [da, a] in millisecondi; null = nessun filtro di data
@@ -1296,12 +1644,13 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     drow.style.display = per.value === 'date' ? '' : 'none';
     const list = DATA.filter(d => (!f.value || split(d[fk]).includes(f.value)) && (!a || !a.value || split(d['Et\u00e0/Categoria']).includes(a.value)) &&
       (!fa || !fa.value || split(d['Fase allenamento']).includes(fa.value)) &&
+      XF.every(x => !x.sel.value || String(d[x.k] == null ? '' : d[x.k]).trim() === x.sel.value) &&
       (!r || (tms(d) !== null && tms(d) >= r[0] && tms(d) <= r[1])) &&
       (!t || norm(srcText(d)).includes(t)));
     list.sort((x, y) => { const tx = tms(x), ty = tms(y); return tx === null ? (ty === null ? 0 : 1) : ty === null ? -1 : (tx - ty) * sg; });   // senza data: sempre in fondo
     grid.replaceChildren(...(list.length ? list.map(d => card(d, pick)) : [h('p', { class: 'msg' }, (DATA.length ? K.none + ' trovato con questi filtri.' : K.none + ' nell\u2019archivio, per ora.'))]));
   };
-  [q, f, a, fa, per, ord, d1, d2].filter(Boolean).forEach(x => x.addEventListener('input', draw));
+  [q, f, a, fa, per, ord, d1, d2].concat(XF.map(x => x.sel)).filter(Boolean).forEach(x => x.addEventListener('input', draw));
   [d1, d2].forEach(x => x.addEventListener('change', draw));   // alcuni browser, sui campi data, segnalano solo il change
   [d1, d2].forEach(x => x.addEventListener('blur', ev => { if (ev.relatedTarget === d1 || ev.relatedTarget === d2) return; if (d1.value && d2.value && d1.value > d2.value) { const s = d1.value; d1.value = d2.value; d2.value = s; draw(); } }));   // scambio anche nei campi solo quando si esce da entrambi i campi (passando da Dal ad al non si scambia): mentre si scrive l anno la data non e ancora quella finale
   // ZOOM delle schede: sempre visibile in basso a destra; il livello resta salvato su questo dispositivo
@@ -1318,6 +1667,14 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   };
   zr.addEventListener('input', () => setZoom(Number(zr.value)));
   setZoom(zoom);
+  // BARRA: su PC filtri in una riga e menu "Altro"; su telefono (560 px o meno) ricerca, pulsante "Filtri (N)" che apre i filtri due per riga, e "Altro"
+  const tools = [pick || kind === 'allenamenti' ? null : h('button', { type: 'button', class: 'dbtn', onclick: () => dupPage(kind) }, 'Cerca doppioni')]
+    .concat(pick || kind !== 'esercizi' ? [] : [exportBtn(), syncBtn()]).filter(Boolean);
+  const fbtn = h('button', { type: 'button', class: 'dbtn fbtn', 'aria-expanded': 'false' });
+  const arch = h('div', { class: 'arch' }, h('div', { class: 'bar abar' }, q, fbtn, h('div', { class: 'flt' }, f, a || '', fa || '', per, ord), xbtn || '', tools.length ? moreMenu(tools) : '', dl), xrow);
+  const fupd = () => { const n = [f, a, fa].filter(x => x && x.value).length + (per.value && (per.value !== 'date' || d1.value || d2.value) ? 1 : 0) + XF.filter(x => x.sel.value).length; fbtn.textContent = 'Filtri' + (n ? ' (' + n + ')' : ''); fbtn.setAttribute('aria-expanded', String(arch.classList.contains('fopen'))); };
+  fbtn.onclick = () => { arch.classList.toggle('fopen'); fupd(); };
+  [f, a, fa, per, d1, d2].concat(XF.map(x => x.sel)).filter(Boolean).forEach(x => { x.addEventListener('input', fupd); x.addEventListener('change', fupd); }); fupd();
   let pbar = '';
   if (pick) {
     const cnt = h('b', {}), ok = h('button', { type: 'button', class: 'go' }, 'Aggiungi');
@@ -1331,9 +1688,7 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     pbar = h('div', { class: 'pickbar' }, cnt, h('div', { class: 'row', style: 'margin:0' }, nb, h('button', { type: 'button', onclick: pick.cancel }, 'Annulla'), ok));
     upd();
   }
-  show(pick ? h('button', { class: 'back', onclick: pick.cancel }, '← Torna all’allenamento') : back(), h('h2', {}, pick ? 'Scegli gli esercizi' : head), pbar, h('div', { class: 'bar' }, q, f, a || '', fa || '', per, ord,
-      pick || kind === 'allenamenti' ? '' : h('button', { type: 'button', class: 'dbtn', onclick: () => dupPage(kind) }, 'Cerca doppioni'),
-      pick || kind !== 'esercizi' ? '' : [exportBtn(), syncBtn()], dl), drow, grid,
+  show(pick ? h('button', { class: 'back', onclick: pick.cancel }, '← Torna all’allenamento') : back(), h('h2', {}, pick ? 'Scegli gli esercizi' : head), pbar, arch, drow, grid,
     h('div', { class: 'zoom', role: 'group', 'aria-label': 'Zoom delle schede' }, zminus, zr, zplus));
   draw();
 }
@@ -1387,15 +1742,24 @@ function varsBlock(d) {
 function detail(d, ro) {
   if (d.__kind === 'allenamenti') { trainView(d); return; }
   const K = KINDS[kindOf(d.__kind)];
-  const body = K.fields.filter(f => f[2] !== 'img' && f[2] !== 'variants' && d[f[0]]).map(f => [h('h3', {}, f[1]),
-    h('p', {}, String(d[f[0]]).split(/(\s+)/).map(w => /^https?:\/\/\S+$/.test(w) ? h('a', { href: w, target: '_blank', rel: 'noopener' }, w) : w))]);
+  const body = K.fields.filter(f => f[2] !== 'img' && f[2] !== 'variants' && d[f[0]]).map(f => [h('h3', {}, f[1].replace(/ \(minuti\)$/, '')),
+    f[2] === 'number' ? h('p', {}, d[f[0]] + ' minuti') : h('p', {}, String(d[f[0]]).split(/(\s+)/).map(w => /^https?:\/\/\S+$/.test(w) ? h('a', { href: w, target: '_blank', rel: 'noopener' }, w) : w))]);
+  // USATO IN N ALLENAMENTI (solo esercizi): calcolato dagli allenamenti salvati, arriva dopo l apertura della scheda
+  const uso = kindOf(d.__kind) === 'esercizi' ? h('p', { class: 'uso', 'aria-live': 'polite' }, 'Usato in \u2026 allenamenti') : '';
+  if (uso) usedIn(d).then(n => { uso.textContent = n === 0 ? 'Non ancora usato negli allenamenti' : 'Usato in ' + n + (n === 1 ? ' allenamento' : ' allenamenti'); }, () => { uso.textContent = ''; });
   dlg.replaceChildren(h('div', { class: 'dinner' },
     h('div', { class: 'dbar' }, ro ? '' : h('button', { class: 'delbtn', onclick: () => { dlg.close(); askDelete(d); } }, 'Elimina'),
       ro ? '' : h('button', { class: 'closebtn', onclick: e => askDuplicate(d, e.currentTarget) }, 'Duplica'),
       ro ? '' : h('button', { class: 'editbtn', onclick: () => { dlg.close(); newForm(d); } }, 'Modifica'),
       h('button', { class: 'closebtn', onclick: () => dlg.close() }, 'Chiudi')),
-    h('h2', {}, title(d)), animBlock(d), gallery(d), ...body.flat(), varsBlock(d)));
+    h('h2', {}, title(d)), uso, animBlock(d), gallery(d), ...body.flat(), varsBlock(d)));
   dlg.showModal();
+}
+// Quanti allenamenti salvati usano l esercizio e: voci del programma e attivazione, anche con una versione precedente (catena come in exOf).
+// Un allenamento conta una volta sola, anche se contiene l esercizio piu volte (per esempio con variabili diverse).
+async function usedIn(e) {
+  const r = await Promise.all([getList('allenamenti'), loadEx()]);
+  return r[0].filter(t => { const p = parseProg(t['Programma']); return p.items.concat(attEx(p)).some(it => { const x = exOf(it.id); return x ? String(x.ID) === String(e.ID) : String(it.id) === String(e.ID); }); }).length;
 }
 
 async function askDelete(d) {
@@ -4324,8 +4688,9 @@ function newForm(ed, draft, kind0) {
     if (type === 'radio') {   // una sola scelta (es. Offensivo / Difensivo)
       const val = src ? String(src[k] || '').trim() : '', name = 'r_' + norm(k).replace(/\W/g, '');
       const fs = h('fieldset', { class: cls }, h('legend', {}, lab, ' ', hint),
-        (OPT[k] || []).map(x => h('label', {}, h('input', Object.assign({ type: 'radio', name, value: x }, val === x ? { checked: '' } : {})), x)));
+        (OPT[k] || []).concat(val && !(OPT[k] || []).includes(val) ? [val] : []).map(x => h('label', {}, h('input', Object.assign({ type: 'radio', name, value: x }, val === x ? { checked: '' } : {})), x)));   // valore scritto a mano nel foglio fuori dalla lista: resta come scelta in piu, cosi non si perde salvando
       get[k] = () => { const c = fs.querySelector('input:checked'); return c ? c.value : ''; };
+      if (!req) fs.append(h('button', { type: 'button', class: 'dbtn', onclick: () => fs.querySelectorAll('input:checked').forEach(x => { x.checked = false; }) }, 'Togli scelta'));   // scelta facoltativa: si puo lasciare vuota
       ctl.push(fs); return;
     }
     if (type === 'multi') {
@@ -4339,8 +4704,8 @@ function newForm(ed, draft, kind0) {
       get[k] = () => sel().join(', ');
       ctl.push(h('div', { class: 'fld ' + cls }, h('span', {}, lab, ' ', hint), h('details', { class: 'dd' }, sum, list))); return;
     }
-    const i = h(type === 'area' ? 'textarea' : 'input', type === 'area' ? {} : { type: 'text' });
-    if (src) i.value = src[k] || '';
+    const i = h(type === 'area' ? 'textarea' : 'input', type === 'area' ? {} : type === 'number' && !(src && String(src[k] == null ? '' : src[k]).trim() && isNaN(+src[k])) ? { type: 'number', min: '0', step: '1', inputmode: 'numeric' } : { type: 'text' });   // numero; se nel foglio c e gia un testo (es. 10-15) resta un campo di testo, cosi non si perde
+    if (src) i.value = src[k] == null ? '' : String(src[k]);
     get[k] = () => i.value;
     if (k === 'Svolgimento') { const sw = svoSwitch(i, mainDiag, svo, () => !!dg.big); ctl.push(h('div', { class: 'fld' }, h('label', { class: cls }, lab, ' ', hint, i), sw.row, sw.msg)); return; }
     ctl.push(h('label', { class: cls }, lab, ' ', hint, i));
@@ -4930,7 +5295,7 @@ async function newTraining(ed, draft) {
   const get = {}, ctl = [];
   TRAIN_FIELDS.forEach(([k, label, type, req]) => {
     const lab = label + (req ? ' *' : '');
-    const i = h(type === 'area' ? 'textarea' : 'input', type === 'area' ? { rows: '2' } : { type: type === 'number' ? 'number' : 'text', min: type === 'number' ? '0' : null, step: type === 'number' ? '5' : null, list: k === 'Età/Categoria' ? 'tcat' : null });
+    const i = h(type === 'area' ? 'textarea' : 'input', type === 'area' ? { rows: '2', maxlength: '3000' } : { type: type === 'number' ? 'number' : 'text', min: type === 'number' ? '0' : null, step: type === 'number' ? '5' : null, list: k === 'Età/Categoria' ? 'tcat' : null });
     i.value = String(vals[k] == null ? '' : vals[k]);
     get[k] = () => i.value;
     i.addEventListener('input', () => drawSum(true));   // anche titolo e categoria: cambiano lo spazio della attivazione nel foglio
@@ -5756,7 +6121,7 @@ async function trainView(d, o) {
       h('div', { class: 'row', style: 'margin:0' },
         h('button', { type: 'button', class: 'go', onclick: reprint }, 'Stampa'),
         h('button', { type: 'button', class: 'go', onclick: () => askSession(s => downloadTraining(d, s), 'Scarica PDF') }, 'Scarica'),
-        d.ID && !o.back ? h('button', { type: 'button', onclick: () => askDelete(d) }, 'Elimina') : '',
+        d.ID && !o.back ? h('button', { type: 'button', class: 'delbtn', onclick: () => askDelete(d) }, 'Elimina') : '',
         d.ID && !o.back ? h('button', { type: 'button', onclick: e => askDuplicate(d, e.currentTarget) }, 'Duplica') : '',
         d.ID && !o.back ? h('button', { type: 'button', onclick: () => newTraining(d) }, 'Modifica') : '')),
     o.notice ? h('p', { class: 'msg noprint' }, o.notice) : '',
@@ -5764,6 +6129,7 @@ async function trainView(d, o) {
       h('button', { type: 'button', class: 'go', onclick: () => { const b = bzRead(d.ID); if (b) newTraining(d, bzDraft(b)); else newTraining(d); } }, 'Riprendile')) : '', sheetNote, sheetView(td),
     h('article', { class: 'tview' }, h('h2', {}, trainTitle(d)),
       h('dl', { class: 'tmeta2' }, meta.map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
+      String(d['Note dopo la seduta'] || '').trim() ? h('div', { class: 'tnote noprint' }, h('b', {}, 'Note dopo la seduta'), h('p', {}, String(d['Note dopo la seduta']).trim())) : '',   // solo a schermo: non va in stampa ne nel PDF
       att, rows.length ? rows : h('p', { class: 'msg' }, 'Nessun esercizio.'), fine));
   if (o.print) printWhenReady();
 }
