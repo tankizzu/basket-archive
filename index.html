@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 4b8b95ccee4d...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 2d063637163c...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -800,6 +800,48 @@ body:not(.crmode) main .wl:hover{transform:translateX(4px);border-color:var(--wo
 }
 body.crmode .tabbar{display:none}
 @media print{.tabbar{display:none!important}}
+/* CREATORE NEL NUOVO STILE (approvato 12/12, opzione A): solo colori, sfondi, angoli e ombre. Misure, posizioni, icone e campo bianco invariati */
+.cr{--paper:#efe2cc;--card:#fffaf2;--line:#dcc7a6}
+@media (prefers-color-scheme:dark){.cr{--paper:#1a140f;--card:#231c16;--line:#3d3127;--lane:#8cbcf0;--mute:#ab9d8c}}
+body.crmode,.cr.ph{background-color:var(--plank1);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.07) 46px 47px),repeating-linear-gradient(180deg,var(--plank1) 0 180px,var(--plank2) 180px 360px,var(--plank3) 360px 540px)}
+.cr #home,.cr #tourbtn{background:var(--board);border-color:var(--board);color:#fff;border-radius:10px}
+@media (prefers-color-scheme:dark){.cr #home,.cr #tourbtn{background:#000;border-color:#3d3127}}
+.cr .apptitle{color:var(--ink)}
+.cr button:where(:not(#home):not(#tourbtn)){border-radius:8px}   /* where: non vince sulle forme proprie (menu radiale tondo, frame, guida) */
+.cr .go:not(#home):not(#tourbtn){background:var(--wood);border-color:var(--wood);color:#fff}
+.cr #cvwrap{border-radius:4px;box-shadow:0 0 0 2px var(--board),0 0 0 4px var(--wood),0 12px 26px rgba(60,35,10,.35)}
+.cr.ph #phtools{background:var(--board);box-shadow:0 -4px 0 var(--wood),0 0 0 6px var(--board)}
+.cr.ph #phtools button:not(.on):not([aria-pressed=true]){border-color:transparent}
+.cr [role=menu]{border-radius:10px}
+.cr #tut{border-radius:12px}
+/* RESTO DELL APP NEL NUOVO STILE (approvato 12/12, tutti e 5 i punti): il blu resta solo come colore di squadra (maglie, Passaggio, figurine) */
+body:not(.crmode) main .go,body:not(.crmode) dialog .go,body:not(.crmode) .actions button.go,body:not(.crmode) form.tsideon>.tside button.go{background:var(--wood);border-color:var(--wood);color:#fff}
+@media (prefers-color-scheme:dark){body:not(.crmode) main .go,body:not(.crmode) dialog .go,body:not(.crmode) .actions button.go,body:not(.crmode) form.tsideon>.tside button.go{color:#1a0d02}}
+body:not(.crmode) :is(main .dbtn,dialog .dbtn,.fab,.actions button,.dbar button,main .row button,dialog .row button,form.tsideon>.tside button):not(.go):not(.delbtn):not(.danger):not(.tb):not(.gob):not(.warn):not(.dbtn-s){border-color:var(--ink);color:var(--ink)}
+body:not(.crmode) :is(main .dbtn,dialog .dbtn,.fab,.actions button,main .row button,dialog .row button,form.tsideon>.tside button):not(.go):not(.delbtn):not(.danger):not(.tb):not(.gob):not(.warn):not(.dbtn-s):not(:disabled):hover{border-color:var(--wood);color:var(--wood)}
+body:not(.crmode) input[type=file]::file-selector-button{border-color:var(--ink);color:var(--ink)}
+body:not(.crmode) .ddmenu,body:not(.crmode) main .pickbar{border-color:var(--ink)}
+@media (prefers-color-scheme:dark){body:not(.crmode) .ddmenu,body:not(.crmode) main .pickbar{border-color:#5a4a3b}}
+dialog .menu .big:not(.alt){background:var(--board);color:#fff;box-shadow:inset 6px 0 0 var(--wood),var(--sh)}
+dialog .menu .big:not(.alt) small{color:#d9c6ad;opacity:1}
+dialog .menu .big:not(.alt):hover{background:#2a221b}
+body:not(.crmode) main,body:not(.crmode) .zoom{accent-color:var(--wood)}
+body:not(.crmode) main .zoom button{border-color:var(--ink);color:var(--ink)}
+body:not(.crmode) .svsw .sw[aria-checked="true"]{background:var(--wood)}
+main .duptabs{display:flex;width:max-content;max-width:100%;background:var(--board);padding:4px;border-radius:8px;gap:0}
+main .duptabs button{border:0;background:none;color:#cbbba6;font-family:var(--fcond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:5px}
+main .duptabs button[aria-selected=true]{background:var(--led);color:#1a0d02}
+form.tsideon>.tside .tsum{background:var(--board);color:var(--led);border-color:var(--board);font-family:var(--fcond);letter-spacing:.04em;text-transform:uppercase}
+form.tsideon>.tside .tsum.over{color:#ff5a4a;border-color:#ff5a4a}
+form.tsideon>.tside{background-color:var(--plank1);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.07) 46px 47px);border-color:transparent;border-radius:14px;box-shadow:var(--sh)}
+body:not(.crmode) fieldset label:has(>input[type=radio]){position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:4px 6px 4px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);font-family:var(--fcond);font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+body:not(.crmode) fieldset label>input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+body:not(.crmode) fieldset label:has(>input[type=radio]:checked){background:var(--wood);border-color:var(--wood);color:#fff}
+@media (prefers-color-scheme:dark){body:not(.crmode) fieldset label:has(>input[type=radio]:checked){color:#1a0d02}}
+body:not(.crmode) fieldset label:has(>input[type=radio]:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-color-scheme:dark){body:not(.crmode) fieldset label:has(>input[type=radio]:focus-visible){outline-color:var(--led)}}
+.cr button:not(:disabled):not([aria-pressed=true]):not(.warn):not(.go):hover{border-color:var(--wood)}   /* creatore: bordo al passaggio del mouse arancio, --lane invariato */
+@media print{body.crmode,.cr.ph{background:#fff}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wb{font-weight:700;text-decoration:underline;text-decoration-color:#e8892b;text-decoration-thickness:2px;text-underline-offset:3px}
 #fb .row{position:sticky;bottom:0;margin:0;padding:10px 0 2px;background:var(--card)}
