@@ -13,7 +13,7 @@
 // Le cache dei caratteri, dei dati e delle immagini restano tra una versione e l'altra dell'app;
 // dati e immagini si cancellano con "Scollega questo dispositivo" (ponte.js).
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v31';
+const CACHE = PREFISSO + 'v32';
 // stessi nomi usati in ponte.js
 const CACHE_DATI = PREFISSO + 'dati';
 const CACHE_IMG = PREFISSO + 'img-v1';
@@ -33,7 +33,8 @@ const WIKI = ['01_blocchi_generici', '02a_portare_blocco_palla', '02b_portare_bl
   '25_difesa_contenimento_basso', '26_difesa_raddoppio', '27_difesa_forzare_fondo', '28_angolo_cieco',
   '28_angolo_cieco_2', '29_angolo_orizzontale', '29_angolo_orizzontale_2', '30_usare_ricciolo',
   '31_usare_uscita_fuori', '32_posizione_bloccante', '33_distanze_blocco', '34_tenere_la_palla'].map(n => 'wiki/' + n + '.png');
-const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg', ...WIKI];
+const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg',
+  'icona-192.png', 'icona-512.png', 'icona-maskable-192.png', 'icona-maskable-512.png', 'icona-apple-180.png', ...WIKI];
 
 // Caratteri Google (Barlow): cache a parte, che resta tra una versione e l'altra dell'app.
 // FONT_CSS deve essere identico all'indirizzo del <link> in Index.html (e in vecchia\index.html).
