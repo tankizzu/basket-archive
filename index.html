@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 bf0e7b8bad1b...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 5c22070d9420...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -295,7 +295,7 @@ form.tform.tsideon{grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-item
 .ddmenu[hidden]{display:none}
 .fbtn{display:none}.flt{display:contents}.xf{display:none;margin-top:-8px}.xf.on{display:flex}
 .more{flex:none;margin-left:auto}.more>.ddmenu{left:auto;right:0;min-width:260px}.more .ddmenu .dbtn{width:100%;text-align:left}
-@media (max-width:560px){.abar>input[type=search]{flex:1 1 100%}.fbtn{display:block;flex:1}.abar .xbtn{display:none}.flt{display:none;order:3}
+@media (max-width:560px){.abar>.search{flex:1 1 100%}.fbtn{display:block;flex:1}.abar .xbtn{display:none}.flt{display:none;order:3}
   .arch.fopen .flt,.arch.fopen .xf{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.arch .xf.on{display:none}.arch.fopen .xf.on,.arch.fopen .xf{display:grid}
   .flt select,.xf select{min-width:0;width:100%}}
 .ddi{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
@@ -627,11 +627,201 @@ button:not(:disabled):active{opacity:.75}
 @keyframes crRing{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
 .cr .frov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;white-space:nowrap;font-family:var(--fcond);font-weight:800;font-size:clamp(2rem,10vw,4.5rem);letter-spacing:.03em;color:rgba(19,32,44,.4);animation:crFr .8s ease-out forwards}
 @keyframes crFr{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+
+/* =====================================================================
+   NUOVO STILE "PALAZZETTO LEGGERO" (dal 11/12/2026). Il Drawing tool (.cr) tiene i colori di prima.
+   ===================================================================== */
+:root{--paper:#efe2cc;--card:#fffaf2;--line:#dcc7a6;--board:#15120f;--led:#ff8a1f;--plank1:#e8cfa6;--plank2:#e2c497;--plank3:#ecd5b0;--courtline:#fff;--sh:0 2px 0 rgba(0,0,0,.06),0 10px 24px rgba(80,50,20,.18);--ease:cubic-bezier(.2,.8,.2,1);--boardh:0px}
+@media (prefers-color-scheme:dark){:root{--paper:#1a140f;--card:#231c16;--line:#3d3127;--lane:#8cbcf0;--mute:#ab9d8c;--board:#0b0907;--plank1:#2c2118;--plank2:#271d15;--plank3:#30251b;--courtline:rgba(255,226,190,.55);--sh:0 2px 0 rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.5)}}
+.cr{--paper:#f4efe6;--card:#ffffff;--line:#e2d6c4}
+@media (prefers-color-scheme:dark){.cr{--paper:#14110e;--card:#1f1a15;--line:#3a3128;--lane:#7fb0e6;--mute:#a89c8e}}
+body{background:var(--paper) radial-gradient(ellipse at top,rgba(194,65,12,.10),transparent 60%) no-repeat}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* TABELLONE in alto: nome, conteggi con cifre luminose, cronometro dei 24 secondi che scende mentre l app carica */
+body.hasboard{--boardh:58px}
+.board{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:58px;padding:0 24px;background:var(--board);color:#fff;border-bottom:4px solid var(--wood);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.brand{border:0;background:none;padding:0;color:#fff;cursor:pointer;font-family:var(--fcond);font-weight:800;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;line-height:1;text-align:left}
+.brand span{display:block;color:var(--led)}
+.scores{display:flex;gap:8px;margin-left:auto}
+.sc{display:flex;flex-direction:column;align-items:center;padding:3px 9px 4px;border-radius:6px;background:#000;border:1px solid #2b241d;min-width:64px;cursor:pointer;color:inherit;font:inherit;transition:border-color .2s}
+.sc:hover,.sc:focus-visible{border-color:var(--led)}
+.sc small{font-family:var(--fcond);font-weight:700;font-size:.66rem;letter-spacing:.12em;color:#b8a996;line-height:1.2}
+.sc.clock{cursor:default;border-color:#3a1d0b}.sc.clock small{color:#ff6b3d}
+.seg7{height:22px;display:flex;gap:2px}.seg7 svg{height:100%;width:auto}
+body.crmode .board{display:none}
+main .pickbar{top:var(--boardh)}.tsideon>.tside{top:calc(var(--boardh) + 12px);max-height:calc(100vh - var(--boardh) - 24px)}
+@media (max-width:700px){.board{padding:0 12px;gap:8px}.brand{font-size:1.05rem}.sc{min-width:0;padding:3px 6px}.sc small{font-size:.56rem}.seg7{height:18px}.sc.hide-s{display:none}}
+.bfb{display:none;flex:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#000;border:1px solid #2b241d;color:#f3e6d0;cursor:pointer;padding:0}
+.bfb svg{width:22px;height:22px}.bfb:hover,.bfb:focus-visible{border-color:var(--led)}
+@media (max-width:700px){.bfb{display:flex}body:not(.crmode) .fab{display:none}}   /* Idee / commenti: sul telefono icona nel tabellone, su PC pulsante in basso */
+@media print{.board{display:none!important}body{background:#fff}}
+
+/* HOME: campo con i 5 giocatori (telefono e tablet), Quintetto a lato (PC); In panchina; Allenamenti */
+.parquet{background-color:var(--plank1);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.07) 46px 47px),repeating-linear-gradient(180deg,var(--plank1) 0 180px,var(--plank2) 180px 360px,var(--plank3) 360px 540px)}
+.home2{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}.hl,.hr{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.hcourt{position:relative;width:min(560px,100%);margin:0 auto;aspect-ratio:500/470;border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.hlines{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;width:110px;cursor:pointer;color:var(--ink)}
+.jersey{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#1e3a5f;color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 10px 20px rgba(0,0,0,.28);transition:transform .25s var(--ease)}
+.jersey svg.i{width:28px;height:28px}
+.jersey b{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:#fff;color:#1e3a5f;font-family:var(--fcond);font-weight:800;font-size:.95rem;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.p1 .jersey{background:var(--wood)}.p1 .jersey b{color:#c2410c}
+.pln{font-family:var(--fcond);font-weight:700;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+@media (prefers-color-scheme:dark){.pln{text-shadow:none}}
+.pl:hover .jersey,.pl:focus-visible .jersey{transform:translateY(-4px)}.pl.catch .jersey{animation:hcatch .3s var(--ease)}
+.hball{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3))}.hball svg{width:100%;height:100%}
+.hball.dribble{animation:hdrib .55s cubic-bezier(.5,0,.5,1) infinite alternate}
+.htip{text-align:center;color:var(--mute);font-weight:600;margin:-6px 0 0}
+.hside{display:none}
+.bench{background:var(--board);border-radius:14px;padding:14px 16px 18px;color:#fff;box-shadow:var(--sh)}
+.bench h2,.trains h2{margin:0 0 12px;font-family:var(--fcond);font-weight:800;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:10px;align-items:baseline}
+.bench h2 small{font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:.85rem;color:#b8a996;text-transform:none;letter-spacing:0}
+.hall{margin-left:auto;border:0;background:none;color:var(--led);font-weight:700;cursor:pointer;padding:6px 4px;font-family:Barlow,system-ui,sans-serif;font-size:.95rem;text-transform:none;letter-spacing:0}
+.trains .hall{color:var(--wood)}
+.hrow{display:grid;grid-auto-flow:column;grid-auto-columns:160px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 6px;scroll-padding-inline:6px}.hrow::-webkit-scrollbar{display:none}
+.hrow>.fig{scroll-snap-align:start}.hwait{color:#b8a996;margin:0}.trains .hwait{color:var(--mute)}
+.htr{display:grid;gap:10px}
+.tr{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-left:5px solid var(--wood);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;box-shadow:var(--sh);cursor:pointer;animation:hrise .45s var(--ease) both;animation-delay:calc(min(var(--n,0),5) * 60ms);transition:transform .2s var(--ease)}
+.tr:hover{transform:translateX(4px)}
+.tm{text-align:center;min-width:52px}.tm strong{display:block;font-family:var(--fcond);font-weight:800;font-size:1.5rem;line-height:1;color:var(--wood)}.tm small{font-weight:700;color:var(--mute);font-size:.8rem}
+.tt{flex:1;min-width:0}.tt b{display:block;font-family:var(--fcond);font-weight:700;font-size:1.15rem;text-transform:uppercase;margin-bottom:7px;line-height:1.15}
+.tl{display:flex;gap:3px;height:8px}.tl i{border-radius:3px;min-width:4px}
+/* FIGURINA */
+.fig{position:relative;display:flex;flex-direction:column;border:0;padding:0;text-align:left;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:var(--sh);overflow:hidden;cursor:pointer;font:inherit;animation:hdeal .5s var(--ease) both;animation-delay:calc(min(var(--n,0),6) * 40ms);transition:transform .2s var(--ease),box-shadow .25s}
+.fig:hover,.fig:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(80,50,20,.3)}
+.fig .band{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:var(--c,#1e3a5f);color:#fff;font-family:var(--fcond);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.fig .band>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fig .band i{font-style:normal;font-size:1.2rem;line-height:1}
+.fig .art{margin:8px 8px 0;border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--plank1);display:grid;place-items:center}
+.fig .art img{width:100%;height:100%;object-fit:contain;display:block}.fig .art .noimg{color:var(--mute);font-size:.85rem}
+.fig .ft{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 10px 8px;font-family:var(--fcond);font-weight:700;font-size:1.08rem;line-height:1.1;text-transform:uppercase;min-height:2.2em}
+.fig .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px dashed var(--line);margin-top:auto}
+.fig .stats>span{padding:5px 2px 7px;text-align:center;border-left:1px solid var(--line)}.fig .stats>span:first-child{border-left:0}
+.fig .stats small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--mute)}.fig .stats strong{font-family:var(--fcond);font-weight:800;font-size:1rem}
+@keyframes hdrib{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,10%) scaleY(.88)}}
+@keyframes hcatch{40%{transform:scale(1.18)}70%{transform:scale(.95)}}
+@keyframes hrise{from{opacity:0;transform:translateY(14px)}}
+main .grid.nodeal .fig,main .grid.nodeal .tr{animation:none}
+@keyframes hdeal{from{opacity:0;transform:translateY(-24px) rotate(-6deg) scale(.92)}}
+@media (min-width:1000px){
+  .home2{grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+  .hcourt,.htip{display:none}
+  .hside{display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(var(--boardh) + 20px);padding:16px;border-radius:14px;box-shadow:var(--sh);background-color:var(--plank1);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.07) 46px 47px)}
+  .hside h2{font-family:var(--fcond);font-weight:800;font-size:1.3rem;letter-spacing:.06em;margin:0 0 4px}
+  .sj{display:flex;align-items:center;gap:12px;border:0;background:rgba(255,255,255,.55);border-radius:40px;padding:6px 14px 6px 6px;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+  .sj:hover,.sj:focus-visible{transform:translateX(5px);background:#fff}
+  .sj .jersey{width:50px;height:50px;flex:none}.sj .jersey svg.i{width:22px;height:22px}.sj .jersey b{width:20px;height:20px;font-size:.75rem}
+  .sj em{font-style:normal;font-family:var(--fcond);font-weight:800;font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;color:#1a1410}
+  .hrow{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
+  .htr{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1000px) and (prefers-color-scheme:dark){.sj{background:rgba(0,0,0,.25)}.sj:hover,.sj:focus-visible{background:rgba(0,0,0,.45)}.sj em{color:var(--ink)}}
+
+/* ARCHIVIO a figurine: titolo con nastro, linguette, ricerca con lente, pillole, griglia */
+.ahead{display:flex;align-items:center;gap:12px;font-size:2.3rem;margin:6px 0 12px}.ahead .tape{flex:1;height:6px;background:var(--wood);border-radius:3px;opacity:.85}
+.atabs{display:flex;width:max-content;max-width:100%;overflow-x:auto;background:var(--board);padding:4px;border-radius:8px;margin-bottom:14px}
+.atabs button{border:0;background:none;color:#cbbba6;font-family:var(--fcond);font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:5px;cursor:pointer;min-height:40px;transition:background .2s,color .2s}
+.atabs button.on{background:var(--led);color:#1a0d02}
+.search{flex:2 1 220px;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-radius:10px;background:var(--card);border:2px solid var(--line);color:var(--mute)}
+.search:focus-within{border-color:var(--wood)}
+.bar .search input{flex:1;border:0;padding:10px 0;background:none;min-width:0;outline:none}
+.abar select,.xf select{border-radius:10px;min-height:48px}
+.ib{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:10px}
+.fbtn{display:none;align-items:center;justify-content:center;gap:8px;border-radius:10px}.fbtn svg.i{width:20px;height:20px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:40px;padding:0 14px;border-radius:6px;border:2px solid var(--line);background:var(--card);font-family:var(--fcond);font-weight:700;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.pill.on{border-color:var(--wood);background:var(--wood);color:#fff}
+main .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--cw,180px),100%),1fr));gap:20px 16px;justify-content:stretch}
+main .grid>.msg{grid-column:1/-1;width:auto}
+main .grid.trg{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px}
+.fig.picked{outline:4px solid var(--wood);outline-offset:-2px}
+.fig .fmarks{display:flex;flex-wrap:wrap;gap:4px;padding:0 8px 8px}.fig .fmarks .tag{margin:0}
+@media (max-width:560px){.fbtn{display:flex}main .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}main .zoom{display:none}.ahead{font-size:2rem}}
+
+/* SCHEDA dell esercizio o dello schema */
+dialog:has(.dopen){max-width:940px;width:94%;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:auto}
+dialog:has(.dopen)[open]{animation:dpop .35s var(--ease) both}
+.dopen{display:grid;grid-template-columns:320px minmax(0,1fr);padding:0}
+.dleft{background:var(--board);padding:18px}.dleft .fig{width:100%;animation:none;box-shadow:none}
+.dopen .fig .art img{max-height:none;margin:0;background:none;border-radius:0}
+.dright{position:relative;padding:22px 26px 26px;min-width:0}
+.dright>h2{font-size:2rem;line-height:1.05;margin:2px 56px 8px 0}
+.dright h3{font-family:var(--fcond);font-weight:700;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wood);margin:14px 0 3px}
+.dx{position:absolute;right:16px;top:16px}
+.tb{width:48px;height:48px;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .1s}
+.tb:active{transform:scale(.92)}.tb[aria-busy=true]{opacity:.5;cursor:wait}.tb.delbtn{color:var(--danger);border-color:var(--line)}
+.dacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 10px}
+.gob{height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--wood);color:#fff;font-family:var(--fcond);font-weight:800;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 0 #8a2c06;transition:transform .1s,box-shadow .1s}
+.gob:active{transform:translateY(3px);box-shadow:0 1px 0 #8a2c06}
+@media (prefers-color-scheme:dark){.gob{color:#1a0d02}}
+@keyframes dpop{from{opacity:0;transform:scale(.94)}}
+@media (max-width:700px){dialog:has(.dopen){width:100%;max-width:none;max-height:94vh;margin:auto 0 0;border-radius:18px 18px 0 0}.dopen{grid-template-columns:minmax(0,1fr)}.dleft{padding:14px 14px 10px}.dleft .fig{max-width:250px;margin:0 auto}.dright{padding:16px 18px 28px}.dright>h2{font-size:1.6rem}}
+
+/* CANESTRO! */
+.swish{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;border-radius:12px;background:var(--board);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.4);animation:hrise .3s var(--ease) both;pointer-events:none}
+.swish svg{width:60px;height:60px;overflow:visible}.swish b{font-family:var(--fcond);font-weight:800;font-size:1.5rem;letter-spacing:.06em;color:var(--led)}.swish small{display:block;color:#cbbba6}
+.swish .sb{animation:sshot .6s cubic-bezier(.3,0,.6,1) both}.swish .net{transform-origin:32px 22px;animation:snet .3s .45s ease-out both}
+@keyframes sshot{0%{transform:translate(-40px,40px)}60%{transform:translate(0,-26px)}100%{transform:translate(0,30px);opacity:0}}
+@keyframes snet{30%{transform:scaleY(1.35)}60%{transform:scaleY(.9)}}
+@media (max-width:700px){body:not(.crmode) .swish{bottom:88px;width:max-content;max-width:94vw}}
+
+/* MODULI, PAGINA ALLENAMENTO, WIKI e finestre: stessi colori e pulsanti del nuovo stile (fuori dal Drawing tool) */
+body:not(.crmode) main input:not([type=checkbox]):not([type=radio]):not([type=range]),body:not(.crmode) main textarea,body:not(.crmode) main select,dialog input:not([type=checkbox]):not([type=radio]),dialog textarea,dialog select{border-radius:10px;background:var(--card)}
+body:not(.crmode) main input:focus-visible,body:not(.crmode) main textarea:focus-visible,body:not(.crmode) main select:focus-visible{outline:none;border-color:var(--wood)}
+body:not(.crmode) main fieldset,body:not(.crmode) main details.dd,body:not(.crmode) main .msg,dialog .msg{border-radius:10px}
+body:not(.crmode) main .back:not(.cr .back){border-radius:10px;background:var(--board);border-color:var(--board);color:#fff}
+body:not(.crmode) input[type=file]::file-selector-button{padding:10px 14px;margin-right:10px;border:2px solid var(--lane);border-radius:10px;background:var(--card);color:var(--lane);font:inherit;font-weight:700;cursor:pointer;min-height:44px}   /* scegli immagini: come Disegna il tuo diagramma (la scritta e quella del browser) */
+body:not(.crmode) main .actions button,body:not(.crmode) main .row button,dialog .row button,body:not(.crmode) main .dbtn,dialog .dbtn{border-radius:10px;min-height:44px}
+main .row button.gob{padding:0 20px;border:0;border-radius:8px;background:var(--wood);color:#fff}main .row button.tb{padding:0;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}main .row button.tb.delbtn{color:var(--danger)}   /* pagina allenamento: come la scheda */
+@media (prefers-color-scheme:dark){main .row button.gob{color:#1a0d02}}
+@media (max-width:400px){main .row button.tb{width:44px;height:44px}main .row button.gob{padding:0 12px}}   /* 360 px: i 5 pulsanti restano su una riga */
+body:not(.crmode) main .actions button.go,body:not(.crmode) main .row .go,dialog .row .go,body:not(.crmode) main button.go,body:not(.crmode) main form button.big:not(.alt){background:var(--wood);border-color:var(--wood);color:#fff;font-family:var(--fcond);font-weight:800;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 4px 0 #8a2c06}
+body:not(.crmode) main .actions button.go:active,body:not(.crmode) main .row .go:active,dialog .row .go:active{transform:translateY(3px);box-shadow:0 1px 0 #8a2c06}
+@media (prefers-color-scheme:dark){body:not(.crmode) main .actions button.go,body:not(.crmode) main .row .go,dialog .row .go,body:not(.crmode) main button.go,body:not(.crmode) main form button.big:not(.alt){color:#1a0d02}body:not(.crmode) main .back:not(.cr .back){background:#2a211a;border-color:#3d3127}}
+body:not(.crmode) main .big{border-radius:12px;box-shadow:var(--sh)}
+dialog{border-radius:14px}dialog .ddmenu,main .ddmenu{border-radius:10px}
+body:not(.crmode) main .tbody{border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+body:not(.crmode) main .tview>h2,body:not(.crmode) main form>h2,body:not(.crmode) main>h2{display:flex;align-items:center;gap:12px}
+body:not(.crmode) main .tview>h2::after,body:not(.crmode) main>h2::after{content:"";flex:1;height:5px;background:var(--wood);border-radius:3px;opacity:.8}
+body:not(.crmode) main .wl{border-radius:10px;box-shadow:var(--sh);border-color:transparent;transition:transform .2s var(--ease)}
+body:not(.crmode) main .wl:hover{transform:translateX(4px);border-color:var(--wood)}
+.fab{border-radius:10px}
+/* BARRA IN BASSO (telefono) */
+.tabbar{display:none}
+@media (max-width:700px){
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-around;align-items:center;height:68px;padding-bottom:env(safe-area-inset-bottom);background:var(--board);border-top:4px solid var(--wood)}
+  .tabbar button{width:56px;height:50px;border:0;border-radius:10px;background:none;color:#a89a88;display:grid;place-items:center;cursor:pointer;transition:color .2s,background .2s}
+  .tabbar button.on{color:var(--led);background:rgba(255,138,31,.12)}
+  .tabbar .ballbtn{width:60px;height:60px;margin-top:-28px;border-radius:50%;padding:0}.tabbar .ballbtn svg{width:60px;height:60px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));transition:transform .4s var(--ease)}
+  .tabbar .ballbtn:active svg{transform:rotate(180deg) scale(.92)}
+  body:not(.crmode) main{padding-bottom:100px}
+  body:not(.crmode) .fab{bottom:84px}body:not(.crmode) main .zoom{bottom:84px}body:not(.crmode) #toast{bottom:84px}
+  .pl{width:96px}.jersey{width:58px;height:58px}.jersey svg.i{width:24px;height:24px}.pln{font-size:.85rem}
+}
+body.crmode .tabbar{display:none}
+@media print{.tabbar{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wb{font-weight:700;text-decoration:underline;text-decoration-color:#e8892b;text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 </head>
 <body>
+<svg id="icone" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6z"/><path d="M12 6v14.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8 10h8M8 14h8M8 18h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1"/><path d="M7 14h10v6H7z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e8700f" stroke="#3b1a05" stroke-width="2"/><g fill="none" stroke="#3b1a05" stroke-width="1.8"><path d="M2 20h36M20 2v36"/><path d="M7 7c6 6 6 20 0 26M33 7c-6 6-6 20 0 26"/></g></symbol>
+</svg>
 <main id="app"></main>
 <div class="credit">© Ideato da Stefano Tanca</div>
 <dialog id="dlg"></dialog>
@@ -1433,12 +1623,12 @@ const split = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean)
 const thumb = (v, w = 1000) => String(v).indexOf('data:image/') === 0 ? String(v) : 'https://drive.google.com/thumbnail?id=' + (String(v).match(/[-\w]{25,}/) || [v])[0] + '&sz=w' + w;   // data: (diagrammi specchiati generati nella pagina) passa invariato
 const CARDW = Math.max(480, Math.min(720, Math.round(360 * (window.devicePixelRatio || 1))));   // miniature delle schede: larghe al massimo 360 punti, nitide anche sugli schermi densi
 const back = () => h('button', { class: 'back', onclick: home }, '\u2190 Home');
-const server = (fn, ...a) => new Promise((ok, ko) => google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](...a));
+const server = (fn, ...a) => { busyOn(1); return new Promise((ok, ko) => google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](...a)).finally(() => busyOn(-1)); };
 // ELENCHI IN MEMORIA, uno per tipo (esercizi, schemi, allenamenti): si scaricano una volta e si svuotano dopo ogni scrittura riuscita.
 // Si conserva la richiesta in corso, cosi due pagine che chiedono lo stesso elenco insieme fanno una sola chiamata. Ricaricando la pagina si riparte da zero
 const LISTS = {};
 function getList(kind) {
-  if (!LISTS[kind]) { const p = server('getExercises', kind); LISTS[kind] = p; p.catch(() => { if (LISTS[kind] === p) delete LISTS[kind]; }); }   // dopo un errore si riprova alla volta successiva
+  if (!LISTS[kind]) { const p = server('getExercises', kind); LISTS[kind] = p; p.then(l => { if (LISTS[kind] === p && Array.isArray(l)) boardCount(kind, l.length); }, () => { if (LISTS[kind] === p) delete LISTS[kind]; }); }   // dopo un errore si riprova alla volta successiva
   return LISTS[kind];
 }
 function dropList(kind) { delete LISTS[kind]; if (kind === 'esercizi') EXCACHE = null; }
@@ -1475,6 +1665,8 @@ function topSave(btn, out) {
 }
 function show(...nodes) {   // la larghezza della colonna centrale dipende dalla pagina: moduli stretti, impaginazioni medie, archivi larghi
   app.replaceChildren(...nodes);
+  document.body.classList.toggle('crmode', !!app.querySelector('.cr'));   // Drawing tool: niente tabellone ne barra in basso
+  if (typeof tabbarOn === 'function') tabbarOn();
   app.className = app.querySelector('form') ? 'w-form' : app.querySelector('.tview, .wtext, .wikibox') ? 'w-mid' : '';
   if (app.querySelector('.tview, form.tform')) app.classList.add('w-full');   // vista e modifica allenamento: tutta la pagina sopra 1100px (diagrammi grandi)
   window.scrollTo(0, 0);
@@ -1532,7 +1724,7 @@ function dropdown(label, sub, items) {
 }
 // Menu "Altro" (pulsante con i puntini): contiene pulsanti gia pronti, che restano uguali (stesse funzioni)
 function moreMenu(items) {
-  const btn = h('button', { type: 'button', class: 'dbtn', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Altri strumenti' }, '\u22ef Altro');
+  const btn = h('button', { type: 'button', class: 'dbtn ib', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Altro: ' + items.map(b => b.textContent.toLowerCase()).join(', '), 'aria-label': 'Altro: ' + items.map(b => b.textContent.toLowerCase()).join(', ') }, ico('i-more'));
   const menu = h('div', { class: 'ddmenu', hidden: '' }, items);
   menu.addEventListener('click', () => closeMenus());   // dopo l azione del pulsante scelto il menu si chiude
   btn.onclick = () => { const open = menu.hidden; closeMenus(); menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
@@ -1545,20 +1737,100 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus()
 function home() {
   setRoute('');
   PICKRET = null; EDITRET = null;
-  show(h('h1', { class: 'hometitle' }, 'Basket ', h('span', {}, 'Archive')),
-    h('div', { class: 'menu home' },
-      dropdown('Nuovo', 'Esercizio, schema o allenamento', [
-        ['Nuovo esercizio', 'Obiettivo, svolgimento e diagramma', () => newForm(null, null, 'esercizi')],
-        ['Nuovo schema', 'Offensivo o difensivo, con diagramma', () => newForm(null, null, 'schemi')],
-        ['Nuovo allenamento', 'Esercizi in sequenza con i tempi', () => newTraining(null)]]),
-      dropdown('Archivio', 'Esercizi, schemi e allenamenti', [
-        ['Archivio esercizi', 'Cerca e filtra', () => archive('esercizi')],
-        ['Archivio schemi', 'Offensivi e difensivi', () => archive('schemi')],
-        ['Archivio allenamenti', 'Programmi degli allenamenti', () => archive('allenamenti')]]),
-      h('button', { class: 'big', onclick: () => openCreator(null) }, 'Crea il tuo diagramma', h('small', {}, 'Disegna e scarica il diagramma')),
-      h('button', { class: 'big alt', onclick: wiki }, 'Wiki', h('small', {}, 'Fondamentali e come insegnare'))),
+  // i 5 giocatori: [numero, icona, nome, azione, posizione sul campo (sinistra %, alto %)]
+  const P5 = [[1, 'i-plus', 'Nuovo', newChoice, 50, 79], [2, 'i-grid', 'Archivio', () => archive('esercizi'), 16, 62], [3, 'i-pen', 'Diagramma', () => openCreator(null), 84, 62],
+    [4, 'i-clip', 'Allenamenti', () => archive('allenamenti'), 22, 26], [5, 'i-book', 'Wiki', wiki, 78, 26]];
+  const jersey = (n, ic) => h('span', { class: 'jersey' }, ico(ic), h('b', {}, String(n)));
+  const ball = h('span', { class: 'hball dribble' }, ballIco());
+  ball.style.left = '63%'; ball.style.top = '74%';
+  const court = h('div', { class: 'hcourt parquet' }, courtLines(), ...P5.map(([n, ic, lab, fn, x, y]) => {
+    const b = h('button', { type: 'button', class: 'pl' + (n === 1 ? ' p1' : ''), style: 'left:' + x + '%;top:' + y + '%', 'aria-label': lab }, jersey(n, ic), h('span', { class: 'pln' }, lab));
+    b.onclick = () => passTo(court, ball, b, fn); return b; }), ball);
+  const side = h('nav', { class: 'hside', 'aria-label': 'Quintetto' }, h('h2', {}, 'Quintetto'),
+    P5.map(([n, ic, lab, fn]) => h('button', { type: 'button', class: 'sj' + (n === 1 ? ' p1' : ''), onclick: fn }, jersey(n, ic), h('em', {}, lab))));
+  const recent = h('div', { class: 'hrow' }, h('p', { class: 'hwait' }, 'Caricamento…'));
+  const trains = h('div', { class: 'htr' }, h('p', { class: 'hwait' }, 'Caricamento…'));
+  const all = (fn) => h('button', { type: 'button', class: 'hall', onclick: fn }, 'Tutti');
+  show(h('div', { class: 'home2' },
+    h('div', { class: 'hl' }, side, court, h('p', { class: 'htip' }, 'Tocca un giocatore: il playmaker gli passa la palla.')),
+    h('div', { class: 'hr' },
+      h('section', { class: 'bench' }, h('h2', {}, 'In panchina ', h('small', {}, 'gli ultimi esercizi'), all(() => archive('esercizi'))), recent),
+      h('section', { class: 'trains' }, h('h2', {}, 'Allenamenti', all(() => archive('allenamenti'))), trains))),
     h('button', { class: 'fab', onclick: feedbackForm }, 'Idee / commenti'));
+  // ultimi esercizi e ultimi allenamenti: arrivano dopo, il campo si vede subito
+  getList('esercizi').then(list => {
+    if (!recent.isConnected) return;
+    const L = list.map(d => Object.assign(d, { __kind: 'esercizi' })), nums = figNums(L);
+    const last = L.slice().sort((x, y) => String(y['Data']).localeCompare(String(x['Data']))).slice(0, 8);
+    recent.replaceChildren(...(last.length ? last.map((d, i) => fig(d, { num: nums.get(d.ID), n: i, onclick: () => detail(d) })) : [h('p', { class: 'hwait' }, 'Nessun esercizio, per ora.')]));
+  }, () => { if (recent.isConnected) recent.replaceChildren(h('p', { class: 'hwait' }, 'Non riesco a caricare gli esercizi.')); });
+  Promise.all([getList('allenamenti'), loadEx().catch(() => null)]).then(([list]) => {
+    if (!trains.isConnected) return;
+    const last = list.slice().sort((x, y) => String(y['Data']).localeCompare(String(x['Data']))).slice(0, 3);
+    trains.replaceChildren(...(last.length ? last.map((d, i) => trCard(Object.assign(d, { __kind: 'allenamenti' }), i)) : [h('p', { class: 'hwait' }, 'Nessun allenamento, per ora.')]));
+  }, () => { if (trains.isConnected) trains.replaceChildren(h('p', { class: 'hwait' }, 'Non riesco a caricare gli allenamenti.')); });
 }
+function ballIco() { const s = document.createElementNS(SVGNS, 'svg'), u = document.createElementNS(SVGNS, 'use'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#ball'); s.append(u); return s; }
+function courtLines() {   // mezzo campo disegnato (solo decorazione)
+  const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'hlines'); s.setAttribute('viewBox', '0 0 500 470'); s.setAttribute('aria-hidden', 'true');
+  const add = (tag, at) => { const e = document.createElementNS(SVGNS, tag); Object.keys(at).forEach(k => e.setAttribute(k, at[k])); s.append(e); return e; };
+  const g = { fill: 'none', stroke: 'var(--courtline)', 'stroke-width': '4' };
+  add('rect', { x: 168, y: 0, width: 164, height: 190, fill: 'rgba(194,65,12,.16)', stroke: 'var(--courtline)', 'stroke-width': '4' });
+  add('path', Object.assign({ d: 'M30 0V88A223 223 0 0 0 470 88V0' }, g)); add('circle', Object.assign({ cx: 250, cy: 190, r: 60 }, g));
+  add('path', Object.assign({ d: 'M0 0H500M0 0V470M500 0V470M0 468H500' }, g)); add('path', Object.assign({ d: 'M190 468a60 60 0 0 1 120 0' }, g));
+  add('path', { d: 'M220 40h60', stroke: 'var(--courtline)', 'stroke-width': '5' }); add('circle', { cx: 250, cy: 55, r: 12, fill: 'none', stroke: '#ff6b1f', 'stroke-width': '4' });
+  return s;
+}
+// PASSAGGIO: la palla va dal playmaker al giocatore toccato, poi si apre la pagina. Con "riduci animazioni" si apre subito
+let PASSING = false;
+function passTo(court, ball, btn, fn) {
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !ball.animate) { fn(); return; }
+  if (PASSING) return; PASSING = true;
+  const r = court.getBoundingClientRect(), b = btn.getBoundingClientRect(), x0 = parseFloat(ball.style.left), y0 = parseFloat(ball.style.top);
+  const x1 = (b.left + b.width / 2 - r.left) / r.width * 100, y1 = (b.top + 30 - r.top) / r.height * 100;
+  ball.classList.remove('dribble');
+  const dx = (x1 - x0) / 100 * r.width, dy = (y1 - y0) / 100 * r.height;   // solo transform: la palla non cambia left/top
+  const a = ball.animate([{ transform: 'translate(-50%,-50%) rotate(0)' }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) rotate(540deg)' }], { duration: 450, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'forwards' });
+  a.onfinish = () => { btn.classList.add('catch'); setTimeout(() => { PASSING = false; fn(); }, 300); };
+}
+/* FIGURINE: scheda dell esercizio come una figurina (fascia colorata del fondamentale, numero, disegno, titolo, eta / fase / minuti) */
+const FCOL = { 'Passaggio': '#1e3a5f', 'Tiro': '#c2410c', 'Palleggio': '#7c3aed', 'Difesa': '#b91c1c', 'Rimbalzo': '#0f766e', 'Contropiede': '#a16207',
+  'Lavoro di piedi': '#4d7c0f', 'Gioco senza palla': '#0369a1', 'Lettura e decisione': '#475569', 'Offensivo': '#c2410c', 'Difensivo': '#1e3a5f' };   // ultimi tre fondamentali: colori scelti da Stefano il 12/12 (oliva, azzurro, grigio ardesia)
+const fcol = d => FCOL[split(d['Fondamentale'])[0]] || FCOL[split(d['Tipo'])[0]] || '#6b5d4f';
+const ageShort = v => { const a = split(v)[0] || ''; const m = /^under\s*(\d+)/i.exec(a); return m ? 'U' + m[1] : /^mini/i.test(a) ? 'MINI' : /^senior/i.test(a) ? 'SEN' : a ? a.slice(0, 4).toUpperCase() : '–'; };
+const faseShort = v => { const a = norm(split(v)[0] || ''); return !a ? '–' : a.indexOf('attiv') >= 0 || a.indexOf('riscald') >= 0 ? 'RISC.' : a.indexOf('iniziale') >= 0 ? 'INIZ.' : a.indexOf('centrale') >= 0 ? 'CENTR.' : a.indexOf('verifica') >= 0 ? 'VERIF.' : a.indexOf('defatic') >= 0 ? 'DEFAT.' : a.indexOf('fisica') >= 0 ? 'FISICA' : a.slice(0, 5).toUpperCase(); };
+function figNums(list) {   // numero della figurina: ordine di arrivo nell archivio (il piu vecchio e 1)
+  const m = new Map(); list.slice().sort((x, y) => String(x['Data']).localeCompare(String(y['Data']))).forEach((d, i) => m.set(d.ID, i + 1)); return m;
+}
+function fig(d, o) {
+  o = o || {};
+  const sch = d.__kind === 'schemi', band = sch ? (split(d['Tipo'])[0] || 'Schema') : (split(d['Fondamentale'])[0] || 'Esercizio'), imgs = imgTokens(d['Immagine']);
+  const el = h(o.tag || 'button', Object.assign({ class: 'fig' + (o.cls ? ' ' + o.cls : ''), style: '--c:' + fcol(d) + ';--n:' + (o.n || 0) }, o.tag ? {} : { type: 'button', onclick: o.onclick || null }, o.attrs || {}),
+    h('span', { class: 'band' }, h('span', {}, band), o.num ? h('i', {}, '#' + o.num) : ''),
+    h('span', { class: 'art' }, imgs.length ? h('img', { src: thumb(d['Immagine'], CARDW), alt: 'Diagramma: ' + title(d), loading: 'lazy', decoding: 'async' }) : h('span', { class: 'noimg' }, 'Senza immagine')),
+    h('b', { class: 'ft' }, title(d)),
+    sch ? '' : h('span', { class: 'stats' }, h('span', {}, h('small', {}, 'ETÀ'), h('strong', {}, ageShort(d['Età/Categoria']))),
+      h('span', {}, h('small', {}, 'FASE'), h('strong', {}, faseShort(d['Fase allenamento']))),
+      h('span', {}, h('small', {}, 'MIN'), h('strong', {}, +d['Durata tipica'] ? d['Durata tipica'] + '′' : '–'))),
+    o.extra || '');
+  return el;
+}
+/* ALLENAMENTO in breve: minuti, categoria, titolo e barra dei tempi colorata (attivazione verde, esercizi col colore del fondamentale) */
+function trCard(d, n) {
+  const p = parseProg(d['Programma']), tot = progMin(p);
+  const seg = [[+p.inizio.min || 0, '#15803d']].concat(p.items.map(it => { const e = exOf(it.id); return [itMin(it), e ? fcol(e) : '#9c8b78']; }), [[+p.fine.min || 0, '#6b5d4f']]).filter(x => x[0] > 0);
+  return h('button', { type: 'button', class: 'tr', style: '--n:' + (n || 0), onclick: () => trainView(d) },
+    h('span', { class: 'tm' }, h('strong', {}, tot + '′'), h('small', {}, split(d['Età/Categoria'])[0] || '')),
+    h('span', { class: 'tt' }, h('b', {}, trainTitle(d)), h('span', { class: 'tl' }, seg.map(([m, c]) => h('i', { style: 'flex:' + m + ';background:' + c })))));
+}
+/* BARRA IN BASSO sul telefono (fino a 700 px): Home, Archivio, pallone = Nuovo, Diagramma, Wiki. Non compare nel Drawing tool */
+function tabbarInit() {
+  const t = (id, lab, fn, k) => h('button', { type: 'button', 'aria-label': lab, title: lab, 'data-k': k, onclick: fn }, ico(id));
+  document.body.append(h('nav', { class: 'tabbar noprint', 'aria-label': 'Menu' }, t('i-home', 'Home', () => home(), 'home'), t('i-grid', 'Archivio', () => archive('esercizi'), 'archivio'),
+    h('button', { type: 'button', class: 'ballbtn', 'aria-label': 'Nuovo', title: 'Nuovo', onclick: newChoice }, ballIco()), t('i-pen', 'Crea diagramma', () => openCreator(null), 'diagramma'), t('i-book', 'Wiki', wiki, 'wiki')));
+}
+function tabbarOn() { const k = String(ROUTE || '').split('/')[0] || 'home'; document.querySelectorAll('.tabbar [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === (k === 'allenamento' ? 'archivio' : k))); }
 
 // "Nuovo": scegli cosa aggiungere. Allenamento \u00e8 visibile ma non ancora attivo.
 function archiveChoice() {
@@ -1592,8 +1864,9 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   const kind = kindOf(kind0), K = KINDS[kind], F = K.fields, head = 'Archivio ' + K.nouns;
   if (!pick) setRoute('archivio/' + kind);
   show(back(), h('h2', {}, head), h('p', {}, 'Caricamento\u2026'));
-  if (kind === 'allenamenti') loadEx().catch(() => {});   // per aprire un allenamento servono anche gli esercizi: si scaricano insieme
+  const exReady = kind === 'allenamenti' ? loadEx().catch(() => {}) : null;   // per aprire un allenamento servono anche gli esercizi: si scaricano insieme
   try { DATA = (await getList(kind)).map(d => Object.assign(d, { __kind: kind })); if (pick && pick.addId) { const n = DATA.find(x => String(x.ID) === String(pick.addId)); if (n) pick.sel.set(n.ID, n); pick.addId = null; } } catch (e) { show(back(), h('p', { class: 'msg err' }, 'Non riesco a caricare gli ' + K.nouns + ': ' + e.message)); return; }
+  if (exReady) await exReady;   // colori della barra dei tempi degli allenamenti
   const q = h('input', { type: 'search', placeholder: kind === 'schemi' ? 'Cerca negli schemi\u2026' : kind === 'allenamenti' ? 'Cerca negli allenamenti\u2026' : 'Cerca per nome, tecnica, obiettivo\u2026', 'aria-label': 'Cerca', list: 'sugg' });
   const fk = kind === 'schemi' ? 'Tipo' : kind === 'allenamenti' ? 'Et\u00e0/Categoria' : 'Fondamentale';
   const f = h('select', { 'aria-label': fk }, h('option', { value: '' }, kind === 'schemi' ? 'Offensivi e difensivi' : kind === 'allenamenti' ? 'Tutte le categorie' : 'Tutti i fondamentali'), OPT[fk].map(x => h('option', {}, x)));
@@ -1628,7 +1901,8 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     return null;
   };
   const tms = d => { const x = new Date(d['Data']).getTime(); return isNaN(x) ? null : x; };
-  const grid = h('div', { class: 'grid' });
+  const grid = h('div', { class: 'grid' + (kind === 'allenamenti' ? ' trg' : '') }), NUMS = figNums(DATA);
+  let drawn = false;
   const set = new Set();
   DATA.forEach(d => F.forEach(([k, , type]) => {
     if (type === 'img' || type === 'variants' || !d[k]) return;
@@ -1648,7 +1922,8 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
       (!r || (tms(d) !== null && tms(d) >= r[0] && tms(d) <= r[1])) &&
       (!t || norm(srcText(d)).includes(t)));
     list.sort((x, y) => { const tx = tms(x), ty = tms(y); return tx === null ? (ty === null ? 0 : 1) : ty === null ? -1 : (tx - ty) * sg; });   // senza data: sempre in fondo
-    grid.replaceChildren(...(list.length ? list.map(d => card(d, pick)) : [h('p', { class: 'msg' }, (DATA.length ? K.none + ' trovato con questi filtri.' : K.none + ' nell\u2019archivio, per ora.'))]));
+    grid.replaceChildren(...(list.length ? list.map((d, i) => card(d, pick, NUMS.get(d.ID), i)) : [h('p', { class: 'msg' }, (DATA.length ? K.none + ' trovato con questi filtri.' : K.none + ' nell\u2019archivio, per ora.'))]));
+    if (drawn) grid.classList.add('nodeal'); drawn = true;   // le figurine entrano con l animazione solo la prima volta, non a ogni lettera o filtro
   };
   [q, f, a, fa, per, ord, d1, d2].concat(XF.map(x => x.sel)).filter(Boolean).forEach(x => x.addEventListener('input', draw));
   [d1, d2].forEach(x => x.addEventListener('change', draw));   // alcuni browser, sui campi data, segnalano solo il change
@@ -1671,8 +1946,8 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   const tools = [pick || kind === 'allenamenti' ? null : h('button', { type: 'button', class: 'dbtn', onclick: () => dupPage(kind) }, 'Cerca doppioni')]
     .concat(pick || kind !== 'esercizi' ? [] : [exportBtn(), syncBtn()]).filter(Boolean);
   const fbtn = h('button', { type: 'button', class: 'dbtn fbtn', 'aria-expanded': 'false' });
-  const arch = h('div', { class: 'arch' }, h('div', { class: 'bar abar' }, q, fbtn, h('div', { class: 'flt' }, f, a || '', fa || '', per, ord), xbtn || '', tools.length ? moreMenu(tools) : '', dl), xrow);
-  const fupd = () => { const n = [f, a, fa].filter(x => x && x.value).length + (per.value && (per.value !== 'date' || d1.value || d2.value) ? 1 : 0) + XF.filter(x => x.sel.value).length; fbtn.textContent = 'Filtri' + (n ? ' (' + n + ')' : ''); fbtn.setAttribute('aria-expanded', String(arch.classList.contains('fopen'))); };
+  const arch = h('div', { class: 'arch' }, h('div', { class: 'bar abar' }, h('label', { class: 'search' }, ico('i-search'), q), fbtn, h('div', { class: 'flt' }, f, a || '', fa || '', per, ord), xbtn || '', tools.length ? moreMenu(tools) : '', dl), xrow);
+  const fupd = () => { const n = [f, a, fa].filter(x => x && x.value).length + (per.value && (per.value !== 'date' || d1.value || d2.value) ? 1 : 0) + XF.filter(x => x.sel.value).length; fbtn.replaceChildren(ico('i-filter'), 'Filtri' + (n ? ' (' + n + ')' : '')); fbtn.setAttribute('aria-expanded', String(arch.classList.contains('fopen'))); };
   fbtn.onclick = () => { arch.classList.toggle('fopen'); fupd(); };
   [f, a, fa, per, d1, d2].concat(XF.map(x => x.sel)).filter(Boolean).forEach(x => { x.addEventListener('input', fupd); x.addEventListener('change', fupd); }); fupd();
   let pbar = '';
@@ -1688,21 +1963,23 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     pbar = h('div', { class: 'pickbar' }, cnt, h('div', { class: 'row', style: 'margin:0' }, nb, h('button', { type: 'button', onclick: pick.cancel }, 'Annulla'), ok));
     upd();
   }
-  show(pick ? h('button', { class: 'back', onclick: pick.cancel }, '← Torna all’allenamento') : back(), h('h2', {}, pick ? 'Scegli gli esercizi' : head), pbar, arch, drow, grid,
+  // LINGUETTE Esercizi / Schemi / Allenamenti e PILLOLE del filtro principale (fondamentale, tipo di schema o categoria)
+  const tabs = pick ? '' : h('div', { class: 'atabs', role: 'tablist', 'aria-label': 'Archivio' }, Object.keys(KINDS).map(k => h('button', { type: 'button', role: 'tab', class: k === kind ? 'on' : '', 'aria-selected': String(k === kind), onclick: () => { if (k !== kind) archive(k); } }, KINDS[k].Noun === 'Allenamento' ? 'Allenamenti' : k.charAt(0).toUpperCase() + k.slice(1))));
+  f.hidden = true;   // la tendina resta (conta nei filtri attivi), si sceglie con le pillole
+  const pills = h('div', { class: 'pills', role: 'group', 'aria-label': fk }, [''].concat(OPT[fk]).map(x => h('button', { type: 'button', class: 'pill' + (f.value === x ? ' on' : ''), 'data-v': x, 'aria-pressed': String(f.value === x),
+    onclick: () => { f.value = x; f.dispatchEvent(new Event('input')); pills.querySelectorAll('.pill').forEach(b => { const on = b.dataset.v === x; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); } }, x || 'Tutti')));
+  show(pick ? h('button', { class: 'back', onclick: pick.cancel }, '← Torna all’allenamento') : back(), h('h1', { class: 'ahead' }, h('span', {}, pick ? 'Scegli gli esercizi' : 'Archivio'), h('i', { class: 'tape', 'aria-hidden': 'true' })), tabs, pbar, arch, pills, drow, grid,
     h('div', { class: 'zoom', role: 'group', 'aria-label': 'Zoom delle schede' }, zminus, zr, zplus));
   draw();
 }
 
-function card(d, pick) {
-  if (d.__kind === 'allenamenti') return trainCard(d);
-  const on = !!(pick && pick.sel.has(d.ID));
-  return h('button', { class: 'card' + (on ? ' picked' : ''), 'aria-pressed': pick ? String(on) : null, onclick: () => { if (!pick) { detail(d); return; } if (on) pick.sel.delete(d.ID); else pick.sel.set(d.ID, d); pick.redraw(); } },
-    on ? h('span', { class: 'pickmark', 'aria-hidden': 'true' }, '✓') : '',
-    imgTokens(d['Immagine']).length ? h('img', { src: thumb(d['Immagine'], CARDW), alt: 'Diagramma: ' + title(d), loading: 'lazy', decoding: 'async' }) : h('span', { class: 'noimg' }, 'Senza immagine'),   // possibile solo per esercizi arrivati dalla nuova app
-    h('div', {}, h('b', {}, title(d)),
-      split(d['Tipo']).map(x => h('span', { class: 'tag' }, x)).concat(split(d['Fondamentale']).map(x => h('span', { class: 'tag tf' }, x)), split(d['Et\u00e0/Categoria']).map(x => h('span', { class: 'tag te' }, x))),
-      d.__kind === 'schemi' && String(d['Stato'] || '').trim() === 'Copia' ? h('span', { class: 'tag' }, 'Copia') : '',
-      d['Video'] ? h('span', { class: 'tag' }, '\u25b6 animata') : '', imgTokens(d['Immagine']).length > 1 ? h('span', { class: 'tag' }, imgTokens(d['Immagine']).length + ' immagini') : '', parseVars(d['Variabili']).length ? h('span', { class: 'tag' }, parseVars(d['Variabili']).length + (parseVars(d['Variabili']).length > 1 ? ' variabili' : ' variabile')) : ''));
+function card(d, pick, num, n) {   // figurina (esercizi e schemi) o allenamento in breve
+  if (d.__kind === 'allenamenti') return trCard(d, n);
+  const on = !!(pick && pick.sel.has(d.ID)), nv = parseVars(d['Variabili']).length, ni = imgTokens(d['Immagine']).length;
+  const marks = [d.__kind === 'schemi' && String(d['Stato'] || '').trim() === 'Copia' ? 'Copia' : '', d['Video'] ? '▶ animata' : '', ni > 1 ? ni + ' immagini' : '', nv ? nv + (nv > 1 ? ' variabili' : ' variabile') : ''].filter(Boolean);
+  return fig(d, { num, n, cls: on ? 'picked' : '', attrs: { 'aria-pressed': pick ? String(on) : null },
+    onclick: () => { if (!pick) { detail(d); return; } if (on) pick.sel.delete(d.ID); else pick.sel.set(d.ID, d); pick.redraw(); },
+    extra: [on ? h('span', { class: 'pickmark', 'aria-hidden': 'true' }, '✓') : '', marks.length ? h('span', { class: 'fmarks' }, marks.map(x => h('span', { class: 'tag' }, x))) : ''] });
 }
 
 const gifSrc = (v, k) => { const id = (String(v).match(/[-\w]{25,}/) || [v])[0]; return k ? 'https://drive.google.com/uc?export=view&id=' + id : 'https://lh3.googleusercontent.com/d/' + id; };
@@ -1747,12 +2024,20 @@ function detail(d, ro) {
   // USATO IN N ALLENAMENTI (solo esercizi): calcolato dagli allenamenti salvati, arriva dopo l apertura della scheda
   const uso = kindOf(d.__kind) === 'esercizi' ? h('p', { class: 'uso', 'aria-live': 'polite' }, 'Usato in \u2026 allenamenti') : '';
   if (uso) usedIn(d).then(n => { uso.textContent = n === 0 ? 'Non ancora usato negli allenamenti' : 'Usato in ' + n + (n === 1 ? ' allenamento' : ' allenamenti'); }, () => { uso.textContent = ''; });
-  dlg.replaceChildren(h('div', { class: 'dinner' },
-    h('div', { class: 'dbar' }, ro ? '' : h('button', { class: 'delbtn', onclick: () => { dlg.close(); askDelete(d); } }, 'Elimina'),
-      ro ? '' : h('button', { class: 'closebtn', onclick: e => askDuplicate(d, e.currentTarget) }, 'Duplica'),
-      ro ? '' : h('button', { class: 'editbtn', onclick: () => { dlg.close(); newForm(d); } }, 'Modifica'),
-      h('button', { class: 'closebtn', onclick: () => dlg.close() }, 'Chiudi')),
-    h('h2', {}, title(d)), uso, animBlock(d), gallery(d), ...body.flat(), varsBlock(d)));
+  // SCHEDA (nuovo stile): figurina a sinistra (sopra sul telefono), a destra titolo, azioni a icone e campi. Toccando la figurina l immagine si ingrandisce
+  const toks = imgTokens(d['Immagine']);
+  const dfig = fig(d, { tag: toks.length ? null : 'div', onclick: toks.length ? () => lightbox(toks, 0) : null, attrs: toks.length ? { 'aria-label': 'Ingrandisci l\u2019immagine', title: 'Ingrandisci l\u2019immagine' } : {} });
+  // numero della figurina (#N) come nell archivio: dall elenco gia scaricato
+  if (d.__kind && KINDS[kindOf(d.__kind)]) getList(kindOf(d.__kind)).then(l => { const n = Array.isArray(l) && figNums(l).get(d.ID); const b = dfig.querySelector('.band'); if (n && b && !b.querySelector('i')) b.append(h('i', {}, '#' + n)); }, () => {});
+  dlg.replaceChildren(h('div', { class: 'dinner dopen' },
+    h('div', { class: 'dleft' }, dfig),
+    h('div', { class: 'dright' },
+      h('button', { type: 'button', class: 'closebtn tb dx', 'aria-label': 'Chiudi', title: 'Chiudi', onclick: () => dlg.close() }, ico('i-x')),
+      h('h2', {}, title(d)), uso,
+      h('div', { class: 'dacts' }, ro ? '' : h('button', { type: 'button', class: 'editbtn gob', onclick: () => { dlg.close(); newForm(d); } }, ico('i-pen'), 'Modifica'),
+        ro ? '' : h('button', { type: 'button', class: 'tb', 'aria-label': 'Duplica', title: 'Duplica', onclick: e => askDuplicate(d, e.currentTarget) }, ico('i-copy')),
+        ro ? '' : h('button', { type: 'button', class: 'delbtn tb', 'aria-label': 'Elimina', title: 'Elimina', onclick: () => { dlg.close(); askDelete(d); } }, ico('i-trash'))),
+      animBlock(d), toks.length > 1 ? gallery(d) : '', ...body.flat(), varsBlock(d))));
   dlg.showModal();
 }
 // Quanti allenamenti salvati usano l esercizio e: voci del programma e attivazione, anche con una versione precedente (catena come in exOf).
@@ -1795,19 +2080,20 @@ async function askDuplicate(d, btn) {
   cfm.showModal();
 }
 async function duplicate(d, btn, code) {
-  const kind = kindOf(d.__kind), lab = btn.textContent, box = btn.closest('dialog');
+  const kind = kindOf(d.__kind), kids = [...btn.childNodes], ic = !btn.textContent.trim(), box = btn.closest('dialog');   // ic: pulsante a sola icona, non si scrive Duplico
   if (box && box.querySelector('.duperr')) box.querySelector('.duperr').remove();
-  btn.disabled = true; btn.textContent = 'Duplico…';
+  btn.disabled = true; if (ic) btn.setAttribute('aria-busy', 'true'); else btn.textContent = 'Duplico…';
   let id;
   try { id = await server('duplicateExercise', d.ID, code, kind); }
   catch (e) {
     dropList(kind);   // la copia potrebbe esistere anche se la risposta non e arrivata
-    btn.disabled = false; btn.textContent = lab;
+    btn.disabled = false; btn.removeAttribute('aria-busy'); btn.replaceChildren(...kids);
     const m = 'Non duplicato: ' + (e && e.message ? e.message : e);
     if (box) btn.parentNode.after(h('p', { class: 'msg err duperr', 'aria-live': 'polite' }, m)); else toast(m, true);   // dentro una finestra il toast resterebbe coperto
     return;
   }
   dropList(kind);   // elenco da ricaricare: archivio e scelta degli esercizi per gli allenamenti devono vedere anche la copia
+  swish(KINDS[kind].Noun + ' duplicato');
   let c = null;
   try { c = (await getList(kind)).find(x => String(x.ID) === String(id)); } catch (e) { c = null; }
   if (cfm.open) cfm.close();
@@ -4788,6 +5074,7 @@ function newForm(ed, draft, kind0) {
       if (ed) await server('replaceExercise', ed.ID, d, imgs, [...keep], vp, vid.drop && !vp, kind, vpay); else newId = await server('addExercise', d, imgs, vp, kind, vpay);
       dropList(kind);   // scheda salvata: l elenco si ricarica alla prossima apertura
       dropDrafts(kind + '_' + (ed ? ed.ID : 'nuovo'));   // scheda salvata: le copie di sicurezza dei suoi disegni non servono piu
+      swish(ed ? 'Modifiche salvate' : K.Noun + ' salvato');
       if (!btn.isConnected) return;   // durante il salvataggio si e tornati altrove (es. all allenamento): non si sostituisce quella pagina
       if (!ed && kind === 'esercizi' && PICKRET) { PICKRET.added(newId); return; }
       if (ed && EDITRET && String(EDITRET.id) === String(ed.ID)) { EDITRET.done(); return; }   // modifica aperta da un allenamento: si torna lì (dropList ha già svuotato gli esercizi in memoria)
@@ -5583,6 +5870,7 @@ async function newTraining(ed, draft) {
       const id = await server('saveTraining', ed ? ed.ID : '', d);
       bz.done = true; clearTimeout(bzT); bzMineDrop();   // salvato nell archivio: la bozza di questo lavoro non serve piu (le altre restano)
       dropList('allenamenti');   // allenamento salvato: l elenco si ricarica alla prossima apertura
+      swish(ed ? 'Modifiche salvate' : 'Allenamento salvato');
       trainView(Object.assign({}, d, { ID: id, __kind: 'allenamenti' }), { notice: ed ? 'Modifiche salvate.' : 'Allenamento salvato nell’archivio.' });
     } catch (e) { dropList('allenamenti'); btn.disabled = false; out.replaceChildren(h('p', { class: 'msg err' }, 'Non salvato: ' + e.message)); }
   };
@@ -6119,11 +6407,11 @@ async function trainView(d, o) {
   show(h('div', { class: 'noprint row2', style: 'justify-content:space-between;margin-bottom:12px' },
       h('button', { class: 'back', style: 'margin:0', onclick: o.back || (() => archive('allenamenti')) }, o.backLabel || '← Archivio allenamenti'),
       h('div', { class: 'row', style: 'margin:0' },
-        h('button', { type: 'button', class: 'go', onclick: reprint }, 'Stampa'),
-        h('button', { type: 'button', class: 'go', onclick: () => askSession(s => downloadTraining(d, s), 'Scarica PDF') }, 'Scarica'),
-        d.ID && !o.back ? h('button', { type: 'button', class: 'delbtn', onclick: () => askDelete(d) }, 'Elimina') : '',
-        d.ID && !o.back ? h('button', { type: 'button', onclick: e => askDuplicate(d, e.currentTarget) }, 'Duplica') : '',
-        d.ID && !o.back ? h('button', { type: 'button', onclick: () => newTraining(d) }, 'Modifica') : '')),
+        h('button', { type: 'button', class: 'gob', onclick: reprint }, ico('i-print'), 'Stampa'),   // come nella scheda: un solo pulsante con la scritta, gli altri a icona
+        h('button', { type: 'button', class: 'tb', 'aria-label': 'Scarica PDF', title: 'Scarica PDF', onclick: () => askSession(s => downloadTraining(d, s), 'Scarica PDF') }, ico('i-down')),
+        d.ID && !o.back ? h('button', { type: 'button', class: 'tb', 'aria-label': 'Duplica', title: 'Duplica', onclick: e => askDuplicate(d, e.currentTarget) }, ico('i-copy')) : '',
+        d.ID && !o.back ? h('button', { type: 'button', class: 'tb', 'aria-label': 'Modifica', title: 'Modifica', onclick: () => newTraining(d) }, ico('i-pen')) : '',
+        d.ID && !o.back ? h('button', { type: 'button', class: 'delbtn tb', 'aria-label': 'Elimina', title: 'Elimina', onclick: () => askDelete(d) }, ico('i-trash')) : '')),
     o.notice ? h('p', { class: 'msg noprint' }, o.notice) : '',
     bzOld ? h('div', { class: 'msg noprint row', role: 'status', style: 'justify-content:space-between;align-items:center;flex-wrap:wrap' }, h('span', {}, 'Hai modifiche non salvate di questo allenamento (bozza del ' + bzWhen(bzOld.t) + ').'),
       h('button', { type: 'button', class: 'go', onclick: () => { const b = bzRead(d.ID); if (b) newTraining(d, bzDraft(b)); else newTraining(d); } }, 'Riprendile')) : '', sheetNote, sheetView(td),
@@ -6150,6 +6438,60 @@ function resize(f) {
 
 document.addEventListener('click', e => document.querySelectorAll('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
 [dlg, cfm, fb, lb].forEach(x => x.addEventListener('click', e => { if (e.target === x) x.close(); }));
+
+/* =====================================================================
+   TABELLONE in alto (nuovo stile): conteggi di esercizi, schemi, allenamenti e cronometro dei 24 secondi
+   ===================================================================== */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function ico(id, cls) {   // icona dal gruppo di simboli in fondo alla pagina (svg#icone)
+  const s = document.createElementNS(SVGNS, 'svg'), u = document.createElementNS(SVGNS, 'use');
+  s.setAttribute('class', 'i' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + id); s.append(u); return s;
+}
+const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' };
+const SEGP = { a: 'M4 2h12l-2 3H6z', b: 'M17 3l2 2v9l-2 1-2-2V6z', c: 'M17 16l2 1v9l-2 2-2-3v-8z', d: 'M4 28h12l-2-3H6z', e: 'M3 16l2-1 2 2v8l-2 3-2-2z', f: 'M3 3l2 3v7l-2 2-2-1V5z', g: 'M5 15l2-2h8l2 2-2 2H7z' };
+function seg7(el, n, col) {   // cifre a 7 segmenti, come sul tabellone
+  col = col || '#ff8a1f';
+  el.replaceChildren(...String(n).split('').map(d => {
+    const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '-1 0 22 30'); s.setAttribute('aria-hidden', 'true');
+    Object.keys(SEGP).forEach(k => { const on = (SEG[d] || '').indexOf(k) >= 0, p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', SEGP[k]); p.setAttribute('fill', on ? col : 'rgba(255,255,255,.07)'); if (on) p.setAttribute('style', 'filter:drop-shadow(0 0 3px ' + col + ')'); s.append(p); });
+    return s;
+  }));
+}
+var BOARD = {};   // var: server() puo chiamare busyOn prima di questa riga (configurazione all avvio)
+function boardInit() {
+  const sc = (k, lab, cls) => { const n = h('div', { class: 'seg7' }); BOARD[k] = n; seg7(n, '--');
+    return h('button', { type: 'button', class: 'sc' + (cls ? ' ' + cls : ''), title: 'Archivio ' + k, 'aria-label': 'Archivio ' + k, onclick: () => archive(k) }, h('small', {}, lab), n); };
+  const clk = h('div', { class: 'seg7' }); BOARD.crono = clk; seg7(clk, 24, '#ff5a1f');
+  const b = h('header', { class: 'board noprint', id: 'board' },
+    h('button', { type: 'button', class: 'brand', 'aria-label': 'Home', title: 'Home', onclick: () => home() }, 'Basket', h('span', {}, 'Archive')),
+    h('div', { class: 'scores' }, sc('esercizi', 'ESERCIZI'), sc('schemi', 'SCHEMI', 'hide-s'), h('div', { class: 'sc clock', 'aria-hidden': 'true' }, h('small', {}, 'CRONO'), clk), sc('allenamenti', 'ALLEN.')),
+    h('button', { type: 'button', class: 'bfb', 'aria-label': 'Idee / commenti', title: 'Idee / commenti', onclick: () => feedbackForm() }, ico('i-chat')));   // solo telefono: sostituisce il pulsante fisso della home
+  document.body.prepend(b); document.body.classList.add('hasboard');
+  setTimeout(() => ['esercizi', 'allenamenti', 'schemi'].forEach(k => getList(k).catch(() => {})), 1200);   // conteggi: si caricano dopo la prima pagina
+}
+
+// CANESTRO! messaggio animato dopo un salvataggio riuscito (la palla entra nel canestro). Con "riduci animazioni" resta fermo
+function swish(msg) {
+  const old = document.getElementById('swish'); if (old) old.remove();
+  const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 64 64'); s.setAttribute('aria-hidden', 'true');
+  const add = (tag, at) => { const e = document.createElementNS(SVGNS, tag); Object.keys(at).forEach(k => e.setAttribute(k, at[k])); s.append(e); return e; };
+  add('path', { d: 'M14 20h36', stroke: '#ff6b1f', 'stroke-width': '4' });
+  add('path', { class: 'net', d: 'M16 22l6 20h20l6-20M22 22l4 20M42 22l-4 20M32 22v20M18 30h28M20 36h24', stroke: '#fff', 'stroke-width': '1.5', fill: 'none', opacity: '.85' });
+  const g = add('g', { class: 'sb' }), u = document.createElementNS(SVGNS, 'use'); u.setAttribute('href', '#ball'); u.setAttribute('x', '22'); u.setAttribute('y', '0'); u.setAttribute('width', '20'); u.setAttribute('height', '20'); g.append(u);
+  const el = h('div', { id: 'swish', class: 'swish noprint', role: 'status', 'aria-live': 'polite' }, s, h('div', {}, h('b', {}, 'CANESTRO!'), h('small', {}, msg)));
+  document.body.append(el); setTimeout(() => el.remove(), 2800);
+}
+function boardCount(kind, n) { if (BOARD[kind]) seg7(BOARD[kind], n); }
+// cronometro: scende da 24 mentre il server lavora (caricamenti e salvataggi), poi torna a 24. Con "riduci animazioni" resta fermo
+var BUSY = 0, BUSYT = null, BUSYN = 24;
+function busyOn(d) {
+  BUSY = Math.max(0, (BUSY || 0) + d);
+  if (!BOARD || !BOARD.crono) return;
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (BUSY && !BUSYT && !still) BUSYT = setInterval(() => { BUSYN = BUSYN <= 0 ? 24 : BUSYN - 1; seg7(BOARD.crono, String(BUSYN).padStart(2, '0'), '#ff5a1f'); }, 120);
+  if (!BUSY && BUSYT) { clearInterval(BUSYT); BUSYT = null; BUSYN = 24; setTimeout(() => { if (!BUSYT) seg7(BOARD.crono, 24, '#ff5a1f'); }, 300); }
+}
+boardInit(); tabbarInit();
 startRoute();   // la configurazione (CONFIG_READY) si carica in parallelo
 </script>
 <script>
