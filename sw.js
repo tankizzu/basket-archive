@@ -13,7 +13,7 @@
 // Le cache dei caratteri, dei dati e delle immagini restano tra una versione e l'altra dell'app;
 // dati e immagini si cancellano con "Scollega questo dispositivo" (ponte.js).
 const PREFISSO = 'basket-archive-';
-const CACHE = PREFISSO + 'v32';
+const CACHE = PREFISSO + 'v33';
 // stessi nomi usati in ponte.js
 const CACHE_DATI = PREFISSO + 'dati';
 const CACHE_IMG = PREFISSO + 'img-v1';
@@ -28,11 +28,17 @@ const WIKI = ['01_blocchi_generici', '02a_portare_blocco_palla', '02b_portare_bl
   '10_blocco_verticale_2', '11_dai_e_vai', '11_dai_e_vai_2', '12_ribaltamento', '12_ribaltamento_2',
   '13_coppie_da_fermi', '14_coppie_in_corsa', '14_coppie_in_corsa_2', '14_coppie_in_corsa_3',
   '15_due_contro_uno', '16_passa_e_segui', '16_passa_e_segui_2', '17_passaggio_tre_tempi',
-  '19_tipi_di_passaggio', '20_smarcarsi_a_v', '20_smarcarsi_a_v_2',
-  '21_taglio_dietro', '21_taglio_dietro_2', '22_difesa_sotto', '23_difesa_cambio', '24_difesa_uscita_forte',
-  '25_difesa_contenimento_basso', '26_difesa_raddoppio', '27_difesa_forzare_fondo', '28_angolo_cieco',
-  '28_angolo_cieco_2', '29_angolo_orizzontale', '29_angolo_orizzontale_2', '30_usare_ricciolo',
-  '31_usare_uscita_fuori', '32_posizione_bloccante', '33_distanze_blocco', '34_tenere_la_palla'].map(n => 'wiki/' + n + '.png');
+  '19_tipi_di_passaggio', '20_smarcarsi_a_v', '20_smarcarsi_a_v_2', '21_taglio_dietro', '21_taglio_dietro_2',
+  '22_difesa_sotto', '23_difesa_cambio', '24_difesa_uscita_forte', '25_difesa_contenimento_basso',
+  '26_difesa_raddoppio', '27_difesa_forzare_fondo', '28_angolo_cieco', '28_angolo_cieco_2',
+  '29_angolo_orizzontale', '29_angolo_orizzontale_2', '30_usare_ricciolo', '31_usare_uscita_fuori',
+  '32_posizione_bloccante', '33_distanze_blocco', '34_tenere_la_palla', '35_terzo_tempo',
+  '36_tiro_dopo_ricezione', '38_tiro_vicino', '39_mikan', '40_tiro_a_coppie', '40_tiro_a_coppie_2',
+  '41_terzo_tempo_in_fila', '42_tiro_intorno_al_mondo', '43_palleggio_protezione', '44_palleggio_attaccare',
+  '45_palleggio_angolo', '45_palleggio_angolo_2', '46_slalom_coni', '47_arresto_perno', '49_palla_uomo_io',
+  '50_uscita_sul_tiratore', '51_aiuto_e_recupero', '51_aiuto_e_recupero_2', '52_tagliafuori',
+  '52_tagliafuori_2', '53_scivolamenti_zig_zag', '54_esercizio_uscita', '55_quattro_contro_quattro',
+  '55_quattro_contro_quattro_2'].map(n => 'wiki/' + n + '.png');
 const FILES = ['./', 'index.html', 'ponte.js', 'manifest.webmanifest', 'icona.svg',
   'icona-192.png', 'icona-512.png', 'icona-maskable-192.png', 'icona-maskable-512.png', 'icona-apple-180.png', ...WIKI];
 
