@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 2d063637163c...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 6c44d29a18b1...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -309,6 +309,179 @@ form.tform.tsideon{grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-item
 .wlist{display:grid;gap:6px}
 .wl{display:block;width:100%;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
 .wtext p{margin:0 0 12px;white-space:pre-wrap}
+.wtabw{margin:4px 0 18px;overflow-x:auto}
+.wtab{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);font-size:.95rem;line-height:1.4}
+.wtab th{background:var(--ink);color:var(--paper);text-align:left;padding:8px 12px;font-family:var(--fcond);font-size:1.05rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.wtab.werr th:first-child{background:var(--danger);color:var(--card)}
+.wtab td{padding:9px 12px;vertical-align:top;border-top:1px solid var(--line)}
+.wtab td:first-child{font-weight:700;border-left:5px solid var(--lane)}
+.wtab.werr td:first-child{border-left-color:var(--danger)}
+.wtab.werr td:last-child{font-style:italic}
+.wtab tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--paper) 55%,transparent)}
+@media (max-width:560px){
+ .wtab,.wtab tbody,.wtab tr,.wtab td{display:block;width:auto}
+ .wtab{border:0;background:none;border-radius:0}
+ .wtab thead{display:none}
+ .wtab tr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lane);border-radius:6px;margin:0 0 10px;padding:8px 12px}
+ .wtab.werr tr{border-left-color:var(--danger)}
+ .wtab tbody tr:nth-child(even) td{background:none}
+ .wtab td{border:0;padding:3px 0}
+ .wtab td:first-child{border:0;font-size:1rem;color:var(--lane);padding-bottom:6px}
+ .wtab.werr td:first-child{color:var(--danger)}
+ .wtab td+td::before{content:attr(data-l);display:block;font-family:var(--fcond);font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-style:normal}
+}
+/* WIKI A DOMANDE (vista Pagina) e WIKI IN CHAT: linguette Pagina/Chat in alto, scelta salvata sul dispositivo */
+.wmodebar{margin:-4px 0 16px}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.wtop > .back:not(.cr .back){margin-bottom:0}
+.wtop > .wmodebar{margin:0}
+.wint{max-width:70ch}
+.wint .wq3{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-family:var(--fcond);font-size:1.35rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.15;scroll-margin-top:calc(var(--boardh) + 16px)}
+.wint .wq3::before{content:"";flex:none;width:22px;height:5px;border-radius:3px;background:var(--wood)}
+.wint .wa{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.wint .wa > .jersey{width:40px;height:40px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 4px 10px rgba(0,0,0,.22)}
+.wint .wa > .jersey svg{width:20px;height:20px}
+.wint .wa > div{min-width:0}
+.wint .wa p{margin:0 0 12px;white-space:pre-wrap}
+.wint .wa .wfig{margin:4px 0 16px}
+.wint .wsec{animation:wfade .35s var(--ease,ease) both}
+.wblk{position:relative}
+.wblk > .wpen{position:absolute;right:-34px;top:0;width:30px;height:30px;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer;opacity:0;transition:opacity .15s}
+.wblk:hover > .wpen,.wpen:focus-visible{opacity:1}
+.wpen svg{width:18px;height:18px}
+.wfixes{display:flex;flex-direction:column;gap:10px;margin:2px 0 14px}
+.wfix{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:2px 0}
+.wfix .x,.wfix .ok{display:flex;gap:8px;align-items:flex-start;padding:2px 0 2px 10px;border-left:3px solid var(--danger)}
+.wfix .ok{border-left-color:var(--ok)}
+.wfix svg{flex:none;width:18px;height:18px;margin-top:2px}
+.wfix .x svg{color:var(--danger)}.wfix .ok svg{color:var(--ok)}
+.wfix .x{font-weight:700}
+.wfix .say{grid-column:1/-1;margin:0 0 0 13px;color:var(--mute);font-style:italic}
+.wfix .say b{font:700 .8rem var(--fcond);letter-spacing:.05em;text-transform:uppercase;font-style:normal;margin-right:6px}
+.wnext{display:flex;flex-direction:column;gap:8px;margin:22px 0 6px;max-width:70ch}
+.wnext button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 16px;border:0;border-radius:10px;background:var(--board);color:#fff;font:700 1.08rem var(--fcond);letter-spacing:.04em;text-transform:uppercase;text-align:left;cursor:pointer}
+.wnext button.main{background:var(--wood)}
+.wnext button::after{content:"\2192";font-size:1.2rem}
+.wnext button.soft{background:none;color:var(--ink);border:2px solid var(--line)}
+.wnext button.soft::after{content:"\2193"}
+.wnote{margin:0 0 12px;padding:6px 10px;border-left:3px dashed var(--wood);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.wnote small{display:block;font:700 .78rem var(--fcond);letter-spacing:.06em;text-transform:uppercase;color:var(--wood)}
+.wnote q{display:block;color:var(--mute);font-size:.88rem;quotes:"\201C" "\201D"}
+.wedit{margin:4px 0 14px;padding:12px;border-radius:10px;background:var(--card);box-shadow:var(--sh,0 2px 8px rgba(0,0,0,.12))}
+.wedit small{display:block;font:700 .8rem var(--fcond);letter-spacing:.06em;text-transform:uppercase;color:var(--wood);margin-bottom:4px}
+.wedit q{display:block;color:var(--mute);font-size:.9rem;margin-bottom:8px}
+.wedit textarea{width:100%;min-height:70px;border:2px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink)}
+.wedit .row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.wedit button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--board);color:#fff;font:700 1rem var(--fcond);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.wedit button.main{background:var(--wood)}
+.wlay{display:block}
+.wside{display:none}
+@media (min-width:1000px){
+ .wlay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
+ .wlay > .wmain{grid-column:2}
+ .wint,.wnext{max-width:none}
+ .wnext{max-width:72ch}
+ .wint .wa > div > .wblk:not(:has(.wfig)),.wint .wfixes{max-width:80ch}
+ .wside{display:flex;flex-direction:column;gap:6px;position:sticky;top:calc(var(--boardh) + 20px);max-height:calc(100vh - var(--boardh) - 40px);overflow-y:auto;padding:14px;border-radius:14px;box-shadow:var(--sh);background-color:var(--plank1);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.07) 46px 47px)}
+ .wside h4{margin:0 0 4px;font:700 1.1rem var(--fcond);letter-spacing:.06em;text-transform:uppercase}
+ .wside button{display:flex;gap:8px;align-items:center;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:var(--board);color:#cbbba6;font:700 .98rem var(--fcond);letter-spacing:.04em;text-transform:uppercase;text-align:left;cursor:pointer}
+ .wside button i{font-style:normal;color:#6b5d4f;min-width:1.2em}
+ .wside button.on{color:var(--led);box-shadow:inset 3px 0 0 var(--led)}
+ .wside button.on i{color:var(--led)}
+ .wside button.todo{opacity:.55}
+}
+@media (min-width:1300px){   /* schermo largo: le domande scorrono su piu colonne, come un giornale */
+ .wint{column-width:440px;column-gap:44px;column-rule:1px solid var(--line)}
+ .wint .wsec{animation:none}
+ .wint .wq3{break-after:avoid;margin-top:0;padding-top:22px}
+ .wint .wsec:first-child .wq3{padding-top:0}
+ .wint .wblk,.wint .wfix,.wint .wfig{break-inside:avoid}
+ .wint .wa > div > .wblk:not(:has(.wfig)),.wint .wfixes{max-width:none}
+ .wint .wfix{grid-template-columns:1fr}
+ .wint .wblk{padding-right:30px}
+ .wint .wblk > .wpen{right:-4px}
+}
+@media (max-width:999px){.wblk > .wpen{position:static;opacity:.5;float:right;margin:-4px -6px 0 4px}}
+@keyframes wfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wint .wsec{animation:none}}
+.wedit .row button{color:#fff}
+.wedit .row button:not(.main){background:none;color:var(--ink);border:2px solid var(--line)}
+@media (max-width:560px){.wfix{grid-template-columns:1fr}.wfix .ok{margin-left:0}}
+/* Wiki in modalita Chat (tipo WhatsApp, stile palazzetto) */
+.wc-win{display:flex;flex-direction:column;height:max(460px,calc(100dvh - var(--boardh) - 300px));min-height:0}
+.wc-head{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--board);color:#fff;border-bottom:4px solid var(--wood)}
+.wc-head b{display:block;font:700 1.15rem var(--fcond);letter-spacing:.06em;text-transform:uppercase}
+.wc-head small{display:block;color:var(--led);font:600 .85rem var(--fcond);letter-spacing:.05em;text-transform:uppercase}
+.wc-av{width:42px;height:42px;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.wc-av svg{width:20px;height:20px}.wc-av b{width:18px;height:18px;right:-5px;top:-5px;font-size:.72rem}
+.wc-all{margin-left:auto;min-height:36px;padding:4px 12px;border:2px solid #3a3128;border-radius:8px;background:none;color:#cbbba6;font:700 .9rem var(--fcond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.wc-ms{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:14px 12px;background-color:var(--plank1);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.06) 46px 47px),linear-gradient(rgba(255,250,242,.35),rgba(255,250,242,.35))}
+.wc-day{align-self:center;margin:4px 0 8px;padding:4px 12px;border-radius:6px;background:var(--board);color:var(--led);font:700 .82rem var(--fcond);letter-spacing:.08em;text-transform:uppercase}
+.wc-b{position:relative;max-width:min(84%,560px);padding:8px 12px 18px;border-radius:12px;background:var(--card);color:var(--ink);line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.08),0 2px 6px rgba(80,50,20,.12);animation:wfade .25s var(--ease,ease) both}
+.wc-b.c{align-self:flex-start;border-top-left-radius:3px;cursor:pointer}
+.wc-b.c::before{content:"";position:absolute;left:-7px;top:0;border:8px solid transparent;border-top-color:var(--card);border-right-color:var(--card);border-width:0 8px 8px 0}
+.wc-b.c:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+.wc-b.me{align-self:flex-end;background:#1e3a5f;color:#fff;border-top-right-radius:3px}
+.wc-b.me::before{content:"";position:absolute;right:-7px;top:0;border-style:solid;border-color:#1e3a5f transparent transparent #1e3a5f;border-width:8px 8px 0 0}
+.wc-b .t{position:absolute;right:10px;bottom:3px;font:600 .72rem var(--fcond);letter-spacing:.04em;color:var(--mute)}
+.wc-b.me .t{color:rgba(255,255,255,.7)}.wc-b.me .t i{font-style:normal;color:var(--led)}
+.wc-b strong{box-shadow:inset 0 -2px 0 var(--wood)}
+.wc-b.me strong{box-shadow:inset 0 -2px 0 var(--led)}
+.wc-b.img{padding:4px 4px 18px;max-width:min(84%,400px)}.wc-b.img figure{margin:0}.wc-b.img img{display:block;width:100%;border-radius:9px}
+.wc-b.img .wfig{margin:0}.wc-b.img .wcap{margin:6px 8px 0;font-size:.92rem}.wc-b.img .wrow{display:grid;gap:4px;grid-template-columns:1fr 1fr!important}
+.wc-b.fix .x,.wc-b.fix .ok{display:flex;gap:8px;align-items:flex-start;padding:1px 0 1px 9px;border-left:3px solid var(--danger);margin-bottom:5px}
+.wc-b.fix .ok{border-left-color:var(--ok)}
+.wc-b.fix .x{font-weight:700}
+.wc-b.fix svg{flex:none;width:17px;height:17px;margin-top:3px}.wc-b.fix .x svg{color:var(--danger)}.wc-b.fix .ok svg{color:var(--ok)}
+.wc-b.fix .say,.wc-b.fix div{font-style:normal}
+.wc-b.fix .say{font-style:italic;color:var(--mute);margin-left:12px}
+.wc-b small{display:block;font:700 .74rem var(--fcond);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.wc-b.nota{background:#2a4a73;border:2px dashed var(--led)}
+.wc-b.nota small{color:var(--led)}
+.wc-b.nota .q{display:block;margin:2px -4px 6px;padding:4px 8px;border-left:4px solid var(--led);border-radius:6px;background:rgba(0,0,0,.2);font-size:.86rem;color:#e9e1d6;max-height:4.2em;overflow:hidden}
+.wc-typ{align-self:flex-start;padding:11px 14px;border-radius:12px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.wc-typ span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--wood);animation:wbl 1s infinite}
+.wc-typ span:nth-child(2){animation-delay:.2s}.wc-typ span:nth-child(3){animation-delay:.4s}
+@keyframes wbl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.wc-foot{background:var(--board);padding:8px 10px 10px;border-top:1px solid #2a231c}
+.wc-sug{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.wc-sug:empty{display:none}
+.wc-sug button{flex:none;min-height:40px;padding:6px 14px;border:2px solid #3a3128;border-radius:10px;background:none;color:#e9e1d6;font:700 1rem var(--fcond);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.wc-sug button.main{background:var(--wood);border-color:var(--wood);color:#fff}
+.wc-quo{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;padding:6px 8px;border-left:4px solid var(--led);border-radius:6px;background:#231c16;color:#cbbba6;font-size:.88rem;max-height:5em;overflow:hidden}
+.wc-quo[hidden]{display:none}
+.wc-quo b{display:block;color:var(--led);font:700 .78rem var(--fcond);letter-spacing:.06em;text-transform:uppercase}
+.wc-quo button{margin-left:auto;border:0;background:none;color:#cbbba6;font-size:1.1rem;cursor:pointer}
+.wc-in{display:flex;gap:8px;align-items:flex-end}
+.wc-in textarea{flex:1;min-height:44px;max-height:110px;resize:none;border:0;border-radius:22px;padding:11px 16px;font:inherit;background:var(--card);color:var(--ink)}
+.wc-send{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--wood);color:#fff;display:grid;place-items:center;cursor:pointer}
+.wc-send svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.wc-b{animation:none}.wc-typ span{animation:none}}
+.wc-full{border-radius:14px;overflow:hidden;box-shadow:var(--sh);background:var(--board);max-width:860px;margin:0 auto;height:max(540px,calc(100vh - var(--boardh) - 190px))}
+.wc-back{display:none;border:0;background:none;color:#fff;font-size:1.5rem;cursor:pointer;padding:0 4px}
+.wc-tabs{margin-left:auto;display:flex;background:#231c16;border-radius:7px;padding:3px;gap:2px}
+.wc-tabs button{border:0;background:none;color:#cbbba6;font:700 .9rem var(--fcond);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:5px;cursor:pointer;min-height:34px}
+.wc-tabs button.on{background:var(--led);color:#1a0d02}
+.wc-full .wc-all{margin-left:6px}
+.wc-head small.st{color:var(--led)}
+.wc-b.wc-menu{cursor:default;min-width:min(84%,320px)}
+.wc-b.wc-menu p{margin:0 0 8px}
+.wc-opts{display:flex;flex-direction:column;gap:6px}
+.wc-opts button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:var(--board);color:#fff;font:700 1rem var(--fcond);letter-spacing:.04em;text-transform:uppercase;text-align:left;cursor:pointer}
+.wc-opts button::after{content:"\203A";font-size:1.3rem;color:var(--led)}
+.wc-opts button.main{background:var(--wood)}.wc-opts button.main::after{color:#fff}
+.wc-opts button:disabled{opacity:.45;cursor:default}
+.wc-day{max-width:90%;text-align:center}
+@media (max-width:999px){
+ body.wc-open main .back,body.wc-open .crumbs,body.wc-open h2.wc-h2,body.wc-open footer{display:none}
+ body.wc-open .wc-full{position:fixed;left:0;right:0;top:var(--boardh);bottom:calc(68px + env(safe-area-inset-bottom));height:auto;max-width:none;border-radius:0;z-index:25;box-shadow:none}
+ body.wc-open .wc-back{display:block;min-width:44px;min-height:44px}
+ .wc-tabs button,.wc-all,.wc-sug button{min-height:44px}
+ .wblk > .wpen{width:44px;height:44px;display:grid;place-items:center}
+ .wc-quo button{min-width:44px;min-height:44px}
+ body.wc-open .wc-head{padding:8px 10px;gap:8px}
+ body.wc-open .wc-head .wc-av{width:36px;height:36px}
+}
 a.wk{color:var(--lane);font-weight:700;cursor:pointer;text-decoration:underline}
 .wk.miss{color:var(--danger)}
 .crumbs{font-size:.9rem;color:var(--mute);margin:-6px 0 8px}.crumbs a{color:var(--lane)}
@@ -842,6 +1015,36 @@ body:not(.crmode) fieldset label:has(>input[type=radio]:focus-visible){outline:3
 @media (prefers-color-scheme:dark){body:not(.crmode) fieldset label:has(>input[type=radio]:focus-visible){outline-color:var(--led)}}
 .cr button:not(:disabled):not([aria-pressed=true]):not(.warn):not(.go):hover{border-color:var(--wood)}   /* creatore: bordo al passaggio del mouse arancio, --lane invariato */
 @media print{body.crmode,.cr.ph{background:#fff}}
+/* SCEGLI GLI ESERCIZI (approvato 13/12): angolo ritagliato con la spunta in alto a sinistra, solo sulle figurine in modalita scelta (aria-pressed) */
+main .fig[aria-pressed]::before{content:"";position:absolute;z-index:2;left:-10px;top:-10px;width:60px;height:60px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);pointer-events:none}
+main .fig[aria-pressed]::after{content:"";position:absolute;z-index:3;left:4px;top:4px;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);pointer-events:none}
+main .fig[aria-pressed] .band{padding-left:52px}
+main .fig[aria-pressed=true]{outline:3px solid var(--wood);outline-offset:-3px}
+main .fig[aria-pressed=true]::before{box-shadow:inset 0 0 0 3px var(--wood)}
+main .fig[aria-pressed=true]::after{background:var(--wood) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.3);animation:ftick .35s var(--ease) both}
+@keyframes ftick{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){main .fig[aria-pressed=true]::after{animation:none}}
+main .fig .pickmark{display:none}
+main .fig[aria-pressed]{container-type:inline-size}   /* figurine strette (zoom al minimo): angolo e gettone piu piccoli, sotto 110 px resta solo il numero */
+@container (max-width:139.98px){main .fig[aria-pressed]::before{left:-8px;top:-8px;width:40px;height:40px}main .fig[aria-pressed]::after{left:3px;top:3px;width:22px;height:22px;background-size:14px}main .fig[aria-pressed] .band{padding-left:34px}}
+@container (max-width:109.98px){main .fig[aria-pressed] .band>span:first-child{visibility:hidden}}
+/* FIGURINA CHE SI GIRA (13/12, idea di Stefano): solo PC con il mouse */
+@media (hover:hover) and (pointer:fine){
+main .grid{perspective:1400px}
+main .fig.fx{animation:none}main .fig.fx.flipping{animation:fflip .5s var(--ease)}
+main .fig .fback{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:var(--card);opacity:0;pointer-events:none;transition:opacity 0s .25s}
+main .fig.flipped .fback{opacity:1}
+main .fig .fback .band{flex:none}
+main .fig .fback .gifw{flex:1;min-height:0;display:grid;place-items:center;margin:8px;border-radius:8px;background:#fff;overflow:hidden}
+main .fig .fback img{width:100%;height:100%;object-fit:contain}
+main .fig .fback .fbt{padding:6px 10px 10px;font-family:var(--fcond);font-weight:700;text-transform:uppercase;font-size:.85rem;line-height:1.15}
+main .fig .fback .fbn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main .fig .fback .fbt small{display:block;font-family:inherit;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0;margin-top:4px}
+main .fig .fback.txt .gifw{background:none;place-items:start;padding:4px 2px;font-size:.85rem;line-height:1.35;color:var(--ink);overflow-wrap:anywhere;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.4em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.4em),transparent)}
+main .fig .fback .fbx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden;white-space:pre-line;text-align:left}
+main .fig .fback .fbr{display:block}
+}
+@keyframes fflip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) scale(1.04)}100%{transform:rotateY(0)}}
+@media (prefers-reduced-motion:reduce){main .fig.flipping{animation:none}main .fig .fback{transition:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wb{font-weight:700;text-decoration:underline;text-decoration-color:#e8892b;text-decoration-thickness:2px;text-underline-offset:3px}
 #fb .row{position:sticky;bottom:0;margin:0;padding:10px 0 2px;background:var(--card)}
@@ -1080,14 +1283,15 @@ Allena passaggio e ricezione in movimento: **chi passa segue la palla**, chi ric
 
 ## Errori comuni da correggere
 
-Guardare fisso il compagno prima di passare: il difensore capisce dove va la palla.
-Passaggi lenti e a parabola: il difensore ha il tempo di arrivare.
-Passare da fermi, senza il passo verso il compagno.
-Battuto a terra che rimbalza troppo vicino a chi passa: arriva alto e lento.
-Passare a un compagno marcato invece che a uno libero.
-Portare la palla dietro la testa nel passaggio sopra la testa.
-Dopo il passaggio restare fermi a guardare.
-Ricevere da fermi, senza andare incontro alla palla.
+| Errore | Correzione | Consiglio per il giocatore |
+| Guardare fisso il compagno prima di passare | Guardare il campo, non solo chi riceve | "Occhi in giro, il difensore non deve capire" |
+| Passaggi lenti e a parabola | Passaggi tesi e dritti al petto | "Passa forte, la palla deve fischiare" |
+| Passare da fermi | Fare un passo verso il compagno mentre si passa | "Passo e passa" |
+| Battuto a terra troppo vicino a chi passa | Far rimbalzare la palla a due terzi della distanza | "Rimbalzo vicino a chi riceve" |
+| Passare a un compagno marcato | Cercare prima il compagno libero | "Passa a chi è libero, non al tuo amico" |
+| Portare la palla dietro la testa nel passaggio sopra la testa | Palla sopra la fronte, gomiti avanti | "La palla resta davanti agli occhi" |
+| Restare fermi dopo il passaggio | Muoversi subito: tagliare o andare a bloccare | "Passa e muoviti" |
+| Ricevere da fermi | Andare incontro alla palla con le mani pronte | "Vai incontro alla palla" |
 
 Parole da usare con i ragazzi: **passo e passa**; **pollici giù**; **mani a bersaglio**; **vai incontro alla palla**; **passa e muoviti**.
 
@@ -1131,10 +1335,11 @@ Quando l'attaccante supera il difensore con un primo passo, gli scivolamenti non
 
 ## Errori comuni
 
-**Gambe dritte** e schiena piegata: si è lenti e sbilanciati.
-**Piedi uniti** o incrociati negli scivolamenti.
-**Saltare** a ogni finta.
-**Mani basse** e ferme.
+| Errore | Correzione | Consiglio per il giocatore |
+| Gambe dritte e schiena piegata: si è lenti | Piegare le ginocchia, schiena dritta | "Siediti sulla sedia" |
+| Piedi uniti o incrociati negli scivolamenti | Passi corti, i piedi non si toccano mai | "I talloni non si baciano" |
+| Saltare a ogni finta | Restare bassi, peso sulla punta dei piedi | "I piedi restano a terra" |
+| Mani basse e ferme | Una mano sulla palla, l'altra sulla linea di passaggio | "Mani attive" |
 </pagina>
 
 <pagina nome="difesa-sulla-palla" madre="fondamentali-difensivi" titolo="La difesa sulla palla">
@@ -1169,10 +1374,11 @@ si ferma a un braccio, **senza volare oltre**: chi esce troppo forte viene super
 
 ## Errori comuni
 
-**Troppo lontani**: l'attaccante tira libero.
-**Troppo vicini** contro un giocatore veloce: si viene superati al primo passo.
-**Allungare le mani** per rubare e restare sbilanciati.
-**Saltare sulla finta di tiro.**
+| Errore | Correzione | Consiglio per il giocatore |
+| Troppo lontani: l'attaccante tira libero | Stare a un braccio di distanza | "Un braccio, non di più" |
+| Troppo vicini a un giocatore veloce: superati al primo passo | Fare un passo indietro e chiudere la strada | "Prima la strada, poi la palla" |
+| Allungare le mani per rubare e restare sbilanciati | Muovere i piedi, le mani dopo | "Difendi con i piedi" |
+| Saltare sulla finta di tiro | Restare bassi, alzare solo la mano | "Salta solo quando lui salta" |
 </pagina>
 
 <pagina nome="difesa-lontano-dalla-palla" madre="fondamentali-difensivi" titolo="La difesa lontano dalla palla">
@@ -1206,10 +1412,11 @@ In difesa si parla sempre: **"palla!"** chi marca la palla, **"aiuto!"** chi è 
 
 ## Errori comuni
 
-**Guardare solo il proprio uomo** (e non vedere la palla che entra in area).
-**Guardare solo la palla** (e farsi tagliare alle spalle).
-**Restare attaccati al proprio uomo** sul lato debole, lasciando l'area vuota.
-**Non recuperare** dopo essere stati superati.
+| Errore | Correzione | Consiglio per il giocatore |
+| Guardare solo il proprio uomo | Vedere sempre anche la palla | "Vedi palla e uomo" |
+| Guardare solo la palla e farsi tagliare alle spalle | Indicare con le mani palla e uomo | "Pistole puntate: una sulla palla, una sull'uomo" |
+| Restare attaccati al proprio uomo sul lato debole | Scendere verso l'area in posizione di aiuto | "Lato debole, dentro l'area" |
+| Non recuperare dopo essere stati superati | Correre subito verso il canestro | "Superato? Corri verso il canestro" |
 </pagina>
 
 <pagina nome="tagliafuori-e-rimbalzo" madre="fondamentali-difensivi" titolo="Il tagliafuori e il rimbalzo">
@@ -1234,10 +1441,11 @@ Chi attacca cerca di **evitare il contatto**: una finta da una parte e via dall'
 
 ## Errori comuni
 
-**Guardare la palla** invece di cercare l'uomo.
-**Tagliafuori troppo vicino al canestro**: la palla rimbalza lontana, sopra la testa.
-**Prendere la palla con una mano sola** o tenerla bassa, dove la rubano.
-**Solo i lunghi a rimbalzo**: il rimbalzo è di tutti e cinque.
+| Errore | Correzione | Consiglio per il giocatore |
+| Guardare la palla invece di cercare l'uomo | Al tiro, trovare subito l'attaccante | "Al tiro, prima l'uomo" |
+| Tagliafuori troppo vicino al canestro | Bloccare lontano dal ferro | "Spingilo fuori dall'area" |
+| Prendere la palla con una mano sola o tenerla bassa | Due mani, palla alta sotto il mento | "Due mani e gomiti larghi" |
+| Solo i lunghi a rimbalzo | Tutti e cinque fanno tagliafuori | "Il rimbalzo è di tutti" |
 </pagina>
 
 <pagina nome="insegnare-la-difesa" madre="fondamentali-difensivi" titolo="Insegnare la difesa">
@@ -1277,9 +1485,10 @@ L'allenatore tira; ogni difensore deve trovare il suo attaccante, girarsi, tener
 
 ## Errori dell'allenatore
 
-**Esercizi troppo lunghi**: con la fatica la posizione peggiora e si impara male.
-**Allenare solo l'uno contro uno**: la difesa è di squadra.
-**Non premiare la difesa**: contare le palle recuperate, gli sfondamenti e i tagliafuori, non solo i canestri.
+| Errore | Perché è un problema | Cosa fare invece |
+| Esercizi troppo lunghi | Con la fatica la posizione peggiora e si impara male | Esercizi brevi e intensi, con pause |
+| Allenare solo l'uno contro uno | La difesa è di squadra | Aggiungere 2 contro 2 e 3 contro 3 con aiuti |
+| Premiare solo i canestri | Chi difende non si sente importante | Contare palle recuperate, sfondamenti e tagliafuori |
 
 Fonti: Breakthrough Basketball (posizione difensiva, uscite sul tiratore, posizioni di aiuto); Coach's Clipboard; NFHS (principi della difesa).
 </pagina>
@@ -1323,12 +1532,13 @@ La palla deve fare un **arco**: un tiro troppo teso trova un ferro piccolo, un t
 
 ## Errori comuni
 
-**Gomito aperto**: la palla va di lato. Si corregge tirando da vicino con una mano sola.
-**Mano guida che spinge**: la palla gira di lato. Si tira con la mano guida lontana dalla palla per qualche ripetizione.
-**Tiro solo con le braccia**: le gambe restano dritte, il tiro è corto e il gesto cambia da lontano. Si torna vicino al canestro.
-**Palla sul palmo**: il tiro non gira e non ha controllo.
-**Guardare la palla** invece del ferro.
-**Tirare troppo lontano** per l'età: il gesto si rovina per arrivare al ferro. Meglio un canestro più basso o una palla più piccola.
+| Errore | Correzione | Consiglio per il giocatore |
+| Gomito aperto: la palla va di lato | Tiri da vicino con una mano sola | "Gomito sotto la palla, punta il canestro" |
+| Mano guida che spinge: la palla gira di lato | Qualche tiro con la mano guida staccata dalla palla | "La mano guida tiene, non tira" |
+| Tiro solo con le braccia: il tiro è corto | Tornare vicino al canestro e piegare le gambe | "La forza parte dalle gambe" |
+| Palla sul palmo: il tiro non gira | Palla sui polpastrelli, spazio sotto il palmo | "Tra palla e mano deve passare un dito" |
+| Guardare la palla invece del ferro | Fissare il ferro prima di tirare | "Occhi sul ferro fino alla fine" |
+| Tirare troppo lontano per l'età | Canestro più basso o palla più piccola | "Prima segna da vicino, poi allontanati" |
 
 Nota: le regole qui sopra (spesso riassunte con la parola inglese BEEF: equilibrio, occhi, gomito, accompagnamento) sono una base. I grandi tiratori non sono tutti uguali; con i ragazzi conta prima di tutto che il gesto sia **ripetibile** e che la palla arrivi dritta e con un arco.
 </pagina>
@@ -1364,10 +1574,11 @@ Secondo il regolamento FIBA (articolo sui **passi**, in vigore dal 2017) un gioc
 
 ## Errori comuni
 
-**Passi sbagliati** (destro-sinistro scambiati): si torna a farli camminando, senza palla, contando "uno, due, su".
-**Salto in lungo** invece che in alto.
-**Mano sbagliata**: da sinistra si tira di destro e il difensore stoppa facilmente.
-**Guardare la palla** invece del quadratino.
+| Errore | Correzione | Consiglio per il giocatore |
+| Passi sbagliati (destro e sinistro scambiati) | Rifarli camminando, senza palla | "Uno, due, su" |
+| Salto in lungo invece che in alto | Ultimo passo corto, spinta verso l'alto | "Salta verso il ferro, non avanti" |
+| Mano sbagliata: da sinistra si tira di destro | Da sinistra si tira di sinistro | "Lato sinistro, mano sinistra" |
+| Guardare la palla invece del quadratino | Fissare l'angolo del quadratino sul tabellone | "Occhi sul quadratino" |
 </pagina>
 
 <pagina nome="tiro-dopo-ricezione" madre="tiro" titolo="Tirare dopo la ricezione e dopo il palleggio">
@@ -1399,9 +1610,10 @@ Il tiro dopo il palleggio è più difficile: si insegna dopo quello dalla ricezi
 
 ## Errori comuni
 
-**Ricevere con le gambe dritte.**
-**Abbassare la palla** dopo averla presa (si perde tempo e il difensore la tocca).
-**Arresto sbilanciato** in avanti o di lato: il tiro va dove va il corpo.
+| Errore | Correzione | Consiglio per il giocatore |
+| Ricevere con le gambe dritte | Ricevere già piegati | "Ricevi seduto, pronto a tirare" |
+| Abbassare la palla dopo averla presa | Tenerla alta, vicino alla posizione di tiro | "Prendi e tira, senza scendere" |
+| Arresto sbilanciato in avanti o di lato | Arresto con i piedi sotto le spalle | "Fermati dritto, poi tira" |
 </pagina>
 
 <pagina nome="scegliere-il-tiro" madre="tiro" titolo="Scegliere il tiro">
@@ -1428,9 +1640,10 @@ Chi riceve la palla si chiede, in quest'ordine: **posso tirare bene?** Se no: **
 
 ## Errori comuni
 
-**Tiro forzato** con il difensore addosso quando c'era un compagno libero.
-**Tiro troppo presto**, al primo passaggio, senza che la difesa si sia mossa.
-**Paura di tirare**: anche rinunciare a un tiro libero è un errore. I ragazzi devono sapere che un buon tiro sbagliato va bene.
+| Errore | Correzione | Consiglio per il giocatore |
+| Tiro forzato con il difensore addosso | Passare al compagno libero | "Libero tu, tira; marcato tu, passa" |
+| Tiro troppo presto, al primo passaggio | Far muovere la difesa prima di tirare | "Prima muovi la difesa" |
+| Paura di tirare | Ricordare che un buon tiro sbagliato va bene | "Se sei libero, tira" |
 </pagina>
 
 <pagina nome="tiro-libero" madre="tiro" titolo="Il tiro libero">
@@ -1494,10 +1707,11 @@ Un gioco: si gira tra cinque posizioni e si passa alla successiva solo se si seg
 
 ## Errori dell'allenatore
 
-**Far tirare da troppo lontano** prima che il gesto sia giusto.
-**Correggere tutto insieme**: si corregge una cosa per volta, la più importante (di solito gambe o gomito).
-**Pochi tiri**: il tiro si impara ripetendo. Negli esercizi ogni giocatore deve tirare molte volte, non aspettare in fila.
-**Allenare solo da fermi**: in partita si tira dopo una ricezione o un palleggio.
+| Errore | Perché è un problema | Cosa fare invece |
+| Far tirare da troppo lontano | Il gesto si rovina per arrivare al ferro | Tirare vicino finché il gesto è giusto |
+| Correggere tutto insieme | Il giocatore non sa a cosa pensare | Una correzione per volta, la più importante |
+| Pochi tiri | Il tiro si impara ripetendo | Esercizi dove tutti tirano molte volte |
+| Allenare solo da fermi | In partita si tira dopo ricezione o palleggio | Aggiungere tiri dopo passaggio e palleggio |
 
 Fonti: Breakthrough Basketball; Basketball for Coaches; Coach's Clipboard; regolamento FIBA (passi e tiri liberi).
 </pagina>
@@ -1537,12 +1751,13 @@ Un buon palleggiatore usa **destra e sinistra**. Chi sa palleggiare con una mano
 
 ## Errori comuni
 
-**Guardare la palla.**
-**Palla schiaffeggiata** con il palmo: si perde il controllo.
-**Palleggio alto** con il difensore vicino.
-**Palleggiare sempre con la stessa mano.**
-**Doppio palleggio**: palleggiare, prendere la palla con due mani e ripartire in palleggio. È infrazione.
-**Accompagnata** (palla tenuta sotto, con il palmo verso l'alto, e portata avanti): è infrazione.
+| Errore | Correzione | Consiglio per il giocatore |
+| Guardare la palla | Palleggiare contando le dita che l'allenatore alza | "Testa alta: guarda il campo" |
+| Palla schiaffeggiata con il palmo | Spingere la palla con i polpastrelli | "Spingi la palla, non batterla" |
+| Palleggio alto con il difensore vicino | Abbassarsi, palla sotto il ginocchio | "Difensore vicino, palleggio basso" |
+| Sempre la stessa mano | Esercizi solo con la mano debole | "Ogni giorno 5 minuti con la mano debole" |
+| Doppio palleggio (infrazione) | Fermare il palleggio solo quando si sa cosa fare dopo | "Se prendi la palla, ora passa o tira" |
+| Accompagnata (infrazione) | Mano sopra la palla, mai sotto | "La mano resta sopra la palla" |
 </pagina>
 
 <pagina nome="tipi-di-palleggio" madre="palleggio" titolo="I tipi di palleggio">
@@ -1610,9 +1825,10 @@ Regola per i ragazzi: **non si smette di palleggiare se non si sa già cosa fare
 
 ## Errori comuni
 
-**Palleggiare troppo**: la palla "si ferma" e la difesa si sistema.
-**Smettere di palleggiare troppo presto**, lontano dal canestro e senza un passaggio pronto.
-**Palleggiare verso l'angolo** o verso la linea laterale: le righe del campo fanno da difensore e aiutano il raddoppio.
+| Errore | Correzione | Consiglio per il giocatore |
+| Palleggiare troppo: la difesa si sistema | Ogni palleggio deve servire a qualcosa | "Palleggia per andare da qualche parte" |
+| Smettere di palleggiare troppo presto | Tenere il palleggio finché c'è un passaggio pronto | "Non fermarti senza sapere cosa fare" |
+| Palleggiare verso l'angolo o la linea laterale | Palleggiare verso il centro | "Le righe sono difensori" |
 </pagina>
 
 <pagina nome="insegnare-il-palleggio" madre="palleggio" titolo="Insegnare il palleggio">
@@ -1650,10 +1866,11 @@ Il palleggiatore porta la palla da un cono all'altro, cambiando direzione e mano
 
 ## Errori dell'allenatore
 
-**Pochi palloni**: nel palleggio serve una palla per giocatore, altrimenti si aspetta in fila.
-**Solo esercizi senza difesa**: il palleggio si usa contro un difensore.
-**Lasciare che usino solo la mano forte.**
-**Premiare il palleggio spettacolare** invece di quello utile.
+| Errore | Perché è un problema | Cosa fare invece |
+| Pochi palloni | Si aspetta in fila e si palleggia poco | Una palla per giocatore |
+| Solo esercizi senza difesa | In partita si palleggia contro un difensore | Aggiungere presto un difensore |
+| Lasciare usare solo la mano forte | Il difensore toglie quella mano | Esercizi solo con la mano debole |
+| Premiare il palleggio spettacolare | Si impara a palleggiare per mettersi in mostra | Lodare il palleggio che serve alla squadra |
 
 Fonti: Breakthrough Basketball; Coach's Clipboard; regolamento FIBA (infrazioni di palleggio).
 </pagina>
@@ -1720,10 +1937,11 @@ Spiegazione: il 5 blocca il D1; l'1 sfrutta il blocco in palleggio verso destra;
 
 ## Errori comuni
 
-**Bloccare in movimento** (fallo in attacco).
-**Bloccare il vuoto**, cioè lontano dal difensore.
-**Uscire dal blocco troppo presto.**
-**Dimenticarsi di rendersi pericolosi** dopo il blocco.
+| Errore | Correzione | Consiglio per il giocatore |
+| Bloccare in movimento (fallo in attacco) | Arrivare e fermarsi con i piedi larghi | "Fermo come un muro" |
+| Bloccare il vuoto, lontano dal difensore | Bloccare addosso al difensore | "Blocca l'uomo, non lo spazio" |
+| Uscire dal blocco troppo presto | Restare fermi finché il compagno è passato | "Aspetta che passi la spalla" |
+| Dimenticarsi di essere pericolosi dopo il blocco | Dopo il blocco tagliare o aprirsi | "Dopo il blocco, ricevi tu" |
 </pagina>
 
 <pagina nome="blocco-nel-dettaglio" madre="portare-un-blocco" titolo="Il blocco nel dettaglio">
@@ -1847,10 +2065,11 @@ Nel [[blocco-sulla-palla]] chi palleggia attacca in modo da obbligare il difenso
 
 ## Errori comuni
 
-**Non preparare** il blocco.
-**Partire prima** che il compagno sia fermo.
-**Passare largo.**
-Scegliere **sempre la stessa uscita** senza guardare il difensore.
+| Errore | Correzione | Consiglio per il giocatore |
+| Non preparare il blocco | Portare il difensore dalla parte opposta prima | "Prima porta via il difensore" |
+| Partire prima che il compagno sia fermo | Aspettare il blocco fermo | "Aspetta il muro" |
+| Passare largo | Passare spalla a spalla con chi blocca | "Spalla contro spalla" |
+| Uscire sempre allo stesso modo | Guardare il difensore e scegliere | "Leggi il difensore" |
 </pagina>
 
 <pagina nome="blocco-sulla-palla" madre="blocchi" titolo="Il blocco sulla palla">
@@ -2124,10 +2343,18 @@ function wikiImg(line) {   // riga [[immagine:FILE|titolo|didascalia]]: restitui
   fig.wikiW = ww;   // letta da wikiText, che applica la larghezza alla figura o al gruppo
   return fig;
 }
+function wikiTable(lines) {   // righe "| a | b | c |": la prima e l'intestazione; su telefono ogni riga diventa una scheda
+  const cells = l => l.replace(/^\|/, '').replace(/\|$/, '').split(/\|(?![^\[]*\]\])/).map(c => c.trim());
+  const head = cells(lines[0]), rows = lines.slice(1).map(cells);
+  return h('div', { class: 'wtabw' }, h('table', { class: /^(errore|infrazione)/i.test(head[0] || '') ? 'wtab werr' : 'wtab' },
+    h('thead', {}, h('tr', {}, head.map(c => h('th', {}, wikiLinks(c))))),
+    h('tbody', {}, rows.map(r => h('tr', {}, head.map((t, i) => h('td', { 'data-l': t }, wikiLinks(r[i] || ''))))))));
+}
 function wikiText(text) {
   return String(text).split(/\n\s*\n/).map(par => {
     if (/^## /.test(par)) return h('h3', { class: 'wsub' }, wikiLinks(par.slice(3).trim()));
     const lines = par.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length > 1 && lines.every(l => l.charAt(0) === '|')) return wikiTable(lines);
     // paragrafo fatto solo di righe immagine (piu una eventuale riga finale "Spiegazione:") = gruppo figura
     const sp = lines.length > 1 && /^Spiegazione:/.test(lines[lines.length - 1]) ? lines.pop().replace(/^Spiegazione:\s*/, '') : '';
     const figs = lines.map(wikiImg);
@@ -2150,7 +2377,7 @@ function wikiPath(p) {   // catena delle pagine madri (protetta da cicli)
 }
 const wikiChapter = p => { const path = wikiPath(p); return (path[0] || p).cat || ''; };
 const wlBtn = x => h('button', { class: 'wl', type: 'button', onclick: () => wikiPage(x.id) }, x.title, wikiKids(x.id).length ? h('small', { class: 'wn' }, wikiKids(x.id).length + ' pagine') : '');
-function wikiPage(id) {
+function wikiPageClassic(id) {   // pagina con testo continuo: la usa la vista "a domande" (wikiPageQ)
   setRoute('wiki/' + id);
   const p = wikiById(id); if (!p) { wikiHome(); return; }
   const path = wikiPath(p), kids = wikiKids(id);
@@ -2164,7 +2391,7 @@ function wikiPage(id) {
     kids.length ? h('div', {}, h('h3', { class: 'wcat' }, 'In questa sezione'), h('div', { class: 'wlist' }, kids.map(wlBtn))) : '',
     refs.length ? h('div', {}, h('h3', { class: 'wcat' }, 'Pagine che rimandano a questa'), h('div', { class: 'wlist' }, refs.map(x => h('button', { class: 'wl', type: 'button', onclick: () => wikiPage(x.id) }, x.title)))) : '');
 }
-function wikiHome() {
+function wikiHomeClassic() {
   setRoute('wiki');   // pagina principale: solo le pagine senza "parent", divise per capitolo. La ricerca guarda in tutte.
   const q = h('input', { type: 'search', placeholder: 'Cerca nella wiki\u2026', 'aria-label': 'Cerca nella wiki' }), box = h('div', { class: 'wikibox' });
   const draw = () => {
@@ -2185,6 +2412,215 @@ async function wiki() {
   if (!WIKI.length && !CONFIG_OK) await configReady();   // senza pagine interne serve il link della wiki esterna
   if (!WIKI.length && CONFIG.wiki) { window.open(CONFIG.wiki, '_blank'); return; }
   wikiHome();
+}
+
+/* =====================================================================
+   WIKI: due modi di leggerla, scelti con le linguette in alto (salvato su questo dispositivo).
+   - Pagina: ogni sottotitolo diventa una domanda, il coach (maglia col fischietto) risponde; su PC l'indice delle domande a destra.
+   - Chat: una conversazione tipo WhatsApp; il coach chiede di cosa parlare e propone gli argomenti come pulsanti.
+   In tutte e due si puo lasciare una "Nota per Claude" su un punto: va nel tab Commenti del foglio (come Idee / commenti).
+   ===================================================================== */
+const WSTILE = 'ba_wiki_stile';
+const wikiStile = () => { try { return localStorage.getItem(WSTILE) === 'chat' ? 'chat' : 'pagina'; } catch (e) { return 'pagina'; } };
+const WSV = { pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg>',
+  fis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><path d="M12.5 10.5L21 7v4l-7 2"/><path d="M4 6l2 2"/></svg>' };
+const wsvg = k => { const s = document.createElement('span'); s.innerHTML = WSV[k]; return s.firstChild; };
+const wnorm = s => String(s).replace(/\s+/g, ' ').trim();
+const wcut = s => s.length > 140 ? s.slice(0, 137) + '\u2026' : s;
+function wikiNota(p, citazione, commento) {   // la nota arriva nel tab Commenti del foglio
+  return server('sendFeedback', 'Wiki \u00b7 ' + (p ? p.title + ' (' + p.id + ')' : 'Wiki') + '\nPunto: \u00ab' + citazione + '\u00bb\nNota: ' + commento, 'Nota Wiki');
+}
+function wikiPutBar(id) {   // linguette Pagina/Chat sulla riga del pulsante indietro (risparmia spazio, soprattutto sul telefono)
+  const bk = app.querySelector(':scope > .back');
+  if (!bk) { const t = app.querySelector('h2'); if (t) t.after(wikiModeBar(id)); return; }
+  const row = h('div', { class: 'wtop' }); bk.replaceWith(row); row.append(bk, wikiModeBar(id));
+}
+function wikiSetStile(v, id) { try { localStorage.setItem(WSTILE, v); } catch (e) {} id ? wikiPage(id) : wikiHome(); }
+function wikiModeBar(id) {
+  return h('div', { class: 'atabs wmodebar', role: 'tablist', 'aria-label': 'Come leggere la Wiki' },
+    [['pagina', 'Pagina'], ['chat', 'Chat']].map(([v, l]) => h('button', { type: 'button', role: 'tab', class: wikiStile() === v ? 'on' : '', 'aria-selected': String(wikiStile() === v), onclick: () => wikiSetStile(v, id) }, l)));
+}
+const wikiAsk = s => { s = s.replace(/^\d+\.\s*/, '').replace(/\?+$/, ''); const l = s.charAt(0).toLowerCase() + s.slice(1);
+  return /^errori/i.test(s) ? 'Quali sono gli ' + l + '?' : /^(come|quando|perch|cosa|quale|dove)/i.test(s) ? s + '?' : 'E ' + l + '?'; };
+function wikiSections(text) {   // il testo diviso ai sottotitoli "## ..."
+  const out = [{ q: null, pars: [] }];
+  for (const par of String(text).split(/\n\s*\n/)) { const t = par.trim(); if (!t) continue;
+    if (/^## /.test(t)) out.push({ q: t.slice(3).trim(), pars: [] }); else out[out.length - 1].pars.push(t); }
+  return out.filter(s => s.q || s.pars.length);
+}
+const wikiCells = l => l.replace(/^\|/, '').replace(/\|$/, '').split(/\|(?![^\[]*\]\])/).map(c => c.trim());
+const wikiIsTable = lines => lines.length > 1 && lines.every(l => l.charAt(0) === '|');
+
+/* ---------- vista Pagina (a domande) ---------- */
+function wikiPageQ(id) {
+  wikiPageClassic(id);
+  const p = wikiById(id), box = app.querySelector('.wtext'); if (!p || !box) return;
+  wikiPutBar(id);
+  const blk = (node, plain) => {   // un blocco di testo con la matita per la nota
+    const w = h('div', { class: 'wblk' }, node);
+    w.prepend(h('button', { class: 'wpen', type: 'button', title: 'Nota per Claude', 'aria-label': 'Scrivi una nota su questo punto', onmousedown: e => e.preventDefault(), onclick: () => edit(w, plain || node.textContent) }, wsvg('pen')));
+    return w;
+  };
+  function edit(w, plain) {
+    app.querySelectorAll('.wedit').forEach(x => x.remove());
+    const sel = String(getSelection().toString() || '').trim(), full = wnorm(plain);
+    const cit = sel && full.includes(wnorm(sel)) ? wnorm(sel) : wcut(full);
+    const ta = h('textarea', { placeholder: 'Cosa cambieresti o aggiungeresti?', 'aria-label': 'Nota' }), msg = h('p', { class: 'msg', 'aria-live': 'polite' });
+    const go = h('button', { class: 'main', type: 'button', onclick: async () => {
+      const txt = ta.value.trim(); if (!txt) { ta.focus(); return; }
+      go.disabled = true; msg.textContent = 'Invio in corso\u2026';
+      try { await wikiNota(p, cit, txt);
+        box2.replaceWith(h('div', { class: 'wnote' }, h('small', {}, 'Nota per Claude \u00b7 inviata'), h('q', {}, cit), txt)); }
+      catch (e) { go.disabled = false; msg.className = 'msg err'; msg.textContent = 'Non inviata: ' + e.message; }
+    } }, 'Invia nota');
+    const box2 = h('div', { class: 'wedit' }, h('small', {}, 'Nota per Claude'), h('q', {}, cit), ta, msg,
+      h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => box2.remove() }, 'Annulla'), go));
+    w.append(box2); ta.focus();
+  }
+  function fixes(lines) {   // tabella errori: riga "errore" con la X rossa e riga "giusto" con la spunta verde
+    const hd = wikiCells(lines[0]);
+    return h('div', { class: 'wfixes' }, lines.slice(1).map(wikiCells).map(r => blk(h('div', { class: 'wfix' },
+      h('div', { class: 'x' }, wsvg('x'), h('span', {}, wikiLinks(r[0]))), h('div', { class: 'ok' }, wsvg('ok'), h('span', {}, wikiLinks(r[1] || ''))),
+      r[2] ? h('p', { class: 'say' }, h('b', {}, hd[2] || ''), wikiLinks(r[2])) : ''), r.join(' / '))));
+  }
+  function answer(pars) {
+    const body = h('div', {});
+    for (const par of pars) {
+      const lines = par.split('\n').map(l => l.trim()).filter(Boolean);
+      if (wikiIsTable(lines) && /^(errore|infrazione)/i.test(wikiCells(lines[0])[0] || '')) body.append(fixes(lines));
+      else body.append(blk(wikiText(par)[0], par.replace(/\[\[immagine:[^\]]*\]\]/g, '').replace(/\*\*/g, '')));
+    }
+    return h('div', { class: 'wa' }, h('div', { class: 'jersey', 'aria-hidden': 'true' }, wsvg('fis')), body);
+  }
+  const secs = wikiSections(p.text), int = h('div', { class: 'wint' }), next = h('div', { class: 'wnext' }), els = [];
+  const side = h('nav', { class: 'wside', 'aria-label': 'Domande di questa pagina' });
+  secs.forEach((S, i) => { const el = h('section', { class: 'wsec' }, S.q ? h('h3', { class: 'wq3' }, wikiAsk(S.q)) : '', answer(S.pars)); els[i] = el; int.append(el); });
+  const drawSide = act => side.replaceChildren(h('h4', {}, 'Le domande'), ...secs.map((S, i) => S.q ? h('button', { type: 'button', class: i === act ? 'on' : '', onclick: () => {
+    drawSide(i); (els[i].querySelector('.wq3') || els[i]).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, h('i', {}, '\u2713'), wikiAsk(S.q)) : ''));
+  drawSide(-1);
+  const path = wikiPath(p), up = path[path.length - 1], kids = wikiKids(id), sib = up ? wikiKids(up.id) : [], nx = sib[sib.findIndex(x => x.id === id) + 1];
+  kids.forEach((k, i) => next.append(h('button', { class: i === 0 ? 'main' : '', type: 'button', onclick: () => wikiPage(k.id) }, k.title)));
+  if (nx) next.append(h('button', { class: kids.length ? '' : 'main', type: 'button', onclick: () => wikiPage(nx.id) }, 'Avanti: ' + nx.title));
+  box.replaceWith(h('div', { class: 'wlay' }, secs.some(S => S.q) ? side : '', h('div', { class: 'wmain' }, int, next)));
+  app.className = 'w-full';   // su PC la pagina a domande usa tutto lo schermo
+  const kidsBox = [...app.querySelectorAll('.wcat')].find(x => x.textContent === 'In questa sezione'); if (kidsBox) kidsBox.parentNode.remove();   // le sottopagine sono nei pulsanti in fondo
+}
+
+/* ---------- vista Chat ---------- */
+let wikiChatPick = null;
+function wikiChat(startId) {
+  wikiHomeClassic();
+  const h2 = app.querySelector('h2');
+  let n = h2.nextSibling; while (n) { const x = n.nextSibling; n.remove(); n = x; }   // niente ricerca ne elenco: si parla col coach
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ms = h('div', { class: 'wc-ms', 'aria-live': 'polite' }), sugg = h('div', { class: 'wc-sug' }), quo = h('div', { class: 'wc-quo', hidden: true });
+  const ta = h('textarea', { rows: 1, placeholder: 'Nota per Claude\u2026', 'aria-label': 'Scrivi una nota per Claude' });
+  const st = h('small', { class: 'st' }, 'online');
+  const tabs = h('div', { class: 'wc-tabs', role: 'tablist', 'aria-label': 'Come leggere la Wiki' },
+    h('button', { type: 'button', role: 'tab', 'aria-selected': 'false', onclick: () => wikiSetStile('pagina', topicId) }, 'Pagina'), h('button', { type: 'button', role: 'tab', 'aria-selected': 'true', class: 'on' }, 'Chat'));
+  const allB = h('button', { class: 'wc-all', type: 'button', title: 'Mostra subito tutti i messaggi', onclick: () => { fast = true; clearTimeout(timer); const f = pending; pending = null; if (f) f(); fast = false; } }, 'Tutto');
+  const win = h('div', { class: 'wc-win wc-full' },
+    h('div', { class: 'wc-head' }, h('button', { class: 'wc-back', type: 'button', 'aria-label': 'Torna alla Home', onclick: () => home() }, '\u2190'),
+      h('div', { class: 'jersey wc-av', 'aria-hidden': 'true' }, wsvg('fis')), h('div', {}, h('b', {}, 'Coach'), st), tabs, allB),
+    ms, h('div', { class: 'wc-foot' }, sugg, quo, h('div', { class: 'wc-in' }, ta, h('button', { class: 'wc-send', type: 'button', 'aria-label': 'Invia nota', onclick: () => sendNote() }, wsvg('send')))));
+  h2.after(win); h2.classList.add('wc-h2');
+  document.body.classList.add('wc-open');   // show() la toglie quando si cambia pagina
+  let fast = RM, timer = null, pending = null, replyTo = null, replyPage = null, topicId = null, gen = 0;   // gen: numero della conversazione in corso (una scelta nuova ferma quella vecchia)
+  const tm = () => new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+  const scroll = () => { ms.scrollTop = ms.scrollHeight; };
+  const live = () => win.isConnected;
+  function bubble(cls, kids, plain) {
+    const b = h('div', { class: 'wc-b ' + cls }, kids), tx = b.textContent; b.append(h('span', { class: 't' }, tm()));
+    if (cls.charAt(0) === 'c' && cls.indexOf('wc-menu') < 0) { b.tabIndex = 0; b.title = 'Tocca per rispondere con una nota'; b.dataset.plain = wnorm(plain || tx).slice(0, 400); b.dataset.page = topicId || '';
+      b.addEventListener('click', e => { if (e.target.closest('a,button')) return; reply(b, String(getSelection()).trim()); });
+      b.addEventListener('keydown', e => { if (e.key === 'Enter') reply(b, ''); }); }
+    return b;
+  }
+  const add = el => { ms.append(el); scroll(); };
+  function reply(b, sel) {
+    const full = b.dataset.plain || ''; replyPage = b.dataset.page || topicId; replyTo = sel && full.includes(wnorm(sel)) ? wnorm(sel) : wcut(full);
+    quo.replaceChildren(h('span', {}, h('b', {}, sel ? 'Rispondi alla frase' : 'Rispondi al coach'), replyTo), h('button', { type: 'button', 'aria-label': 'Annulla risposta', onclick: () => { replyTo = null; quo.hidden = true; } }, '\u2715'));
+    quo.hidden = false; ta.focus();
+  }
+  async function sendNote() {
+    const txt = ta.value.trim(); if (!txt) { ta.focus(); return; }
+    const P = wikiById(replyPage || topicId || ''), cit = replyTo || '(senza citazione)', t = h('span', { class: 't' }, tm());
+    add(h('div', { class: 'wc-b me nota' }, h('small', {}, 'Nota per Claude' + (P ? ' \u00b7 ' + P.title : '')), h('span', { class: 'q' }, cit), txt, t));
+    ta.value = ''; replyTo = null; quo.hidden = true;
+    try { await wikiNota(P, cit, txt); t.append(h('i', {}, ' \u2713\u2713')); } catch (e) { t.append(' \u00b7 non inviata: ' + e.message); }
+  }
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendNote(); } });
+  const me = t => add(h('div', { class: 'wc-b me' }, t, h('span', { class: 't' }, tm(), h('i', {}, ' \u2713\u2713'))));
+  function say(makers, done) {   // il coach "scrive" i messaggi uno alla volta
+    let i = 0; const g = gen; st.textContent = 'sta scrivendo\u2026';
+    const step = () => { if (!live() || g !== gen) return;
+      if (i >= makers.length) { st.textContent = 'online'; pending = null; return done && done(); }
+      const mk = makers[i++];
+      if (fast) { add(mk()); return step(); }
+      const typ = h('div', { class: 'wc-typ' }, h('span'), h('span'), h('span')); add(typ);
+      const el = mk(), d = Math.min(1300, 380 + String(el.textContent).length * 5);
+      pending = () => { typ.remove(); add(el); fast = true; step(); fast = false; };
+      timer = setTimeout(() => { pending = null; typ.remove(); add(el); pending = () => { fast = true; step(); fast = false; }; timer = setTimeout(() => { pending = null; step(); }, 200); }, d); };
+    step();
+  }
+  function menu(text, items) {   // messaggio del coach con le scelte dentro
+    const box = h('div', { class: 'wc-opts' }, items.map(([label, fn, main]) => h('button', { type: 'button', class: main ? 'main' : '', onclick: () => { box.querySelectorAll('button').forEach(b => { b.disabled = true; }); fn(label); } }, label)));
+    return () => bubble('c wc-menu', [text ? h('p', {}, text) : '', box]);
+  }
+  function chunks(par) { const fr = par.match(/[^.!?]+[.!?]+[\x22\u00bb)]*\s*|[^.!?]+$/g) || [par], out = []; let c = '';
+    for (const f of fr) { if (c && c.length + f.length > 220) { out.push(c.trim()); c = ''; } c += f; } if (c.trim()) out.push(c.trim()); return out; }
+  function pageMsgs(S) { const out = [];
+    for (const par of S.pars) { const lines = par.split('\n').map(l => l.trim()).filter(Boolean);
+      if (wikiIsTable(lines)) {
+        const hd = wikiCells(lines[0]), err = /^(errore|infrazione)/i.test(hd[0] || '');
+        lines.slice(1).map(wikiCells).forEach(r => out.push(() => bubble('c fix', err ? [h('div', { class: 'x' }, wsvg('x'), h('span', {}, wikiLinks(r[0]))), h('div', { class: 'ok' }, wsvg('ok'), h('span', {}, wikiLinks(r[1] || ''))), r[2] ? h('div', { class: 'say' }, h('small', {}, hd[2] || ''), wikiLinks(r[2])) : '']
+          : [h('b', {}, wikiLinks(r[0])), hd.slice(1).map((x, i) => h('div', {}, h('small', {}, x), wikiLinks(r[i + 1] || '')))], r.join(' / '))));
+      } else if (lines.every(l => /^\[\[immagine:/.test(l) || /^Spiegazione:/.test(l))) out.push(() => bubble('c img', wikiText(par)[0], par.replace(/\[\[immagine:[^|\]]*\|?/g, '').replace(/\]\]/g, '')));
+      else lines.forEach(l => chunks(l).forEach(c => out.push(() => bubble('c', wikiLinks(c), c.replace(/\*\*/g, ''))))); }
+    return out; }
+  const low = t => t.charAt(0).toLowerCase() + t.slice(1);
+  function topic(id) {
+    const p = wikiById(id); if (!p) return hello();
+    topicId = id; add(h('div', { class: 'wc-day' }, p.title));
+    const secs = wikiSections(p.text);
+    const run = si => { const S = secs[si]; if (!S) return after(p);
+      if (S.q && si > 0) { const go = () => { sugg.replaceChildren(); me(wikiAsk(S.q)); say(pageMsgs(S), () => run(si + 1)); };
+        if (fast) return go();
+        sugg.replaceChildren(h('button', { class: 'main', type: 'button', onclick: go }, wikiAsk(S.q)), secs.length - si > 1 ? h('button', { type: 'button', onclick: () => { sugg.replaceChildren(); fast = true; go(); fast = false; } }, 'Dimmi tutto') : '');
+        return; }
+      say(pageMsgs(S), () => run(si + 1)); };
+    run(0);
+  }
+  function after(p) {
+    const up = wikiPath(p).slice(-1)[0], kids = wikiKids(p.id), sib = up ? wikiKids(up.id) : [], nx = sib[sib.findIndex(x => x.id === p.id) + 1];
+    const items = kids.map((k, i) => [k.title, l => pick(k.id, 'Parliamo di: ' + low(l)), i === 0]);
+    if (nx) items.push(['Avanti: ' + nx.title, () => pick(nx.id, 'Andiamo avanti: ' + low(nx.title)), !kids.length]);
+    if (up) items.push(['Torna a: ' + up.title, () => pick(up.id, 'Torniamo a: ' + low(up.title))]);
+    items.push(['Cambia argomento', () => { stop(); me('Cambiamo argomento'); hello(true); }]);
+    say([menu(kids.length ? 'Vuoi approfondire?' : 'E adesso?', items)]);
+  }
+  function stop() { gen++; clearTimeout(timer); pending = null; sugg.replaceChildren(); ms.querySelectorAll('.wc-typ').forEach(x => x.remove()); ms.querySelectorAll('.wc-opts button').forEach(b => { b.disabled = true; }); }
+  function pick(id, txt) { stop(); me(txt); setTimeout(() => topic(id), fast ? 0 : 250); }
+  function hello(again) {
+    topicId = null; const roots = WIKI.filter(p => !p.parent || !wikiById(p.parent));
+    say([() => bubble('c', again ? 'Certo. Di cosa vuoi parlare adesso?' : 'Ciao! Sono il coach. Di cosa vuoi parlare?'),
+      menu('', roots.map(p => [p.title, l => pick(p.id, 'Parliamo di: ' + low(l)), false]))]);
+  }
+  wikiChatPick = id => { const P = wikiById(id); if (P) pick(id, 'Parliamo di: ' + low(P.title)); };   // i collegamenti dentro la chat la continuano
+  if (startId && wikiById(startId)) say([() => bubble('c', 'Ciao! Sono il coach.')], () => pick(startId, 'Parliamo di: ' + low(wikiById(startId).title)));
+  else hello();
+}
+function wikiPage(id) {
+  if (wikiStile() !== 'chat') return wikiPageQ(id);
+  if (wikiChatPick && document.body.classList.contains('wc-open') && app.querySelector('.wc-full')) return wikiChatPick(id);
+  wikiChat(id);
+}
+function wikiHome() {
+  if (wikiStile() === 'chat') return wikiChat(null);
+  wikiHomeClassic(); wikiPutBar(null);
 }
 
 /* Tipi di scheda: esercizi e schemi (in futuro: allenamenti) */
@@ -2255,6 +2691,7 @@ function topSave(btn, out) {
 function show(...nodes) {   // la larghezza della colonna centrale dipende dalla pagina: moduli stretti, impaginazioni medie, archivi larghi
   app.replaceChildren(...nodes);
   document.body.classList.toggle('crmode', !!app.querySelector('.cr'));   // Drawing tool: niente tabellone ne barra in basso
+  document.body.classList.toggle('wc-open', !!app.querySelector('.wc-full'));   // Wiki in Chat: a schermo intero sul telefono
   if (typeof tabbarOn === 'function') tabbarOn();
   app.className = app.querySelector('form') ? 'w-form' : app.querySelector('.tview, .wtext, .wikibox') ? 'w-mid' : '';
   if (app.querySelector('.tview, form.tform')) app.classList.add('w-full');   // vista e modifica allenamento: tutta la pagina sopra 1100px (diagrammi grandi)
@@ -2566,9 +3003,36 @@ function card(d, pick, num, n) {   // figurina (esercizi e schemi) o allenamento
   if (d.__kind === 'allenamenti') return trCard(d, n);
   const on = !!(pick && pick.sel.has(d.ID)), nv = parseVars(d['Variabili']).length, ni = imgTokens(d['Immagine']).length;
   const marks = [d.__kind === 'schemi' && String(d['Stato'] || '').trim() === 'Copia' ? 'Copia' : '', d['Video'] ? '▶ animata' : '', ni > 1 ? ni + ' immagini' : '', nv ? nv + (nv > 1 ? ' variabili' : ' variabile') : ''].filter(Boolean);
-  return fig(d, { num, n, cls: on ? 'picked' : '', attrs: { 'aria-pressed': pick ? String(on) : null },
+  const el = fig(d, { num, n, cls: on ? 'picked' : '', attrs: { 'aria-pressed': pick ? String(on) : null },
     onclick: () => { if (!pick) { detail(d); return; } if (on) pick.sel.delete(d.ID); else pick.sel.set(d.ID, d); pick.redraw(); },
     extra: [on ? h('span', { class: 'pickmark', 'aria-hidden': 'true' }, '✓') : '', marks.length ? h('span', { class: 'fmarks' }, marks.map(x => h('span', { class: 'tag' }, x))) : ''] });
+  if (!pick) figFlip(el, d, num);
+  return el;
+}
+// FIGURINA CHE SI GIRA (solo PC con il mouse, non nella scelta degli esercizi): mouse fermo 250 ms = si gira e dietro mostra l animazione o lo svolgimento.
+// Il retro si crea al primo passaggio: la GIF si scarica solo allora. Il clic apre la scheda come prima
+const FLIPOK = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
+function figFlip(el, d, num) {
+  if (!FLIPOK) return;
+  let t = null;
+  const turn = on => { el.classList.add('fx'); el.classList.remove('flipping'); void el.offsetWidth; el.classList.add('flipping'); el.classList.toggle('flipped', on); };
+  el.addEventListener('mouseenter', () => { clearTimeout(t); t = setTimeout(() => { if (!el.isConnected) return; if (!el.querySelector('.fback')) el.append(figBack(d, num)); turn(true); }, 250); });
+  el.addEventListener('mouseleave', () => { clearTimeout(t); if (el.classList.contains('flipped')) turn(false); });
+  el.addEventListener('animationend', e => { if (e.animationName === 'fflip') el.classList.remove('flipping'); });
+}
+function figBack(d, num) {
+  const sv = String(d['Svolgimento'] || '').trim();
+  const txt = () => sv ? h('span', { class: 'fbx' }, sv) : h('span', { class: 'fbx' }, [['Obiettivo', d['Obiettivo']], ['Fase', d['Fase allenamento']], ['Età', d['Età/Categoria']]].filter(x => x[1]).map(([k, v]) => h('span', { class: 'fbr' }, h('b', {}, k + ': '), String(v))));
+  const sch = d.__kind === 'schemi', band = sch ? (split(d['Tipo'])[0] || 'Schema') : (split(d['Fondamentale'])[0] || 'Esercizio');
+  const small = h('small', {}, d['Video'] ? 'Animazione' : 'Svolgimento');
+  let box;
+  if (d['Video']) {   // due indirizzi di Drive, poi il testo
+    let k = 0; const im = h('img', { src: gifSrc(d['Video'], 0), alt: 'Animazione: ' + title(d), decoding: 'async' });
+    im.addEventListener('error', () => { k++; if (k < 2) im.src = gifSrc(d['Video'], k); else { box.replaceChildren(txt()); box.parentNode.classList.add('txt'); small.textContent = 'Svolgimento'; } });
+    box = h('span', { class: 'gifw' }, im);
+  } else box = h('span', { class: 'gifw' }, txt());
+  return h('span', { class: 'fback' + (d['Video'] ? '' : ' txt'), 'aria-hidden': 'true' },
+    h('span', { class: 'band' }, h('span', {}, band), num ? h('i', {}, '#' + num) : ''), box, h('span', { class: 'fbt' }, h('span', { class: 'fbn' }, title(d)), small));
 }
 
 const gifSrc = (v, k) => { const id = (String(v).match(/[-\w]{25,}/) || [v])[0]; return k ? 'https://drive.google.com/uc?export=view&id=' + id : 'https://lh3.googleusercontent.com/d/' + id; };
