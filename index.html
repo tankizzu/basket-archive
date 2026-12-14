@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 6c44d29a18b1...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 2f6b12ee86fe...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -175,6 +175,8 @@ textarea.grow{resize:vertical;min-height:4.5em;overflow:hidden}
 .taex{display:grid;gap:6px;padding:8px 10px;border:2px dashed var(--line);border-radius:4px}.taex h4{margin:0;font-size:1rem}
 .tvars{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.9rem}.tvars>span{font-weight:600}.tvars label{display:flex;gap:6px;align-items:center;font-weight:400}.tvars input[type=checkbox]{width:auto}
 .tvars input[type=radio]{width:auto}.tlr small{flex-basis:100%;color:var(--mute);font-size:.8rem}.tvpick{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:2px 0 6px 24px}.tvmode{display:flex;flex-wrap:wrap;gap:4px 14px}
+.tvlr{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--wood);padding:2px 0 2px 10px}.tvlr small{color:var(--mute);font-size:.8rem;font-weight:400}.tvlr>label{flex-wrap:wrap;row-gap:0}.tvlr>label small{flex-basis:100%;padding-left:22px}.tvlr .tlrn{max-width:46ch}label.tvlrs{flex-direction:row;padding:0 0 0 8px;border-left-width:2px}
+@media (pointer:coarse){.tvlr label,label.tvlrs{min-height:44px}}
 .tvimgs{display:flex;flex-wrap:wrap;gap:6px}.tvimgs label{flex-direction:column;gap:2px}.tvimgs img{width:72px;height:54px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}
 .dbtn-s{padding:7px 12px;font-size:.9rem;justify-self:start;border-color:var(--ok);color:var(--ok)}
 .srt{display:grid;gap:8px;padding:10px 12px;border:2px solid var(--wood);border-radius:4px;background:var(--card)}
@@ -390,16 +392,25 @@ form.tform.tsideon{grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-item
  .wside button.on i{color:var(--led)}
  .wside button.todo{opacity:.55}
 }
-@media (min-width:1300px){   /* schermo largo: le domande scorrono su piu colonne, come un giornale */
- .wint{column-width:440px;column-gap:44px;column-rule:1px solid var(--line)}
- .wint .wsec{animation:none}
- .wint .wq3{break-after:avoid;margin-top:0;padding-top:22px}
- .wint .wsec:first-child .wq3{padding-top:0}
- .wint .wblk,.wint .wfix,.wint .wfig{break-inside:avoid}
- .wint .wa > div > .wblk:not(:has(.wfig)),.wint .wfixes{max-width:none}
- .wint .wfix{grid-template-columns:1fr}
- .wint .wblk{padding-right:30px}
- .wint .wblk > .wpen{right:-4px}
+@media (min-width:1000px){   /* PC: una domanda alla volta, scelta dal pannello a sinistra */
+ .wone .wsec{display:none}
+ .wone .wsec.on{display:block}
+ .wone .wsec:not(:has(.wq3)){padding-bottom:16px;margin-bottom:6px;border-bottom:2px solid var(--line)}
+ .wone .wsec.on .wq3{margin-top:18px}
+ .wone .wq3:focus{outline:none}
+ .wone .wnext{display:none}
+ .wone .wnext.last{display:flex}
+ .wstep{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+ .wstep button{min-height:48px;padding:10px 18px;border:0;border-radius:10px;background:var(--board);color:#fff;font:700 1.05rem var(--fcond);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+ .wstep button.main{background:var(--wood)}
+ .wstep small{margin-left:auto;font:700 1rem var(--fcond);letter-spacing:.05em;color:var(--mute)}
+}
+@media (max-width:999px){.wstep{display:none}}
+@media (min-width:1000px){.wint .wblk{padding-right:36px}.wint .wblk > .wpen{right:0}}
+@media (min-width:1300px){   /* schermo largo: testo a sinistra, diagrammi e immagini accanto */
+ .wint .wa > div:not(.jersey){display:grid;grid-template-columns:minmax(0,74ch) minmax(300px,1fr);column-gap:48px;grid-auto-flow:row dense;align-items:start}
+ .wint .wa > div:not(.jersey) > *{grid-column:1}
+ .wint .wa > div:not(.jersey) > .wblk:has(.wfig){grid-column:2;grid-row:span 8}
 }
 @media (max-width:999px){.wblk > .wpen{position:static;opacity:.5;float:right;margin:-4px -6px 0 4px}}
 @keyframes wfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -728,6 +739,7 @@ html:has(.cr.ph),body:has(.cr.ph){overflow:hidden;overscroll-behavior:none}
 @media (pointer:coarse){.cr #radial .numgrid{grid-template-columns:repeat(5,40px)}
 .cr #radial .numgrid button{width:40px;height:40px;margin:0}}
 .cr #radial button{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.cr #radial button.hoop[aria-pressed=true]{background:#c2410c;color:#fff;border-color:#c2410c}
 .cr #radial button.sw{width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid #fff;outline:1px solid #13202c}
 @media (pointer:coarse){.cr #radial button{width:42px;height:42px;margin:-21px 0 0 -21px}
 .cr #radial button.sw{width:38px;height:38px;margin:-19px 0 0 -19px}}
@@ -2498,13 +2510,27 @@ function wikiPageQ(id) {
   const secs = wikiSections(p.text), int = h('div', { class: 'wint' }), next = h('div', { class: 'wnext' }), els = [];
   const side = h('nav', { class: 'wside', 'aria-label': 'Domande di questa pagina' });
   secs.forEach((S, i) => { const el = h('section', { class: 'wsec' }, S.q ? h('h3', { class: 'wq3' }, wikiAsk(S.q)) : '', answer(S.pars)); els[i] = el; int.append(el); });
-  const drawSide = act => side.replaceChildren(h('h4', {}, 'Le domande'), ...secs.map((S, i) => S.q ? h('button', { type: 'button', class: i === act ? 'on' : '', onclick: () => {
-    drawSide(i); (els[i].querySelector('.wq3') || els[i]).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, h('i', {}, '\u2713'), wikiAsk(S.q)) : ''));
-  drawSide(-1);
+  // PC: una domanda alla volta (scelta di Stefano 14/12). L'introduzione resta sempre in alto; sul telefono si vedono tutte (CSS).
+  const steps = secs.map((S, i) => i).filter(i => secs[i].q), stepBar = h('div', { class: 'wstep' });
+  const drawSide = act => side.replaceChildren(h('h4', {}, 'Le domande'), ...steps.map(i => h('button', { type: 'button', class: i === act ? 'on' : '', 'aria-current': i === act ? 'step' : 'false', onclick: () => showQ(i, true) }, h('i', {}, '\u2713'), wikiAsk(secs[i].q))));
+  function showQ(i, user) {   // user: scelta col clic, sposta lo sguardo (e il focus) sulla domanda
+    const k = steps.indexOf(i);
+    els.forEach((el, j) => el.classList.toggle('on', j === i || !secs[j].q));
+    drawSide(i);
+    stepBar.replaceChildren(k > 0 ? h('button', { type: 'button', onclick: () => showQ(steps[k - 1], true) }, '\u2190 Indietro') : '',
+      k < steps.length - 1 ? h('button', { class: 'main', type: 'button', onclick: () => showQ(steps[k + 1], true) }, wikiAsk(secs[steps[k + 1]].q) + ' \u2192') : '',
+      h('small', {}, (k + 1) + ' di ' + steps.length));
+    next.classList.toggle('last', k === steps.length - 1);
+    if (!user) return;
+    const q = els[i].querySelector('.wq3'); if (!q) return;
+    const r = q.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.45) q.scrollIntoView({ block: 'start' });
+    q.tabIndex = -1; q.focus({ preventScroll: true });
+  }
   const path = wikiPath(p), up = path[path.length - 1], kids = wikiKids(id), sib = up ? wikiKids(up.id) : [], nx = sib[sib.findIndex(x => x.id === id) + 1];
   kids.forEach((k, i) => next.append(h('button', { class: i === 0 ? 'main' : '', type: 'button', onclick: () => wikiPage(k.id) }, k.title)));
   if (nx) next.append(h('button', { class: kids.length ? '' : 'main', type: 'button', onclick: () => wikiPage(nx.id) }, 'Avanti: ' + nx.title));
-  box.replaceWith(h('div', { class: 'wlay' }, secs.some(S => S.q) ? side : '', h('div', { class: 'wmain' }, int, next)));
+  box.replaceWith(h('div', { class: 'wlay' + (steps.length ? ' wone' : '') }, steps.length ? side : '', h('div', { class: 'wmain' }, int, steps.length > 1 ? stepBar : '', next)));
+  if (steps.length) showQ(steps[0], false);
   app.className = 'w-full';   // su PC la pagina a domande usa tutto lo schermo
   const kidsBox = [...app.querySelectorAll('.wcat')].find(x => x.textContent === 'In questa sezione'); if (kidsBox) kidsBox.parentNode.remove();   // le sottopagine sono nei pulsanti in fondo
 }
@@ -4745,7 +4771,8 @@ host.querySelectorAll('[data-ctx]').forEach(b => {
 });
 // GUARDA IL CANESTRO (prima voce delle Posizioni rapide): riacceso, gira subito i giocatori del frame corrente; durante il play cambia solo la scelta
 const hoopBtn = $('hoopbtn'); hoopBtn.setAttribute('aria-checked', String(hoopOn));
-hoopBtn.onclick = () => {
+// stessa scelta dal menu a torta del giocatore (quinto pulsante): una sola funzione, un solo Annulla
+function toggleHoop() {
   if (busy()) return;
   hoopOn = !hoopOn; hoopBtn.setAttribute('aria-checked', String(hoopOn));
   try { localStorage.setItem('bk_hoop', hoopOn ? '1' : '0'); } catch (e) { }
@@ -4754,7 +4781,11 @@ hoopBtn.onclick = () => {
     if (todo.length) { snap(); todo.forEach(el => setPose(el, cur, { a: q(el) })); render(); }
   }
   say(hoopOn ? 'Guarda il canestro acceso: gli attaccanti si girano verso il canestro, i difensori liberi gli danno le spalle.' : 'Guarda il canestro spento: i giocatori tengono la loro rotazione.');
-};
+  if (!radial.hidden) updRadial();   // menu a torta aperto: il quinto pulsante segue la scelta
+}
+hoopBtn.onclick = toggleHoop;
+// icona del canestro (tabellone, ferro e retina); spento = barra rossa obliqua
+const HOOPSVG = on => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="2.5" width="17" height="10" rx="1.2"/><rect x="9" y="6.5" width="6" height="4" stroke-width="1.5"/><path d="M7 13.5h10"/><path d="M8 13.5l1.5 7h5l1.5-7"/><path d="M10.5 13.5l1.5 7 1.5-7" stroke-width="1.3"/>' + (on ? '' : '<path d="M4 20L20 4" stroke="#dc2626" stroke-width="2.6"/>') + '</svg>';
 
 const AT = ' La freccia resta nel frame in cui la disegni. Non si aggancia a coni e attrezzatura. Tocca un elemento per selezionarlo; per spostarlo scegli lo strumento Sposta (la manina).';
 const TUT = {
@@ -5307,6 +5338,7 @@ function updRadial() {
     items.push({ t: '\u21c4', tip: el.t === 'att' ? 'Passa a difesa' : 'Passa ad attacco', fn: () => swapAD(el) });
     items.push({ t: String(el.n), tip: 'Cambia numero', fn: () => { rmode = 'num'; } });
     items.push({ t: el.role || 'R', tip: 'Ruolo al posto del numero', fn: () => { rmode = 'role'; } });
+    items.push({ svg: HOOPSVG(hoopOn), cls: 'hoop', pr: hoopOn, tip: 'Guarda il canestro: ' + (hoopOn ? 'acceso' : 'spento'), fn: toggleHoop });   // quinto: dopo i 4 di sempre
   } else if (rmode === 'col') {
     RSW.forEach(cc => items.push({ sw: 1, t: '', tip: 'Colore', st: 'background:' + cc, fn: () => { snap(); el.col = cc; rmode = 'main'; } }));
     items.push({ sw: 1, t: '\u21ba', tip: 'Colore di squadra', st: 'background:#fff;color:#13202c', fn: () => { snap(); delete el.col; rmode = 'main'; } });
@@ -5315,15 +5347,16 @@ function updRadial() {
     RROLES.forEach(rr => items.push({ t: rr, tip: rr === '#' ? 'Torna al numero' : RNAME[rr], fn: () => { snap(); if (rr === '#') delete el.role; else el.role = rr; rmode = 'main'; } }));
     items.push({ t: '\u2039', tip: 'Indietro', fn: () => { rmode = 'main'; } });
   }
-  const n = items.length, step = n <= 4 ? 0.85 : 0.62, R = n <= 4 ? 60 : 68, w = wr.width, h = wr.height;
+  const n = rmode === 'main' ? 4 : items.length, step = n <= 4 ? 0.85 : 0.62, R = n <= 4 ? 60 : 68, w = wr.width, h = wr.height;   // main: i 4 pulsanti restano dove erano, il quinto va nello slot successivo dell arco
   radial.replaceChildren();
   items.forEach((it, i) => {
     const an = back + (i - (n - 1) / 2) * step;
     let bx = ox + Math.cos(an) * R, by = oy + Math.sin(an) * R;
     bx = Math.min(w - 20, Math.max(20, bx)); by = Math.min(h - 20, Math.max(20, by));
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = it.t; b.title = it.tip; b.setAttribute('aria-label', it.tip);
-    if (it.sw) b.className = 'sw'; b.style.left = bx + 'px'; b.style.top = by + 'px'; if (it.st) b.style.cssText += ';' + it.st;
-    b.onclick = ev => { ev.stopPropagation(); it.fn(); render(); };
+    const b = document.createElement('button'); b.type = 'button'; if (it.svg) b.innerHTML = it.svg; else b.textContent = it.t; b.title = it.tip; b.setAttribute('aria-label', it.tip);
+    if (it.pr != null) b.setAttribute('aria-pressed', String(!!it.pr));
+    if (it.sw) b.className = 'sw'; if (it.cls) b.className = it.cls; b.style.left = bx + 'px'; b.style.top = by + 'px'; if (it.st) b.style.cssText += ';' + it.st;
+    b.onclick = ev => { ev.stopPropagation(); it.fn(); render(); if (it.cls && !ev.detail) { const nb = radial.querySelector('button.' + it.cls); if (nb) nb.focus(); } };   // da tastiera il focus resta sul pulsante ricostruito
     radial.append(b);
   });
   radial.hidden = false;
@@ -6317,11 +6350,15 @@ const vtNote = (it, e, att, all) => { if (!e || isVarIt(it) || !Array.isArray(it
 // Variabili con immagini stampate nella striscia del loro esercizio: it.vin = [{ k: vtKey, s: [indici immagini] }] sulla prima copia dell esercizio
 const vinOf = (it, k) => (Array.isArray(it.vin) ? it.vin : []).find(x => x && x.k === k) || null;
 const firstCopy = (it, e, all) => !all || all.find(o => !isVarIt(o) && exOf(o.id) === e) === it;
-const vinVars = (it, e, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const x = !vtText(v, false) && vinOf(it, vtKey(v, i)); return x ? { v, i, imgs: selImgs(varImgs(v), x.s) } : null; }).filter(Boolean); };
+const vinVars = (it, e, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const x = !vtText(v, false) && vinOf(it, vtKey(v, i)); return x ? { v, i, imgs: selImgs(varImgs(v), x.s), lr: x.lr ? 1 : 0 } : null; }).filter(Boolean); };
 // SOLO SCRITTO: voce del programma senza diagrammi (it.txt = 1, assente = voce normale). vt, vin, s, lr, lrp e lrn restano nei dati
-const stripImgs = (it, e, all) => it.txt ? [] : exImgs(it, e, all).concat(...vinVars(it, e, all).map(x => x.imgs));   // immagini della striscia: esercizio, poi variabili interne
+const stripImgs = (it, e, all, orig) => it.txt ? [] : exImgs(it, e, all).concat(...vinVars(it, e, all).map(x => x.lr && !it.lr && !orig ? x.imgs.concat(vinMir(x).mir) : x.imgs));   // orig = senza gli specchiati (riga nella modifica)   // immagini della striscia: esercizio, poi variabili interne
 // Variabili da scrivere sotto lo svolgimento: [nome, testo]. Solo scritta scelte in it.vt e, fuori dalla attivazione, quelle interne (it.vin)
-const varNotes = (it, e, att, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const k = vtKey(v, i), on = vtText(v, att) ? Array.isArray(it.vt) && it.vt.indexOf(k) >= 0 : !att && !!vinOf(it, k); return on ? [vtName(v, i), String(v.testo || '').trim()] : null; }).filter(Boolean); };
+const varNotes = (it, e, att, all) => { if (!e || isVarIt(it) || !firstCopy(it, e, all)) return []; return parseVars(e['Variabili']).map((v, i) => { const k = vtKey(v, i), on = vtText(v, att) ? Array.isArray(it.vt) && it.vt.indexOf(k) >= 0 : !att && !!vinOf(it, k); if (!on) return null;
+  let n = vtName(v, i), t = String(v.testo || '').trim(); const opp = () => { t = (t ? t + ' · ' : '') + 'eseguire anche sul lato opposto'; };
+  if (vtText(v, att)) { if (Array.isArray(it.vtlr) && it.vtlr.indexOf(k) >= 0) opp(); }   // solo scritta con Sinistra e destra (it.vtlr)
+  else { const x = vinOf(it, k); if (x && x.lr && !it.lr) { const m = it.txt ? { mir: [] } : vinMir({ v, imgs: selImgs(varImgs(v), x.s) }); const st = m.mir.length ? stripImgs(it, e, all).slice(0, SHEET_MAXIMG) : []; if (m.mir.some(u => st.indexOf(u) >= 0)) n += ' (' + (m.side === 'R' ? 'lato destro / lato sinistro' : m.side === 'L' ? 'lato sinistro / lato destro' : 'lato 1 / lato 2') + ')'; else opp(); } }   // nella striscia con Sinistra e destra (vin[].lr)
+  return [n, t]; }).filter(Boolean); };
 // DOPO MODIFICA ESERCIZIO: il programma aperto segue la nuova versione della scheda (old = scheda di partenza, cur = scheda nuova)
 const varNm = v => String((v && v.nome) || '').trim();
 const txNorm = s => String(s || '').split('\r').join('').trim();   // confronto dei testi senza differenze di fine riga
@@ -6372,15 +6409,16 @@ function progFollow(prog, old, cur, varItems, pend) {   // pend (facoltativo) = 
   // scelte dentro le voci esercizio: inAtt = attivazione (tutte le variabili in vt)
   const follow = (it, inAtt, plus) => {
     const had = Array.isArray(it.vt), vt = [], add = k => { const x = vtKey(nv[k], k); if (vt.indexOf(x) < 0) vt.push(x); };
+    const lr0 = Array.isArray(it.vtlr) ? it.vtlr : [], lr1 = [], addLr = k => { const x = vtKey(nv[k], k); if (lr1.indexOf(x) < 0) lr1.push(x); };   // Sinistra e destra delle solo scritta (vtlr) segue i nomi nuovi
     (had ? it.vt : []).forEach(x => ov.forEach((v, i) => {
       if (m[i] < 0 || vtKey(v, i) !== x || !vtText(v, inAtt)) return;
-      if (vtText(nv[m[i]], inAtt)) add(m[i]); else if (it === first) toOwn.push(m[i]);   // ora con immagini: voce sua
+      if (vtText(nv[m[i]], inAtt)) { add(m[i]); if (lr0.indexOf(x) >= 0) addLr(m[i]); } else if (it === first) toOwn.push(m[i]);   // ora con immagini: voce sua
     }));
     if (!inAtt && Array.isArray(it.vin)) {
       const vin = [];
       it.vin.forEach(x => ov.forEach((v, i) => {
         if (!x || m[i] < 0 || vtKey(v, i) !== x.k || !hasImg(v)) return;
-        const k = m[i]; if (!hasImg(nv[k])) { add(k); return; }   // ora solo scritta
+        const k = m[i]; if (!hasImg(nv[k])) { add(k); if (x.lr) addLr(k); return; }   // ora solo scritta
         const y = Object.assign({}, x, { k: vtKey(nv[k], k) }); sFollow(y, v, nv[k]);
         if (!vin.some(z => z.k === y.k)) vin.push(y);
       }));
@@ -6388,6 +6426,7 @@ function progFollow(prog, old, cur, varItems, pend) {   // pend (facoltativo) = 
     }
     plus.forEach(add);
     if (had || vt.length) it.vt = vt;
+    if (lr1.length) it.vtlr = lr1; else delete it.vtlr;
   };
   ex.forEach(it => follow(it, false, it === first ? toVt : []));
   att.forEach(it => follow(it, true, news));
@@ -6406,10 +6445,13 @@ const LRC = {}, LRP = {};   // cache: chiave -> { ids: ID Drive delle immagini d
 const driveId = u => (String(u || '').match(/[-\w]{25,}/) || [''])[0];
 function lrSrcs(it, e, all) {
   if (!e || it.txt) return [];   // solo scritto: niente da specchiare, resta una riga con la nota
-  const vs = v => v && v.dg ? [{ key: 'v' + v.dg, get: () => server('getVarDiagram', v.dg), ids: Array.isArray(v.dimg) ? v.dimg : [] }] : [];
-  if (isVarIt(it)) { const f = varOf(it, e, all); return f ? vs(f.v) : []; }
-  return (e.HaDiagramma ? [{ key: 'e' + e.ID, get: () => server('getDiagram', e.ID, 'esercizi'), ids: null }] : []).concat(...vinVars(it, e, all).map(x => vs(x.v)));
+  if (isVarIt(it)) { const f = varOf(it, e, all); return f ? varSrc(f.v) : []; }
+  return (e.HaDiagramma ? [{ key: 'e' + e.ID, get: () => server('getDiagram', e.ID, 'esercizi'), ids: null }] : []).concat(...vinVars(it, e, all).map(x => varSrc(x.v)));
 }
+const varSrc = v => v && v.dg ? [{ key: 'v' + v.dg, get: () => server('getVarDiagram', v.dg), ids: Array.isArray(v.dimg) ? v.dimg : [] }] : [];   // diagramma modificabile di una variabile
+// SINISTRA E DESTRA DI UNA SOLA VARIABILE nella striscia (it.vin[].lr = 1), se la voce non ha gia Sinistra e destra: si specchiano solo le sue immagini, i minuti non cambiano
+const vinLr = (it, e, all) => it.lr || it.txt ? [] : vinVars(it, e, all).filter(x => x.lr);
+const vinMir = x => { const r = varSrc(x.v).map(s => LRC[s.key]).filter(Boolean); return { mir: x.imgs.map(u => lrMap(u, r)).filter(Boolean), side: r.length ? r[0].side : '' }; };
 const lrCan = (it, e, all) => lrSrcs(it, e, all).length > 0;   // la voce ha un diagramma modificabile (senza scaricarlo)
 // lato del diagramma originale: media delle x dei giocatori nel primo frame (campo largo 15, centro 7,5, canestro in alto: x > 7,5 = destra).
 // Tutto campo: nella meta inferiore (y > 14) si attacca il canestro in basso e i lati si scambiano (come fp_ in Code.gs); giocatori nelle due meta = non chiaro
@@ -6433,7 +6475,7 @@ function lrLoad(s) {   // non da mai errore: null se il diagramma non si legge (
   }).catch(() => null).then(r => { delete LRP[s.key]; return r; });
   return LRP[s.key];
 }
-const lrPrep = p => Promise.all([].concat(...p.items.filter(it => it.lr).map(it => lrSrcs(it, exOf(it.id), p.items))).map(lrLoad));   // prima di impaginare
+const lrPrep = p => Promise.all([].concat(...p.items.map(it => { const e = exOf(it.id); return it.lr ? lrSrcs(it, e, p.items) : [].concat(...vinLr(it, e, p.items).map(x => varSrc(x.v))); })).map(lrLoad));   // prima di impaginare
 const lrMap = (u, rs) => { const id = driveId(u); if (!id) return null; for (const r of rs) { const k = r.ids.indexOf(id); if (k >= 0 && r.pngs[k]) return r.pngs[k]; } return null; };
 // voce "Sinistra e destra" nella impaginazione (r = riga normale, im = immagini della striscia, m = minuti per lato, t = inizio).
 // Una riga: originale e accanto le immagini specchiate, 5′+5′. Due righe (lrp = 2): una striscia per lato, la seconda con le immagini specchiate
@@ -6718,7 +6760,15 @@ async function newTraining(ed, draft) {
   };
   // Caselle delle variabili sotto un esercizio (i = posizione della voce). Con immagini: spuntata se la voce variabile esiste in qualsiasi posizione;
   // spuntando si inserisce subito dopo l esercizio, nell ordine delle variabili. Solo scritta (e tutte nella attivazione, att = true): nome in it.vt
-  const vtSet = (it, k, on) => { const a = (Array.isArray(it.vt) ? it.vt : []).filter(x => x !== k); if (on) a.push(k); it.vt = a; };
+  const vtSet = (it, k, on) => { const a = (Array.isArray(it.vt) ? it.vt : []).filter(x => x !== k); if (on) a.push(k); it.vt = a; if (!on && Array.isArray(it.vtlr)) { it.vtlr = it.vtlr.filter(x => x !== k); if (!it.vtlr.length) delete it.vtlr; } };
+  // Sinistra e destra di una sola variabile: solo scritta (k in it.vtlr) o nella striscia (o = elemento di it.vin, o.lr = 1)
+  const vtLrBox = (it, k) => { const c = h('input', { type: 'checkbox' }); c.checked = Array.isArray(it.vtlr) && it.vtlr.indexOf(k) >= 0;
+    c.addEventListener('change', () => { const a = (Array.isArray(it.vtlr) ? it.vtlr : []).filter(x => x !== k); if (c.checked) a.push(k); if (a.length) it.vtlr = a; else delete it.vtlr; drawSum(); });
+    return h('label', { class: 'tvlr tvlrs' }, c, 'Sinistra e destra'); };
+  const vinLrBox = (it, key, v) => { const o = vinOf(it, key); if (!o) return ''; const c = h('input', { type: 'checkbox' }); c.checked = !!o.lr;
+    c.addEventListener('change', () => { const x = vinOf(it, key); if (!x) return; if (c.checked) x.lr = 1; else delete x.lr; drawList(); });
+    const note = it.lr ? 'L’esercizio è già su sinistra e destra: vale quello.' : it.txt ? 'In stampa comparirà «eseguire anche sul lato opposto».' : v.dg && selImgs(varImgs(v), o.s).some(u => (v.dimg || []).indexOf(u) >= 0) ? 'In stampa: diagramma della variabile anche specchiato, con «lato destro / lato sinistro» nel titolo. I minuti restano quelli dell’esercizio. Se la striscia supera le 8 immagini comparirà «eseguire anche sul lato opposto».' : 'Nessun disegno modificabile tra le immagini scelte: in stampa comparirà «eseguire anche sul lato opposto».';
+    return h('div', { class: 'tvlr' }, h('label', {}, c, 'Sinistra e destra', h('small', {}, 'solo questa variabile')), o.lr ? h('small', { class: 'tlrn' }, note) : ''); };
   let rn = 0;   // nomi dei gruppi di scelta delle variabili (uno nuovo a ogni disegno)
   const varBox = (it, e, i, att) => {
     const vs = e && !isVarIt(it) ? parseVars(e['Variabili']) : [];
@@ -6730,7 +6780,7 @@ async function newTraining(ed, draft) {
     const pos = o => { const n = o.var ? vs.findIndex(v => String(v.nome || '').trim() === o.var) : -1; return n >= 0 ? n : +o.vi || 0; };
     // variabile con immagini: voce sua (it.var) oppure dentro la striscia dell esercizio (it.vin), mai entrambe
     const vinSet = (key, x) => { const a = (Array.isArray(it.vin) ? it.vin : []).filter(y => y && y.k !== key); if (x) a.push(x); if (a.length) it.vin = a; else delete it.vin; };
-    const addV = (k, s) => { const x = varItems(e).find(y => y.vi === k), b = blk.findIndex(o => pos(o) > k); if (!x) return; if (Array.isArray(s)) x.s = s.slice(); prog.items.splice(b < 0 ? j : i + 1 + b, 0, x); };
+    const addV = (k, s) => { const x = varItems(e).find(y => y.vi === k), b = blk.findIndex(o => pos(o) > k); if (!x) return null; if (Array.isArray(s)) x.s = s.slice(); prog.items.splice(b < 0 ? j : i + 1 + b, 0, x); return x; };
     const sOf = k => { const b = atV(k); return b >= 0 ? prog.items[b].s : (vinOf(it, vtKey(vs[k], k)) || {}).s; };
     const sSet = (k, s) => { const b = atV(k), o = b >= 0 ? prog.items[b] : vinOf(it, vtKey(vs[k], k)); if (!o) return; if (s) o.s = s; else delete o.s; };
     const pick = (v, k) => {   // dove stampare la variabile e quali immagini (tutte spuntate = s assente)
@@ -6740,8 +6790,8 @@ async function newTraining(ed, draft) {
         r.addEventListener('change', () => {
           if (!r.checked) return;
           const cur = sOf(k);
-          if (val === 'in') { const b = atV(k); if (b >= 0) prog.items.splice(b, 1); vinSet(key, Array.isArray(cur) ? { k: key, s: cur.slice() } : { k: key }); }
-          else { vinSet(key, null); addV(k, cur); }
+          if (val === 'in') { const b = atV(k), lr = b >= 0 && prog.items[b].lr; if (b >= 0) prog.items.splice(b, 1); vinSet(key, Object.assign(Array.isArray(cur) ? { k: key, s: cur.slice() } : { k: key }, lr ? { lr: 1 } : {})); }
+          else { const lr = (vinOf(it, key) || {}).lr; vinSet(key, null); const x = addV(k, cur); if (x && lr) x.lr = 1; }   // la scelta Sinistra e destra segue la variabile
           drawList();
         });
         return h('label', {}, r, lab);
@@ -6751,18 +6801,18 @@ async function newTraining(ed, draft) {
         c.addEventListener('change', () => { const cur = sOf(k), a = (Array.isArray(cur) ? cur : im.map((x, y) => y)).filter(y => y !== n); if (c.checked) a.push(n); a.sort((x, y) => x - y); sSet(k, a.length === im.length ? null : a); drawList(); });
         return h('label', {}, c, h('img', { src: thumb(u, 200), alt: '' }));
       });
-      return h('div', { class: 'tvpick', role: 'group', 'aria-label': 'Stampa di ' + vtName(v, k) }, h('div', { class: 'tvmode' }, mode('in', 'Nella striscia dell’esercizio'), mode('sua', 'Striscia sua')), imgs.length ? h('div', { class: 'tvimgs' }, imgs) : '');
+      return h('div', { class: 'tvpick', role: 'group', 'aria-label': 'Stampa di ' + vtName(v, k) }, h('div', { class: 'tvmode' }, mode('in', 'Nella striscia dell’esercizio'), mode('sua', 'Striscia sua')), imgs.length ? h('div', { class: 'tvimgs' }, imgs) : '', inl ? vinLrBox(it, key, v) : '');
     };
     return h('div', { class: 'tvars' }, h('span', {}, 'Variabili:'), vs.map((v, k) => {
       const txt = vtText(v, att), cb = h('input', { type: 'checkbox' });
       cb.checked = txt ? Array.isArray(it.vt) && it.vt.indexOf(vtKey(v, k)) >= 0 : atV(k) >= 0 || !!vinOf(it, vtKey(v, k));
       cb.addEventListener('change', () => {
-        if (txt) { vtSet(it, vtKey(v, k), cb.checked); drawSum(); return; }
+        if (txt) { vtSet(it, vtKey(v, k), cb.checked); drawList(); return; }   // ridisegna: compare o sparisce la casella Sinistra e destra
         if (cb.checked) addV(k);
         else { const b = atV(k); if (b >= 0) prog.items.splice(b, 1); vinSet(vtKey(v, k), null); }
         drawList();
       });
-      return [h('label', {}, cb, vtName(v, k), att ? '' : h('small', {}, txt ? 'solo scritta' : 'immagini')), !att && !txt && cb.checked ? pick(v, k) : ''];
+      return [h('label', {}, cb, vtName(v, k), att ? '' : h('small', {}, txt ? 'solo scritta' : 'immagini')), txt && cb.checked ? vtLrBox(it, vtKey(v, k)) : '', !att && !txt && cb.checked ? pick(v, k) : ''];
     }), it.txt && !att && vs.some((v, k) => !vtText(v, att) && (atV(k) >= 0 || !!vinOf(it, vtKey(v, k)))) ? h('small', { class: 'hint', style: 'flex-basis:100%' }, 'Delle variabili nella striscia si stampa solo il testo. Quelle con striscia sua hanno la loro casella «Solo scritto».') : '');
   };
   function drawList() {
@@ -6802,7 +6852,7 @@ async function newTraining(ed, draft) {
       min.addEventListener('input', () => { it.min = Math.max(0, Math.round(+min.value || 0)); drawTimes(); });
       const ta = h('textarea', { rows: '5', 'aria-label': 'Svolgimento per questo allenamento' }); ta.value = it.testo || orig;
       ta.addEventListener('input', () => { it.testo = ta.value === orig ? '' : ta.value; if (it.txt) drawSum(true); });   // solo scritto: il testo cambia i riquadri del foglio
-      const imgs = stripImgs(it, e, prog.items);   // tutti i diagrammi della voce, come nella vista (senza gli specchiati); nessuno se solo scritto
+      const imgs = stripImgs(it, e, prog.items, true);   // tutti i diagrammi della voce, come nella vista (senza gli specchiati); nessuno se solo scritto
       const row = h('div', { class: 'trow2' }, timeCol(t, it.min, it.lr),
         h('div', { class: 'tbody' }, tSplit(
           h('div', { class: 'thead' }, h('div', {}, h('b', {}, (i + 1) + '. ' + exTitle(it, e, prog.items)), e && (!isVarIt(it) || varOf(it, e, prog.items)) ? '' : h('small', { class: 'hint' }, ' (non più nell’archivio)')),
@@ -6856,8 +6906,9 @@ async function newTraining(ed, draft) {
     clearTimeout(fitT);
     if (typing) fitT = setTimeout(fit, 250); else fit();
   }
-  const vtJson = it => Object.assign(Array.isArray(it.vt) && it.vt.length ? { vt: it.vt.slice() } : {},
-    Array.isArray(it.vin) && it.vin.length ? { vin: it.vin.map(x => Array.isArray(x.s) ? { k: x.k, s: x.s.slice() } : { k: x.k }) } : {});   // vin solo sulle voci centrali (in attivazione non si crea)
+  const vtJson = it => { const lr = Array.isArray(it.vtlr) && Array.isArray(it.vt) ? it.vtlr.filter(k => it.vt.indexOf(k) >= 0) : [];   // vtlr e vin[].lr solo se scelti: gli allenamenti vecchi restano identici
+    return Object.assign(Array.isArray(it.vt) && it.vt.length ? { vt: it.vt.slice() } : {},
+      Array.isArray(it.vin) && it.vin.length ? { vin: it.vin.map(x => Object.assign(Array.isArray(x.s) ? { k: x.k, s: x.s.slice() } : { k: x.k }, x.lr ? { lr: 1 } : {})) } : {}, lr.length ? { vtlr: lr } : {}); };   // vin solo sulle voci centrali (in attivazione non si crea)
   const sJson = it => Array.isArray(it.s) ? { s: it.s.slice() } : {};   // immagini scelte di una voce variabile
   const lrJson = it => it.lr ? Object.assign({ lr: 1 }, +it.lrp === 2 ? { lrp: 2 } : {}, it.lrn ? { lrn: 1 } : {}) : {};   // Sinistra e destra (assenti = voce normale)
   const progJson = () => JSON.stringify({ inizio: Object.assign({ min: +prog.inizio.min || 0, testo: prog.inizio.testo || '', ex: prog.inizio.ex.map(it => Object.assign({ id: it.id, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, vtJson(it))) }, prog.inizio.mini ? { mini: true } : {}), items: prog.items.map(it => Object.assign({ id: it.id, min: +it.min || 0, testo: it.testo || '', tit: it.tit || '', img: it.img || '' }, isVarIt(it) ? Object.assign({ var: it.var, vi: +it.vi || 0 }, sJson(it)) : vtJson(it), lrJson(it), it.txt ? { txt: 1 } : {})), fine: { min: +prog.fine.min || 0, testo: prog.fine.testo || '' } });
