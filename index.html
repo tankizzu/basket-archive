@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 2f6b12ee86fe...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 90762c98f929...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -743,6 +743,17 @@ html:has(.cr.ph),body:has(.cr.ph){overflow:hidden;overscroll-behavior:none}
 .cr #radial button.sw{width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid #fff;outline:1px solid #13202c}
 @media (pointer:coarse){.cr #radial button{width:42px;height:42px;margin:-21px 0 0 -21px}
 .cr #radial button.sw{width:38px;height:38px;margin:-19px 0 0 -19px}}
+/* cambio attacco/difesa da un fotogramma in poi: pannellino del pulsante cambio e bollino sul frame del cambio (non cambia le misure dei pulsanti) */
+.cr #radial .swp{position:absolute;display:grid;gap:6px;width:236px;padding:8px;background:var(--card);border:2px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cr #radial .swp b.h{font-family:var(--fcond,"Barlow Condensed",sans-serif);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;padding:0 2px}
+.cr #radial .swp button{position:static;width:auto;height:auto;min-height:44px;margin:0;border-radius:6px;box-shadow:none;display:grid;grid-template-columns:28px 1fr;align-items:center;gap:8px;text-align:left;padding:6px 10px;font-weight:700;font-size:.9rem;line-height:1.15}
+.cr #radial .swp button small{display:block;font-weight:400;color:var(--mute);font-size:.78rem}
+.cr #radial .swp button .ic{font-size:1.15rem;text-align:center}
+.cr #radial .swp button.main{border-color:var(--wood)}
+.cr #radial .swp button.main .ic{color:var(--wood)}
+.cr #radial .swp button.back{display:block;text-align:center;min-height:36px;font-weight:600}
+.cr #tl button.swf{position:relative}
+.cr #tl button.swf::after{content:"\21C4";position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--wood,#c2410c);color:#fff;font-size:8px;line-height:13px;text-align:center;font-weight:800;box-shadow:0 0 0 1.5px #fff;pointer-events:none}
 .cr .tut{min-height:92px}
 .cr #cmenu{position:absolute;z-index:20;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--card);border:2px solid var(--line);border-radius:4px;box-shadow:var(--menu-sh);min-width:170px}
 .cr #cmenu[hidden]{display:none}
@@ -985,6 +996,120 @@ body:not(.crmode) main .wl:hover{transform:translateX(4px);border-color:var(--wo
 }
 body.crmode .tabbar{display:none}
 @media print{.tabbar{display:none!important}}
+/* I MIEI ALLENAMENTI (proposta grafica approvata il 17/12): periodo, tabellone, statistiche, diario delle sedute, creati da me */
+.mia{display:grid;gap:18px}
+.mia .mper{display:flex;gap:8px;flex-wrap:wrap;padding:0}
+.mia .mtab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px;border-radius:12px;background:var(--board);box-shadow:var(--sh)}
+.mia .mtab .sc{min-width:0;cursor:default;padding:6px 6px 8px}
+.mia .mtab .sc small{font-size:.72rem}
+.mia .mtab .seg7{height:34px}
+.mia .mbox{padding:14px 16px;border-radius:12px;background:var(--card);box-shadow:var(--sh);min-width:0}
+.mia .mbox>h3{margin:0 0 10px;font-family:var(--fcond);font-weight:800;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mia .mbox>h3 small{font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:.8rem;letter-spacing:0;text-transform:none;color:var(--mute)}
+.mia .fbar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.mia .fbar span:first-child{font-family:var(--fcond);font-weight:700;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mia .fbar i{display:block;height:14px;border-radius:3px;background:var(--c);min-width:3px}
+.mia .fbar b{text-align:right;font-variant-numeric:tabular-nums}
+.mia .top{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mia .top li{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.mia .top .n{font-family:var(--fcond);font-weight:800;font-size:1.3rem;color:var(--mute);text-align:center}
+.mia .top img,.mia .top .noimg{width:44px;height:44px;object-fit:cover;border-radius:6px;background:var(--plank1);border-top:4px solid var(--c);box-sizing:border-box;display:block}
+.mia .top b{font-family:var(--fcond);text-transform:uppercase;line-height:1.1;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mia .top small{color:var(--mute)}
+.mia .top .x{font-family:var(--fcond);font-weight:800;font-size:1.25rem;color:var(--wood)}
+.mia .mnote{margin:10px 0 0;color:var(--mute);font-size:.88rem}
+.mia .mvuoto{margin:0;padding:14px;border-radius:10px;background:var(--paper);color:var(--mute);font-weight:600}
+.mia .dia{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mia .dia li:not(.mon){position:relative}
+.mia .dia li button.dopen{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;width:100%;padding:10px 12px 10px 10px;border:0;border-radius:10px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer;align-items:start;padding-right:52px}
+.mia .dia li button.dtogli{position:absolute;top:4px;right:4px;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.mia .dia li button.dtogli svg.i{width:20px;height:20px}
+.mia .dia li button.dtogli:hover{color:var(--danger)}
+.mia .dday{display:grid;place-items:center;border-radius:8px;background:var(--board);color:#fff;padding:4px 0 6px;line-height:1}
+.mia .dday b{font-family:var(--fcond);font-size:1.7rem;color:var(--led)}.mia .dday small{font-family:var(--fcond);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#b8a996}
+.mia .dia .dt{min-width:0}
+.mia .dia .dt b{display:block;font-family:var(--fcond);font-size:1.1rem;text-transform:uppercase;line-height:1.1}
+.mia .dia .dt small{display:block;color:var(--mute)}
+.mia .dia .dt q{display:block;margin-top:4px;font-size:.9rem;quotes:none;border-left:3px solid var(--wood);padding-left:8px;white-space:pre-line;overflow-wrap:anywhere}
+.mia .mon{margin:6px 0 -2px;font-family:var(--fcond);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-size:.85rem}
+.mia .dmore{justify-self:start}
+.mia .crea{display:grid;gap:10px}
+.mia .crea .tr .use{display:block;margin-top:2px;color:var(--mute);font-weight:600;font-size:.85rem}
+.mia .crea .tr .use b{color:var(--wood)}
+.mia .mlink{justify-self:start}
+@media (min-width:1100px){
+  .mia{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .mia>.mper{grid-column:1/-1}
+  .mia .colL,.mia .colR{display:grid;gap:18px;min-width:0}
+}
+@media (max-width:1099px){.mia .colL,.mia .colR{display:contents}}
+@media (max-width:420px){.mia .mtab{grid-template-columns:repeat(2,minmax(0,1fr))}.mia .fbar{grid-template-columns:90px minmax(0,1fr) 40px}}
+/* pagina allenamento: riquadro "N sedute fatte" con Segna come fatto, domanda dopo la stampa; finestra Seduta fatta */
+.tfatto{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;padding:10px 12px;border-radius:10px;background:var(--board);color:#fff}
+.tfatto .k{font-family:var(--fcond);font-weight:800;font-size:1.6rem;color:var(--led);line-height:1}
+.tfatto span{flex:1;min-width:180px}.tfatto small{display:block;color:#b8a996}
+.tfatto .gob{height:44px;font-size:1rem}
+@media (max-width:700px){.row2>.tfatto{flex-basis:100%}}
+.tchiedi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.tchiedi span{flex:1;min-width:180px}
+.tchiedi .tcx{min-width:44px;min-height:44px;border:0;background:none;color:var(--mute);font-size:1.2rem;cursor:pointer}
+.sfatta .sdlg h2{font-family:var(--fcond);font-size:1.5rem;text-transform:uppercase}
+.sfatta .stars{display:flex;gap:6px}
+.sfatta .stars button{flex:1;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:var(--fcond);font-weight:700;text-transform:uppercase;cursor:pointer}
+.sfatta .stars button[aria-pressed=true]{border-color:var(--wood);background:var(--wood);color:#fff}
+@media (prefers-color-scheme:dark){.sfatta .stars button[aria-pressed=true]{color:#1a0d02}}
+.sfatta .sdlg .pickico{border-color:var(--ink);border-radius:10px;background:var(--card);color:var(--ink);box-shadow:none}.sfatta .sdlg .pickico svg.i{width:26px;height:26px}
+.sfatta .sdlg .sinput:hover .pickico,.sfatta .sdlg .sinput input:focus-visible+.pickico{filter:none;border-color:var(--wood);color:var(--wood)}
+@media (prefers-color-scheme:dark){.sfatta .sdlg .pickico{color:var(--wood)}}
+.sfatta .sdlg h2:focus{outline:none}
+/* SELEZIONE MULTIPLA nell archivio Esercizi e Schemi (proposta grafica approvata il 17/12): pulsante accanto ad Altro, barra nera in alto, azioni in basso */
+.selbtn[aria-pressed=true]{background:var(--board);border-color:var(--board);color:var(--led)}
+.selbar{position:sticky;top:calc(var(--boardh) + 8px);z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:0 0 14px;border-radius:10px;background:var(--board);color:#fff;box-shadow:var(--sh)}
+.selbar .selc{flex:1;display:flex;align-items:baseline;gap:8px;min-width:0}
+.selbar .k{font-family:var(--fcond);font-weight:800;font-size:1.5rem;color:var(--led);line-height:1}
+.selbar .t{font-family:var(--fcond);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.selbar button{min-height:40px;min-width:44px;padding:0 12px;border:2px solid #3d3127;border-radius:8px;background:transparent;color:#fff;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.selbar button:disabled{opacity:.4;cursor:default}
+.selbar button:focus-visible{outline-color:var(--led)}
+.selbar .selmax{flex-basis:100%;margin:0;color:var(--led);font-weight:700}
+.selbar .selmax[hidden]{display:none}
+.selacts{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:40;display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid var(--line)}
+.selacts .tb.delbtn{width:auto;padding:0 14px;display:flex;gap:6px;align-items:center;font-weight:700}
+.selacts button:disabled{opacity:.45;cursor:default;transform:none}
+main:has(>.selacts){padding-bottom:110px}
+@media (max-width:700px){.selacts{left:8px;right:8px;transform:none;bottom:84px;justify-content:space-between}.selacts .gob{flex:1;justify-content:center;padding:0 12px;white-space:nowrap}.selacts .tb.delbtn{padding:0 12px}body:not(.crmode) main:has(>.selacts){padding-bottom:190px}}
+/* finestra Modifica insieme: una casella "cambia" per campo; i gettoni a scelta multipla hanno lo stesso aspetto delle scelte singole del modulo */
+dialog:has(.bulk){max-width:620px}
+.bulk .bh{padding:14px 18px;background:var(--board);color:#fff}
+.bulk .bh h2{margin:0;color:#fff;font-family:var(--fcond);font-size:1.5rem;text-transform:uppercase}
+.bulk .bh p{margin:2px 0 0;color:#b8a996;white-space:normal}
+.bulk .bl{padding:12px 18px;display:grid;gap:8px}
+.bulk .bf{padding:10px 12px;border:2px solid var(--line);border-radius:10px}
+.bulk .bf.on{border-color:var(--wood);background:color-mix(in srgb,var(--wood) 6%,var(--card))}
+.bulk .bck{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;cursor:pointer;min-height:32px}
+.bulk .bck input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--wood)}
+body:not(.crmode) .bulk fieldset.bv,.bulk .bv{display:flex;flex-wrap:wrap;gap:0;align-items:center;min-width:0;margin:6px 0 0 32px;padding:0;border:0}
+.bulk .bf.off .bv{opacity:.55}
+.bulk .bv input[type=text],.bulk .bv input[type=number]{width:auto;flex:0 1 180px;min-width:0;margin:4px 8px 4px 0}
+.bulk .bv .dbtn{margin:4px 0}
+.bulk .bv label:has(>input[type=checkbox]){position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin:4px 6px 4px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);font-family:var(--fcond);font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.bulk .bv label>input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bulk .bv label:has(>input[type=checkbox]:checked){background:var(--wood);border-color:var(--wood);color:#fff}
+.bulk .bv label:has(>input[type=checkbox]:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-color-scheme:dark){.bulk .bv label:has(>input[type=checkbox]:checked){color:#1a0d02}.bulk .bv label:has(>input[type=checkbox]:focus-visible){outline-color:var(--led)}}
+.bulk .bnow{display:block;margin:4px 0 0 32px;color:var(--mute)}
+.bulk .bnote{margin:2px 0 0;color:var(--mute);font-size:.88rem;white-space:normal}
+.bulk .bl>input[type=password]{margin-top:4px}
+.bulk .bacts{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;border-top:2px solid var(--line);background:var(--card)}
+.bulk .rif{height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font-family:var(--fcond);font-weight:800;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.bulk .gob:disabled{opacity:.5;cursor:wait}
+@media (max-width:400px){.selacts .gob{font-size:1rem;letter-spacing:.03em}}
+@media (max-width:379px){.selacts{gap:6px;padding:8px}.selacts .gob{min-width:0;padding:0 8px;gap:6px;font-size:.92rem;letter-spacing:.02em;line-height:1.05;white-space:normal;text-align:center}.selacts .tb.delbtn{flex:none;min-width:0;padding:0 10px}}
+body:has(.selacts) #toast{bottom:104px}
+@media (max-width:700px){body:has(.selacts) #toast{bottom:172px}}
+@media (max-width:700px){dialog:has(.bulk){width:100%;max-width:none;max-height:94vh;margin:auto 0 0;border-radius:18px 18px 0 0}.bulk .bacts .rif,.bulk .bacts .gob{flex:1;justify-content:center;padding:0 10px;white-space:nowrap;font-size:1rem;letter-spacing:.03em}.bulk .bacts .rif{flex:0 1 auto}.bulk .bv,.bulk .bnow{margin-left:0}}
+/* conferma Elimina piu schede */
+.bdel ul{margin:8px 0 10px;padding-left:20px;max-height:160px;overflow:auto}
+.bdel ul li{overflow-wrap:anywhere}
 /* CREATORE NEL NUOVO STILE (approvato 12/12, opzione A): solo colori, sfondi, angoli e ombre. Misure, posizioni, icone e campo bianco invariati */
 .cr{--paper:#efe2cc;--card:#fffaf2;--line:#dcc7a6}
 @media (prefers-color-scheme:dark){.cr{--paper:#1a140f;--card:#231c16;--line:#3d3127;--lane:#8cbcf0;--mute:#ab9d8c}}
@@ -1075,11 +1200,13 @@ main .fig .fback .fbr{display:block}
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-sel" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M7 9.5l2.5 2.5L14 7.5M19 8v11a2 2 0 0 1-2 2H8"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1"/><path d="M7 14h10v6H7z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
   <symbol id="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e8700f" stroke="#3b1a05" stroke-width="2"/><g fill="none" stroke="#3b1a05" stroke-width="1.8"><path d="M2 20h36M20 2v36"/><path d="M7 7c6 6 6 20 0 26M33 7c-6 6-6 20 0 26"/></g></symbol>
 </svg>
 <main id="app"></main>
@@ -2747,6 +2874,7 @@ async function route(r) {
     else if (a === 'doppioni' && (b === 'esercizi' || b === 'schemi')) dupPage(b);
     else if (a === 'wiki' && b) wikiPage(b);
     else if (a === 'wiki') wikiHome();
+    else if (a === 'miei-allenamenti') mieiAllenamenti();
     else if (a === 'allenamento' && b) {
       ROUTE = r; show(h('p', {}, 'Caricamento…'));
       loadEx().catch(() => {});   // gli esercizi servono alla pagina: si scaricano insieme agli allenamenti
@@ -2791,7 +2919,7 @@ function home() {
   PICKRET = null; EDITRET = null;
   // i 5 giocatori: [numero, icona, nome, azione, posizione sul campo (sinistra %, alto %)]
   const P5 = [[1, 'i-plus', 'Nuovo', newChoice, 50, 79], [2, 'i-grid', 'Archivio', () => archive('esercizi'), 16, 62], [3, 'i-pen', 'Diagramma', () => openCreator(null), 84, 62],
-    [4, 'i-clip', 'Allenamenti', () => archive('allenamenti'), 22, 26], [5, 'i-book', 'Wiki', wiki, 78, 26]];
+    [4, 'i-clip', 'Allenamenti', () => mieiAllenamenti(), 22, 26], [5, 'i-book', 'Wiki', wiki, 78, 26]];
   const jersey = (n, ic) => h('span', { class: 'jersey' }, ico(ic), h('b', {}, String(n)));
   const ball = h('span', { class: 'hball dribble' }, ballIco());
   ball.style.left = '63%'; ball.style.top = '74%';
@@ -2953,7 +3081,8 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     return null;
   };
   const tms = d => { const x = new Date(d['Data']).getTime(); return isNaN(x) ? null : x; };
-  const grid = h('div', { class: 'grid' + (kind === 'allenamenti' ? ' trg' : '') }), NUMS = figNums(DATA);
+  const grid = h('div', { class: 'grid' + (kind === 'allenamenti' ? ' trg' : '') });
+  let NUMS = figNums(DATA);   // si ricalcola dopo Modifica insieme ed Elimina (selezione multipla)
   let drawn = false;
   const set = new Set();
   DATA.forEach(d => F.forEach(([k, , type]) => {
@@ -2965,6 +3094,10 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   // ricerca libera: si escludono le colonne tecniche (link, ID, JSON delle variabili); delle variabili si cercano solo i nomi
   const NOSRC = new Set(['Variabili', 'Immagine', 'Video', 'Diagramma', 'ID', 'Sostituisce', 'Precedenti', 'Stato', 'Approvato', 'ImmagineId', 'HaDiagramma', 'Data', '__kind', 'Programma']);
   const srcText = d => Object.keys(d).filter(k => !NOSRC.has(k)).map(k => d[k]).concat(parseVars(d['Variabili']).map(v => [v.nome, v.testo].filter(Boolean).join(' '))).join(' ');
+  // SELEZIONE MULTIPLA (solo Esercizi e Schemi, non nella scelta degli esercizi): selp fa da pick per card(), cosi le figurine hanno l angolo con la spunta e non si girano.
+  // FIGD: figurina -> scheda; shown: schede visibili con i filtri di quel momento (Tutti)
+  const SELOK = !pick && kind !== 'allenamenti', SELMAX = 50, selp = { sel: new Map(), redraw: () => draw() }, FIGD = new WeakMap();
+  let selOn = false, shown = [], selbar = null, selacts = null;
   const draw = () => {
     const t = norm(q.value), r = range(), sg = ord.value === 'asc' ? 1 : -1;
     drow.style.display = per.value === 'date' ? '' : 'none';
@@ -2974,8 +3107,10 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
       (!r || (tms(d) !== null && tms(d) >= r[0] && tms(d) <= r[1])) &&
       (!t || norm(srcText(d)).includes(t)));
     list.sort((x, y) => { const tx = tms(x), ty = tms(y); return tx === null ? (ty === null ? 0 : 1) : ty === null ? -1 : (tx - ty) * sg; });   // senza data: sempre in fondo
-    grid.replaceChildren(...(list.length ? list.map((d, i) => card(d, pick, NUMS.get(d.ID), i)) : [h('p', { class: 'msg' }, (DATA.length ? K.none + ' trovato con questi filtri.' : K.none + ' nell\u2019archivio, per ora.'))]));
+    shown = list;
+    grid.replaceChildren(...(list.length ? list.map((d, i) => { const el = card(d, pick || (selOn ? selp : null), NUMS.get(d.ID), i); FIGD.set(el, d); return el; }) : [h('p', { class: 'msg' }, (DATA.length ? K.none + ' trovato con questi filtri.' : K.none + ' nell\u2019archivio, per ora.'))]));
     if (drawn) grid.classList.add('nodeal'); drawn = true;   // le figurine entrano con l animazione solo la prima volta, non a ogni lettera o filtro
+    if (selOn) selUpd();
   };
   [q, f, a, fa, per, ord, d1, d2].concat(XF.map(x => x.sel)).filter(Boolean).forEach(x => x.addEventListener('input', draw));
   [d1, d2].forEach(x => x.addEventListener('change', draw));   // alcuni browser, sui campi data, segnalano solo il change
@@ -2998,7 +3133,8 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   const tools = [pick || kind === 'allenamenti' ? null : h('button', { type: 'button', class: 'dbtn', onclick: () => dupPage(kind) }, 'Cerca doppioni')]
     .concat(pick || kind !== 'esercizi' ? [] : [exportBtn(), syncBtn()]).filter(Boolean);
   const fbtn = h('button', { type: 'button', class: 'dbtn fbtn', 'aria-expanded': 'false' });
-  const arch = h('div', { class: 'arch' }, h('div', { class: 'bar abar' }, h('label', { class: 'search' }, ico('i-search'), q), fbtn, h('div', { class: 'flt' }, f, a || '', fa || '', per, ord), xbtn || '', tools.length ? moreMenu(tools) : '', dl), xrow);
+  const selbtn = SELOK ? h('button', { type: 'button', class: 'dbtn ib selbtn', title: 'Seleziona pi\u00f9 schede', 'aria-label': 'Seleziona pi\u00f9 schede', 'aria-pressed': 'false', onclick: () => { if (selOn) selExit(); else selEnter(null); } }, ico('i-sel')) : null;
+  const arch = h('div', { class: 'arch' }, h('div', { class: 'bar abar' }, h('label', { class: 'search' }, ico('i-search'), q), fbtn, h('div', { class: 'flt' }, f, a || '', fa || '', per, ord), xbtn || '', selbtn || '', tools.length ? moreMenu(tools) : '', dl), xrow);
   const fupd = () => { const n = [f, a, fa].filter(x => x && x.value).length + (per.value && (per.value !== 'date' || d1.value || d2.value) ? 1 : 0) + XF.filter(x => x.sel.value).length; fbtn.replaceChildren(ico('i-filter'), 'Filtri' + (n ? ' (' + n + ')' : '')); fbtn.setAttribute('aria-expanded', String(arch.classList.contains('fopen'))); };
   fbtn.onclick = () => { arch.classList.toggle('fopen'); fupd(); };
   [f, a, fa, per, d1, d2].concat(XF.map(x => x.sel)).filter(Boolean).forEach(x => { x.addEventListener('input', fupd); x.addEventListener('change', fupd); }); fupd();
@@ -3022,6 +3158,90 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     onclick: () => { f.value = x; f.dispatchEvent(new Event('input')); pills.querySelectorAll('.pill').forEach(b => { const on = b.dataset.v === x; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); } }, x || 'Tutti')));
   show(pick ? h('button', { class: 'back', onclick: pick.cancel }, '← Torna all’allenamento') : back(), h('h1', { class: 'ahead' }, h('span', {}, pick ? 'Scegli gli esercizi' : 'Archivio'), h('i', { class: 'tape', 'aria-hidden': 'true' })), tabs, pbar, arch, pills, drow, grid,
     h('div', { class: 'zoom', role: 'group', 'aria-label': 'Zoom delle schede' }, zminus, zr, zplus));
+  // SELEZIONE: entrata (pulsante o tocco lungo), tocco che seleziona, Tutti, uscita (X o Esc), Modifica insieme ed Elimina
+  const figSet = (el, on) => { el.setAttribute('aria-pressed', String(on)); el.classList.toggle('picked', on); };
+  const selUpd = () => {
+    if (!selbar) return;
+    const k = selp.sel.size, P = selbar.parts, over = k > SELMAX, tutti = shown.length > 0 && shown.every(d => selp.sel.has(d.ID));
+    P.n.textContent = String(k); P.t.textContent = k === 1 ? 'selezionato' : 'selezionati';
+    P.all.textContent = tutti ? 'Nessuno' : 'Tutti (' + shown.length + ')'; P.all.disabled = !shown.length;
+    P.all.title = tutti ? 'Togli la spunta a tutte le schede visibili' : 'Seleziona tutte le schede visibili con i filtri di adesso';
+    P.max.hidden = !over; P.max.textContent = over ? 'Massimo ' + SELMAX + ' schede alla volta: togline ' + (k - SELMAX) + ' per continuare.' : '';
+    selacts.parts.forEach(b => { b.disabled = !k || over; });
+  };
+  const selEnter = d0 => {
+    if (selOn || !SELOK) return;
+    selOn = true; selp.sel.clear(); if (d0) selp.sel.set(d0.ID, d0);
+    const tst = document.getElementById('toast'); if (tst) tst.hidden = true;   // un messaggio rimasto aperto (es. i saltati) coprirebbe le azioni
+    const n = h('b', { class: 'k' }), tt = h('span', { class: 't' }), max = h('p', { class: 'selmax', role: 'status', hidden: '' });
+    const all = h('button', { type: 'button', onclick: () => {   // Tutti (N) o, con tutte le visibili gia scelte, Nessuno
+      const tutti = shown.length > 0 && shown.every(d => selp.sel.has(d.ID));
+      shown.forEach(d => { if (tutti) selp.sel.delete(d.ID); else selp.sel.set(d.ID, d); });
+      [...grid.children].forEach(el => { const d = FIGD.get(el); if (d) figSet(el, selp.sel.has(d.ID)); });
+      selUpd();
+    } });
+    selbar = h('div', { class: 'selbar', role: 'group', 'aria-label': 'Selezione' }, h('span', { class: 'selc', role: 'status', 'aria-live': 'polite' }, n, ' ', tt), all,
+      h('button', { type: 'button', class: 'selx', title: 'Esci dalla selezione (Esc)', 'aria-label': 'Esci dalla selezione', onclick: selExit }, ico('i-x')), max);
+    selbar.parts = { n, t: tt, all, max };
+    const ed = kind === 'esercizi' ? h('button', { type: 'button', class: 'gob', onclick: () => selGo(l => bulkEdit(l, (r, er) => selFine(r, l, 'aggiornat', er))) }, ico('i-pen'), 'Modifica insieme') : null;
+    const del = h('button', { type: 'button', class: 'tb delbtn', onclick: () => selGo(l => bulkDelete(kind, l, (r, er) => selFine(r, l, 'eliminat', er))) }, ico('i-trash'), 'Elimina');
+    selacts = h('div', { class: 'selacts', role: 'group', 'aria-label': 'Azioni sulle schede selezionate' }, ed || '', del);
+    selacts.parts = [ed, del].filter(Boolean);
+    pills.before(selbar); app.append(selacts);
+    selbtn.setAttribute('aria-pressed', 'true');
+    draw();
+  };
+  function selExit() {
+    if (!selOn) return;
+    const back2 = selbar && selbar.contains(document.activeElement);   // la X sparisce: il fuoco torna sul pulsante Seleziona
+    selOn = false; selp.sel.clear();
+    if (selbar) selbar.remove(); if (selacts) selacts.remove(); selbar = selacts = null;
+    selbtn.setAttribute('aria-pressed', 'false');
+    draw();
+    if (back2) selbtn.focus();
+  }
+  const selGo = fn => { const l = [...selp.sel.values()]; if (l.length && l.length <= SELMAX) fn(l); };
+  // dopo l operazione: messaggio, elenco ricaricato (filtri e ordine restano), fuori dalla selezione.
+  // er = testo di errore quando la risposta non e arrivata: le schede possono essere gia cambiate, quindi anche qui si ricarica e si esce (niente nuovo tentativo con ID vecchi)
+  const selFine = async (r, l, radice, er) => {
+    if (er) toast([h('div', {}, er), h('button', { type: 'button', class: 'dbtn', style: 'margin-top:6px', onclick: () => { const x = document.getElementById('toast'); if (x) x.hidden = true; } }, 'Chiudi')], true);
+    else selEsito(kind, r, l, radice);
+    dropList(kind);
+    let nd = null; try { nd = (await getList(kind)).map(d => Object.assign(d, { __kind: kind })); } catch (e) { nd = null; }
+    if (!grid.isConnected) return;   // nel frattempo si e cambiata pagina
+    if (!nd) { archive(kind); return; }
+    DATA = nd; NUMS = figNums(DATA);
+    if (selOn) selExit(); else draw();
+  };
+  if (SELOK) {
+    // tocco in selezione: seleziona invece di aprire (fase di cattura: il clic non arriva alla figurina)
+    let lpT = 0, lpX = 0, lpY = 0, lpOn = false, lpEat = 0;
+    grid.addEventListener('click', e => {
+      const eat = lpEat && Date.now() - lpEat < 400; lpEat = 0;
+      if (eat) { e.preventDefault(); e.stopPropagation(); return; }   // il clic che arriva quando si alza il dito dopo il tocco lungo
+      const el = selOn && e.target.closest ? e.target.closest('.fig') : null, d = el ? FIGD.get(el) : null;
+      if (!d) return;
+      e.preventDefault(); e.stopPropagation();
+      const on = !selp.sel.has(d.ID);
+      if (on) selp.sel.set(d.ID, d); else selp.sel.delete(d.ID);
+      figSet(el, on); selUpd();
+    }, true);
+    // TOCCO LUNGO (solo dita, fuori dalla selezione): 500 ms fermi sulla figurina. Se il dito si muove (scorrimento) o si alza prima, niente
+    const lpStop = () => { clearTimeout(lpT); lpT = 0; };   // lpOn: tocco lungo scattato, dito ancora giu
+    grid.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch' || selOn) return;
+      const el = e.target.closest ? e.target.closest('.fig') : null;
+      if (!el || !FIGD.has(el)) return;
+      lpStop(); lpOn = false; lpX = e.clientX; lpY = e.clientY;
+      lpT = setTimeout(() => { lpT = 0; if (!el.isConnected || selOn) return; lpOn = true; selEnter(FIGD.get(el)); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (x) { /* vibrazione non disponibile */ } } }, 500);
+    });
+    grid.addEventListener('pointermove', e => { if (lpT && Math.hypot(e.clientX - lpX, e.clientY - lpY) > 10) lpStop(); });
+    grid.addEventListener('pointerup', () => { lpStop(); if (lpOn) { lpOn = false; lpEat = Date.now(); } });
+    ['pointercancel', 'pointerleave'].forEach(k => grid.addEventListener(k, () => { lpStop(); lpOn = false; }));
+    grid.addEventListener('contextmenu', e => { if (lpT || lpOn) e.preventDefault(); });   // solo durante il tocco lungo: il menu del tasto destro su PC resta
+    const selKey = e => { if (!grid.isConnected) { document.removeEventListener('keydown', selKey); return; } if (e.key === 'Escape' && selOn && !dlg.open && !cfm.open) selExit(); };
+    document.addEventListener('keydown', selKey);
+  }
   draw();
 }
 
@@ -3034,6 +3254,111 @@ function card(d, pick, num, n) {   // figurina (esercizi e schemi) o allenamento
     extra: [on ? h('span', { class: 'pickmark', 'aria-hidden': 'true' }, '✓') : '', marks.length ? h('span', { class: 'fmarks' }, marks.map(x => h('span', { class: 'tag' }, x))) : ''] });
   if (!pick) figFlip(el, d, num);
   return el;
+}
+// MODIFICA INSIEME (selezione multipla, solo esercizi): stessi campi di INSIEME_CAMPI in Code.gs. Ogni campo ha la casella "cambia": si mandano solo quelli spuntati.
+// I valori si scrivono come nel modulo di un esercizio (newForm): scelte multiple in ordine di OPT piu "Altro", separate da virgola e spazio; scelte singole = voce di OPT; durata = numero scritto
+const BULKF = ['Et\u00e0/Categoria', 'Fase allenamento', 'Durata tipica', 'Intensit\u00e0', 'Fondamentale', 'Giocatori', 'Canestri'];
+function bulkField(k, list, i) {
+  const fd = FIELDS.find(x => x[0] === k), label = fd[1].replace(' (minuti)', ''), type = fd[2], opts = OPT[k] || [];
+  const vals = list.map(d => String(d[k] == null ? '' : d[k]).trim()), key = v => type === 'multi' ? split(v).sort().join(', ') : v;
+  const same = vals.every(v => key(v) === key(vals[0])), v0 = same ? vals[0] : '';
+  const tutti = [...new Set(vals.flatMap(v => type === 'multi' ? split(v) : [v]).filter(Boolean))].concat(vals.some(v => !v) ? ['non indicato'] : []);
+  const cb = h('input', { type: 'checkbox', 'aria-label': 'Cambia: ' + label });
+  let box, get, put;   // put(true): valore comune di oggi (spunta di cambia senza toccare i gettoni); put(false): tutto neutro
+  if (type === 'multi') {   // come il modulo: caselle delle voci di OPT e casella Altro
+    const cur = split(v0), oth = cur.filter(v => !opts.includes(v)).join(', '), other = h('input', { type: 'text', placeholder: 'Altro (facoltativo)', 'aria-label': 'Altro: ' + label });
+    box = h('fieldset', { class: 'bv', 'aria-label': label }, opts.map(x => h('label', {}, h('input', { type: 'checkbox', value: x }), x)), other);
+    get = () => [...box.querySelectorAll('input[type=checkbox]:checked')].map(x => x.value).concat(other.value.trim() || []).join(', ');
+    put = on => { box.querySelectorAll('input[type=checkbox]').forEach(x => { x.checked = on && cur.includes(x.value); }); other.value = on ? oth : ''; };
+  } else if (type === 'radio') {   // come il modulo: una sola scelta, si puo togliere; un valore fuori lista resta come scelta in piu
+    box = h('fieldset', { class: 'bv', 'aria-label': label }, opts.concat(v0 && !opts.includes(v0) ? [v0] : []).map(x => h('label', {}, h('input', { type: 'radio', name: 'bulk' + i, value: x }), x)),
+      h('button', { type: 'button', class: 'dbtn', onclick: () => { box.querySelectorAll('input:checked').forEach(x => { x.checked = false; }); cb.checked = true; upd(); } }, 'Togli scelta'));
+    get = () => { const c = box.querySelector('input:checked'); return c ? c.value : ''; };
+    put = on => { box.querySelectorAll('input[type=radio]').forEach(x => { x.checked = on && x.value === v0; }); };
+  } else {   // durata: numero, oppure testo se il valore comune di oggi non e un numero (come nel modulo)
+    const inp = h('input', v0 && isNaN(+v0) ? { type: 'text', 'aria-label': label } : { type: 'number', min: '0', step: '1', inputmode: 'numeric', 'aria-label': label + ' in minuti' });
+    box = h('div', { class: 'bv' }, inp, h('small', {}, 'minuti'));
+    get = () => inp.value;
+    put = on => { inp.value = on ? v0 : ''; };
+  }
+  const now = same ? (v0 ? 'Oggi: ' + v0 + (type === 'number' && !isNaN(+v0) ? ' minuti' : '') : 'Oggi: non indicato') : 'Oggi: valori diversi' + (tutti.length && tutti.length <= 4 ? ' (' + tutti.join(', ') + ')' : '');
+  const el = h('div', { class: 'bf off' }, h('label', { class: 'bck' }, cb, h('b', {}, label)), box, h('small', { class: 'bnow' }, now));
+  function upd() { el.classList.toggle('on', cb.checked); el.classList.toggle('off', !cb.checked); }
+  cb.addEventListener('change', () => { put(cb.checked); upd(); });
+  box.addEventListener('input', () => { cb.checked = true; upd(); });   // chi tocca un valore vuole cambiarlo
+  return { k, cb, get, el };
+}
+async function bulkEdit(list, after) {
+  if (!CONFIG_OK) await configReady();   // serve sapere se chiedere il codice di accesso
+  const n = list.length, rows = BULKF.map((k, i) => bulkField(k, list, i)), msg = h('p', { 'aria-live': 'polite' });
+  const code = CONFIG.needsCode ? h('input', { type: 'password', placeholder: 'Codice di accesso', 'aria-label': 'Codice di accesso' }) : '';
+  const go = h('button', { type: 'button', class: 'gob' }, 'Applica a ' + n + (n === 1 ? ' esercizio' : ' esercizi'));
+  go.onclick = async () => {
+    const campi = {};
+    rows.forEach(r => { if (r.cb.checked) campi[r.k] = r.get(); });
+    if (!Object.keys(campi).length) { msg.textContent = 'Spunta almeno un campo da cambiare.'; msg.className = 'msg err'; return; }
+    if (code && !code.value) { msg.textContent = 'Inserisci il codice di accesso.'; msg.className = 'msg err'; return; }
+    go.disabled = true; msg.className = 'msg'; msg.textContent = 'Salvataggio in corso\u2026 con molti esercizi pu\u00f2 servire qualche minuto.';
+    let r;
+    try { r = await server('modificaInsieme', 'esercizi', list.map(d => String(d.ID)), campi, code ? code.value : ''); }
+    catch (e) {
+      const em = String(e && e.message ? e.message : e);
+      dropList('esercizi');
+      // codice errato: il server si ferma prima di salvare, si puo riprovare nella finestra
+      if (em.includes('Codice di accesso errato')) { go.disabled = false; msg.textContent = 'Non salvato: ' + em; msg.className = 'msg err'; return; }
+      if (dlg.open) dlg.close();
+      after(null, 'Le modifiche potrebbero essere gi\u00e0 state salvate: ho ricaricato l\u2019elenco, controlla gli esercizi prima di riprovare. (Errore: ' + em + ')');
+      return;
+    }
+    if (dlg.open) dlg.close();
+    after(r);
+  };
+  dlg.replaceChildren(h('div', { class: 'bulk' },
+    h('div', { class: 'bh' }, h('h2', {}, 'Modifica insieme'), h('p', {}, n + (n === 1 ? ' esercizio selezionato' : ' esercizi selezionati') + '. Spunta solo quello che vuoi cambiare: il resto di ogni scheda resta com\u2019\u00e8.')),
+    h('div', { class: 'bl' }, rows.map(r => r.el),
+      h('p', { class: 'bnote' }, 'Titolo, svolgimento e diagrammi non si cambiano insieme: sono diversi per ogni esercizio.'),
+      h('p', { class: 'bnote' }, 'Se usi anche l\u2019app sul telefono o sul PC, sincronizzala prima.'), code, msg),
+    h('div', { class: 'bacts' }, h('button', { type: 'button', class: 'rif', onclick: () => dlg.close() }, 'Annulla'), go)));
+  dlg.showModal();
+}
+// ELIMINA piu schede insieme: conferma con l elenco dei titoli (sempre testo), poi eliminaInsieme
+async function bulkDelete(kind, list, after) {
+  if (!CONFIG_OK) await configReady();   // serve sapere se chiedere il codice di accesso
+  const K = KINDS[kind], n = list.length, uno = n === 1, msg = h('p', { 'aria-live': 'polite' });
+  const code = CONFIG.needsCode ? h('input', { type: 'password', placeholder: 'Codice di accesso', 'aria-label': 'Codice di accesso' }) : '';
+  const go = h('button', { type: 'button', class: 'danger', onclick: async () => {
+    if (code && !code.value) { msg.textContent = 'Inserisci il codice di accesso.'; msg.className = 'msg err'; return; }
+    go.disabled = true; msg.className = 'msg'; msg.textContent = 'Eliminazione in corso\u2026';
+    let r;
+    try { r = await server('eliminaInsieme', kind, list.map(d => String(d.ID)), code ? code.value : ''); }
+    catch (e) {
+      const em = String(e && e.message ? e.message : e);
+      dropList(kind);
+      if (em.includes('Codice di accesso errato')) { go.disabled = false; msg.textContent = 'Non eliminat' + (uno ? 'o' : 'i') + ': ' + em; msg.className = 'msg err'; return; }
+      if (cfm.open) cfm.close();
+      after(null, (uno ? 'La scheda potrebbe essere gi\u00e0 stata eliminata' : 'Le schede potrebbero essere gi\u00e0 state eliminate') + ': ho ricaricato l\u2019elenco, controlla prima di riprovare. (Errore: ' + em + ')');
+      return;
+    }
+    if (cfm.open) cfm.close();
+    after(r);
+  } }, 'S\u00ec, elimina ' + n);
+  cfm.replaceChildren(h('div', { class: 'dinner bdel' }, h('h2', {}, 'Eliminare ' + n + ' ' + (uno ? K.noun : K.nouns) + '?'),
+    h('ul', {}, list.map(d => h('li', {}, title(d)))),
+    h('p', {}, (uno ? 'Verr\u00e0 nascosto' : 'Verranno nascosti') + ' dall\u2019archivio, come oggi con ' + (kind === 'schemi' ? 'uno schema solo' : 'un esercizio solo') + '. Solo l\u2019amministratore potr\u00e0 ' + (uno ? 'eliminarlo definitivamente o ripristinarlo.' : 'eliminarli definitivamente o ripristinarli.')),
+    code, msg, h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => cfm.close() }, 'Annulla'), go)));
+  cfm.showModal();
+}
+// Messaggio dopo Modifica insieme o Elimina: quante fatte e, se ci sono, le saltate con il motivo (titoli come testo). radice = aggiornat / eliminat
+function selEsito(kind, r, list, radice) {
+  const K = KINDS[kind], n = ((r && r.fatti) || []).length, salt = (r && Array.isArray(r.saltati)) ? r.saltati : [];
+  const head = n ? n + ' ' + (n === 1 ? K.noun + ' ' + radice + 'o' : K.nouns + ' ' + radice + 'i') : K.none + ' ' + radice + 'o';
+  if (!salt.length) { toast(head + '.'); return; }
+  const nome = id => { const d = list.find(x => String(x.ID) === String(id)); return d ? title(d) : String(id); };
+  const per = new Map();
+  salt.forEach(s => { const m = String((s && s.motivo) || 'Motivo sconosciuto.'); per.set(m, (per.get(m) || []).concat(nome(s && s.id))); });
+  toast([h('div', {}, head + '. ' + salt.length + (salt.length === 1 ? ' saltato:' : ' saltati:')),
+    ...[...per].map(([m, l]) => h('div', {}, '\u2022 ' + m + ' (' + l.slice(0, 3).join(', ') + (l.length > 3 ? ' e altri ' + (l.length - 3) : '') + ')')),
+    h('button', { type: 'button', class: 'dbtn', style: 'margin-top:6px', onclick: () => { const x = document.getElementById('toast'); if (x) x.hidden = true; } }, 'Chiudi')], true);
 }
 // FIGURINA CHE SI GIRA (solo PC con il mouse, non nella scelta degli esercizi): mouse fermo 250 ms = si gira e dietro mostra l animazione o lo svolgimento.
 // Il retro si crea al primo passaggio: la GIF si scarica solo allora. Il clic apre la scheda come prima
@@ -3373,7 +3698,7 @@ const $ = id => host.querySelector('#' + id);
 const cv = $('c'), tutEl = $('tut'), msgEl = $('msg'), tl = $('tl');
 let st = { els: [], arrows: [], desc: [''], nF: 1 }, cur = 0, full = false, tool = 'att', sel = null, drag = null, hist = [], redo = [], play = null, nid = 1;
 let mac = { on: false, k: '', step: 0, p1: null }; 
-let magnetOn = false, conoV = 'cono', pick = null, speed = 1, courtT = 'std', rot = 0, msel = [], staffV = 'C';
+let magnetOn = false, conoV = 'cono', pick = null, speed = 1, courtT = 'std', rot = 0, msel = [], staffV = 'C', mselF = 0, gX = null;   // mselF: frame del gruppo; gX: X della etichetta del gruppo (pixel del canvas)
 let hoopOn = true; try { hoopOn = localStorage.getItem('bk_hoop') !== '0'; } catch (e) { }   // Guarda il canestro: scelta salvata sul dispositivo, mai nel diagramma
 let g = cv.getContext('2d');
 const Hm = () => full ? 28 : (courtT === '3x3' ? 11 : 14);
@@ -3452,7 +3777,7 @@ function zoneTxt(z, m) {
 }
 // frase automatica del frame f: solo azioni dell attacco, frecce e simboli in ordine di creazione
 function describeFrame(f) {
-  const lab = e => e.role || (e.n != null && e.n !== '' ? (e.t === 'att' ? 'A' : e.t === 'dif' ? 'D' : '') + e.n : 'un giocatore'), MOV = ['dribble', 'cut', 'screen', 'slide'], ends = new Map(), out = [];
+  const lab = e => { const q = swQ(e, f); return e.role || (q.n != null && q.n !== '' ? (q.t === 'att' ? 'A' : q.t === 'dif' ? 'D' : '') + q.n : 'un giocatore'); }, MOV = ['dribble', 'cut', 'screen', 'slide'], ends = new Map(), out = [];
   const near = (e, x, y) => { const r = rs(e, f); let d = Math.hypot(r.x - x, r.y - y); (ends.get(e.id) || []).forEach(q => { d = Math.min(d, Math.hypot(q.x - x, q.y - y)); }); return d; };
   const best = (x, y, lim, ok) => { let b = null, bd = lim; st.els.forEach(e => { if (!ok(e)) return; const d = near(e, x, y); if (d < bd) { bd = d; b = e; } }); return b; };
   // catena di frecce unite: una sola azione, dalla partenza della prima alla punta della ultima
@@ -3464,7 +3789,7 @@ function describeFrame(f) {
     if (e && MOV.includes(a.k)) { if (!ends.has(e.id)) ends.set(e.id, []); ends.get(e.id).push({ x: a.x2, y: a.y2 }); }
     return e;
   });
-  const isA = e => e.t === 'att', ball = st.els.find(e => e.t === 'palla');
+  const isA = e => tAt(e, f) === 'att', ball = st.els.find(e => e.t === 'palla');
   const add = (e, k, txt, z, join) => {
     const last = out[out.length - 1];
     if (join && last && last.id === e.id && last.k !== 'pass' && last.k !== 'hand') { last.parts.push(typeof join === 'function' ? join(last) : join); if (z) last.z = z; return; }
@@ -3671,7 +3996,7 @@ function joinTip(k, x, y, touch) {
   st.arrows.forEach(a => { if (a.f !== cur || a.k !== k || isMark(a) || jNext(a)) return; const d = Math.hypot(a.x2 - x, a.y2 - y); if (d < bd) { bd = d; b = a; } });
   if (!b) return null;
   const noDif = k === 'dribble' || k === 'pass';
-  if (st.els.some(e => { if (e.t === 'cono' || (noDif && e.t === 'dif')) return false; const r = rs(e, cur); const de = Math.hypot(r.x - x, r.y - y); return de < bd || de < JOIN_EL; })) return null;
+  if (st.els.some(e => { if (e.t === 'cono' || (noDif && tAt(e, cur) === 'dif')) return false; const r = rs(e, cur); const de = Math.hypot(r.x - x, r.y - y); return de < bd || de < JOIN_EL; })) return null;
   return b;
 }
 function drawMark(a, hl) {
@@ -3830,23 +4155,39 @@ const difAt = (H, idx = 0, total = 1, side = 0) => {
   const x = H.x + Math.cos(ang) * dist, y = H.y + Math.sin(ang) * dist;
   return { x, y, a: Math.atan2(H.y - y, H.x - x) };
 };
-const centerDefs = (f, hid, exceptId, grp = 0) => st.els.filter(e => e.t === 'dif' && e.id !== exceptId && e.p[f].h === hid && (e.p[f].hs || 0) === grp).sort((a, b) => a.id - b.id);
+const centerDefs = (f, hid, exceptId, grp = 0) => st.els.filter(e => tAt(e, f) === 'dif' && e.id !== exceptId && e.p[f].h === hid && (e.p[f].hs || 0) === grp).sort((a, b) => a.id - b.id);
 const sideOf = (A, pos) => { const B = BASK(A.y), d = dA(Math.atan2(pos.y - A.y, pos.x - A.x), Math.atan2(B.y - A.y, B.x - A.x)); const ad = Math.abs(d), sg = d > 0 ? 1 : -1;
   return ad < 0.2375 ? 0 : ad < 0.7125 ? 4 * sg : ad < 1.26 ? sg : ad < 1.88 ? 5 * sg : ad < 2.43 ? 3 * sg : ad < 2.905 ? 6 * sg : 2; };
 function difSlot(A, f, pos, selfId) {   // posizione del magnete piu' vicino attorno all'attaccante A (guarda l'attaccante)
   const rA = rs(A, f), sd = sideOf(rA, pos), grp = sd === 2 ? 2 : 0, inGrp = sd === 0 || sd === 2, cd = centerDefs(f, A.id, selfId, grp);
   return Object.assign(difAt(rA, inGrp ? cd.length : 0, inGrp ? cd.length + 1 : 1, sd), { sd });
 }
-function attNear(x, y, f, range) { let best = null, bd = range; st.els.forEach(a => { if (a.t !== 'att') return; const q = rs(a, f), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = a; } }); return best; }
+function attNear(x, y, f, range) { let best = null, bd = range; st.els.forEach(a => { if (tAt(a, f) !== 'att') return; const q = rs(a, f), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = a; } }); return best; }
 
 
+// CAMBIO ATTACCO/DIFESA da un fotogramma in poi: la posa del fotogramma del cambio porta t (ruolo), n (numero) e col (colore, solo se scelto);
+// i fotogrammi dopo li ereditano fino al cambio successivo. Senza cambi valgono el.t, el.n, el.col (diagrammi salvati prima: uguali)
+const swK = (el, f) => { for (let j = Math.min(f, el.p.length - 1); j > 0; j--) if (el.p[j].t) return j; return 0; };   // ultimo cambio <= f (0 = nessuno)
+const swQ = (el, f) => { const k = swK(el, f); return k ? el.p[k] : el; };   // dove stanno t, n e col validi nel fotogramma f
+const tAt = (el, f) => swQ(el, f).t;   // ruolo nel fotogramma f
+const hasSw = el => el.p.some((k, f) => f > 0 && k.t);
+const swAt = (el, f) => f > 0 && !!el.p[f] && !!el.p[f].t && el.p[f].t !== tAt(el, f - 1);   // nel fotogramma f il giocatore cambia ruolo (bollino, lampo)
+const swGet = el => el.p.map((k, f) => { const q = swQ(el, f); return { t: q.t, n: q.n, col: q.col }; });   // ruolo, numero e colore di ogni fotogramma
+function swPut(el, R) {   // inverso di swGet: il fotogramma 1 va in el, poi un cambio solo dove cambia il ruolo (posa propria: o)
+  for (let f = 1; f < R.length; f++) if (R[f].t === R[f - 1].t) R[f] = R[f - 1];   // stesso ruolo del fotogramma prima: si fonde (numero e colore di prima), niente cambio senza bollino
+  el.t = R[0].t; el.n = R[0].n; if (R[0].col !== el.col) { if (R[0].col) el.col = R[0].col; else delete el.col; }
+  el.p.forEach((k, f) => {
+    delete k.t; delete k.n; delete k.col;
+    if (f && (R[f].t !== R[f - 1].t || R[f].n !== R[f - 1].n || R[f].col !== R[f - 1].col)) { k.t = R[f].t; k.n = R[f].n; if (R[f].col) k.col = R[f].col; k.o = true; }
+  });
+}
 const rs = (el, f) => {
-  const p = el.p[f], r = { t: el.t, n: el.n, v: el.v, col: el.col, role: el.role, x: p.x, y: p.y, a: p.a, h: p.h || 0 };
+  const p = el.p[f], q = swQ(el, f), r = { t: q.t, n: q.n, v: el.v, col: q.col, role: el.role, x: p.x, y: p.y, a: p.a, h: p.h || 0 };
   if (el.t === 'palla' && p.h) { 
       const H = st.els.find(e => e.id === p.h); 
       if (H && H.p[f]) Object.assign(r, ballAt(H.p[f], p.hs)); 
   }
-  if (el.t === 'dif' && p.h) { 
+  if (r.t === 'dif' && p.h) { 
       const H = st.els.find(e => e.id === p.h); 
       if (H && H.p[f]) {
           const defs = centerDefs(f, p.h, -1, p.hs === 2 ? 2 : 0);
@@ -3864,6 +4205,7 @@ function setPose(el, f, patch) {
   if ('x' in patch || 'y' in patch) delete el.p[f].tj;
   if ('x' in patch || 'y' in patch || 'a' in patch) { delete el.p[f].sp; delete el.p[f].pv; }
   for (let j = f + 1; j < el.p.length && !el.p[j].o; j++) { el.p[j].x = el.p[f].x; el.p[j].y = el.p[f].y; el.p[j].a = el.p[f].a; el.p[j].h = el.p[f].h; if(el.p[f].hs !== undefined) el.p[j].hs = el.p[f].hs; }
+  if ('h' in patch || el.p[f].h) swFixH(el, f);   // cambio di ruolo: l aggancio copiato (anche solo spostando chi e agganciato) non vale dove il portatore ha l altro ruolo
 }
 const norm = el => { el.p[0].o = true; for (let f = 1; f < el.p.length; f++) if (!el.p[f].o && !same(el.p[f], el.p[f - 1])) el.p[f].o = true; };
 
@@ -3899,16 +4241,16 @@ const R0 = { att: 0.45, dif: 0.45, palla: 0.35, cono: 0.35 };
 function snapArrow(k, x0, y0, x1, y1, free, fix) {   // fix: partenza fissata sulla punta di un altra freccia (frecce unite), non si aggancia al giocatore vicino
   const els = st.els.map(e => ({ e, r: rs(e, cur) }));
   const noDif = k === 'dribble' || k === 'pass';   // attrezzatura mai agganciata; palleggio e passaggio non si agganciano ai difensori
-  const near = (x, y, skip, noBall) => { let b = null, bd = 1.0; els.forEach(o => { if (o.e === skip || (noBall && o.e.t === 'palla') || o.e.t === 'cono' || (noDif && o.e.t === 'dif')) return; const d = Math.hypot(o.r.x - x, o.r.y - y); if (d < bd) { bd = d; b = o; } }); return b; };
+  const near = (x, y, skip, noBall) => { let b = null, bd = 1.0; els.forEach(o => { if (o.e === skip || (noBall && o.e.t === 'palla') || o.e.t === 'cono' || (noDif && o.r.t === 'dif')) return; const d = Math.hypot(o.r.x - x, o.r.y - y); if (d < bd) { bd = d; b = o; } }); return b; };
   const A = fix ? null : near(x0, y0, null, false), cs = A ? A.r : { x: x0, y: y0 };
   let B = null, ce = { x: x1, y: y1 };
   if (k === 'shot') { if (!free) { ce = BASK(cs.y); B = 'hoop'; } }
   else if (k === 'pass' || k === 'screen') { const o = near(x1, y1, A && A.e, true); if (o) { B = o; ce = o.r; } }
   let dx = ce.x - cs.x, dy = ce.y - cs.y; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
   const out = { x: cs.x, y: cs.y, x2: ce.x, y2: ce.y };
-  if (A) { const r0 = (A.e.t === 'att' || A.e.t === 'dif') ? bodyDist(A.e.t, A.r.a, dx, dy) + 0.05 : (R0[A.e.t] || 0.4); out.x = cs.x + dx * r0; out.y = cs.y + dy * r0; }
+  if (A) { const r0 = (A.e.t === 'att' || A.e.t === 'dif') ? bodyDist(A.r.t, A.r.a, dx, dy) + 0.05 : (R0[A.e.t] || 0.4); out.x = cs.x + dx * r0; out.y = cs.y + dy * r0; }
   if (B === 'hoop') { out.x2 = ce.x - dx * 0.3; out.y2 = ce.y - dy * 0.3; }
-  else if (B) { const rr = (B.e.t === 'att' || B.e.t === 'dif') ? (k === 'screen' ? barDist(B.e.t, B.r.a, -dx, -dy) + 0.15 : bodyDist(B.e.t, B.r.a, -dx, -dy) + 0.12) : 0.4; out.x2 = ce.x - dx * rr; out.y2 = ce.y - dy * rr; }
+  else if (B) { const rr = (B.e.t === 'att' || B.e.t === 'dif') ? (k === 'screen' ? barDist(B.r.t, B.r.a, -dx, -dy) + 0.15 : bodyDist(B.r.t, B.r.a, -dx, -dy) + 0.12) : 0.4; out.x2 = ce.x - dx * rr; out.y2 = ce.y - dy * rr; }
   return out;
 }
 function endPose(ar) { const G = geom(ar), e = at(G, G.L); return { x: ar.x2, y: ar.y2, a: Math.atan2(e.ty, e.tx) }; }
@@ -3926,11 +4268,11 @@ function turnSnap(x, y) {
 function markSnap(x, y, k) { if (k === 'reb' || k === 'turn') return null; let b = null, bd = 1.5; st.arrows.forEach(a => { if (a.f !== cur || isMark(a)) return; const d = Math.hypot(a.x2 - x, a.y2 - y); if (d < bd) { bd = d; b = a; } }); return b ? { ar: b } : null; }
 function nearestAtt(el, f, range = 1.3) {
   const b = rs(el, f); let best = null, bd = range;
-  st.els.forEach(a => { if (a.t !== 'att') return; const q = rs(a, f), d = Math.hypot(q.x - b.x, q.y - b.y); if (d < bd) { bd = d; best = a; } });
+  st.els.forEach(a => { if (tAt(a, f) !== 'att') return; const q = rs(a, f), d = Math.hypot(q.x - b.x, q.y - b.y); if (d < bd) { bd = d; best = a; } });
   return best;
 }
-function magnet(el, f) {
-  const a = nearestAtt(el, f, el.t === 'dif' ? 1.6 : 1.3);
+function magnet(el, f, fw = f) {   // fw: fotogramma dove si scrive (elemento appena messo: 0, cioe tutti i fotogrammi)
+  const a = nearestAtt(el, f, tAt(el, f) === 'dif' ? 1.6 : 1.3);
   if (a) { 
     if (el.t === 'palla') {
         const rAtt = rs(a, f);
@@ -3938,23 +4280,101 @@ function magnet(el, f) {
         const relA = Math.atan2(rBall.y - rAtt.y, rBall.x - rAtt.x) - rAtt.a;
         const side = Math.sin(relA) > 0 ? 1 : -1;
         const b = ballAt(rs(a, f), side); 
-        setPose(el, f, { h: a.id, hs: side, x: b.x, y: b.y }); 
-    } else if (el.t === 'dif') {
-        setPose(el, f, { h: a.id, hs: sideOf(rs(a, f), el.p[f]) }); 
+        setPose(el, fw, { h: a.id, hs: side, x: b.x, y: b.y }); 
+    } else if (tAt(el, f) === 'dif') {
+        setPose(el, fw, { h: a.id, hs: sideOf(rs(a, f), el.p[f]) }); 
     }
-  } else if (el.p[f].h) setPose(el, f, { h: 0 });
+  } else if (el.p[fw].h) setPose(el, fw, { h: 0 });
 }
-function releaseHolder(id) {
+function releaseHolder(id, f0 = 0, f1 = 1e9) {   // f0, f1: solo nei fotogrammi da f0 a f1 (cambio di ruolo da un fotogramma in poi)
   st.els.forEach(b => { 
-      if (b.t === 'palla' || b.t === 'dif') { 
+      if (b.t === 'palla' || b.t === 'dif' || hasSw(b)) { 
           b.p.forEach((p, f) => { 
-              if (p.h === id) { 
+              if (p.h === id && f >= f0 && f <= f1) { 
                   const r = rs(b, f); p.h = 0; p.x = r.x; p.y = r.y; if (r.a !== undefined) p.a = r.a; 
               } 
           }); 
       } 
   });
 }
+// GRUPPO (strumento Sposta, piu elementi insieme): cornice ed etichetta solo a schermo, frecce che seguono i giocatori del gruppo
+const GRP_D = 0.5;   // metri dal corpo di un elemento: entro questa distanza una freccia parte da (o arriva a) quell elemento
+function edgeD(o, x, y) { const d = Math.hypot(x - o.r.x, y - o.r.y); if (d < 0.01) return 0; return d - (isP(o.e) ? bodyDist(o.r.t, o.r.a || 0, (x - o.r.x) / d, (y - o.r.y) / d) : (R0[o.e.t] || 0.4)); }
+// frecce del frame corrente che partono da un giocatore del gruppo (vince il giocatore piu vicino, anche fuori dal gruppo); all: anche la punta e su un elemento del gruppo, si sposta tutta
+// frecce unite: si parte dal primo tratto; se un tratto si sposta tutto, il tratto che segue sposta la sua partenza
+function grpArrows() {
+  const els = st.els.map(e => ({ e, r: rs(e, cur) })), out = [];
+  const near = (x, y, pl) => { let b = null, bd = GRP_D; els.forEach(o => { if (pl && !isP(o.e)) return; const d = edgeD(o, x, y); if (d < bd) { bd = d; b = o.e; } }); return b; };
+  st.arrows.forEach(a => {
+    if (a.f !== cur || isMark(a) || jPrev(a)) return;
+    const P = near(a.x, a.y, true); if (!P || !msel.includes(P.id)) return;
+    for (let q = a, n = 0; q && n < 80; n++) {
+      const E = near(q.x2, q.y2, false), all = !!(E && msel.includes(E.id));
+      out.push({ a: q, id: P.id, all, o: { x: q.x, y: q.y, x2: q.x2, y2: q.y2, bx: q.bx, by: q.by } });
+      q = all ? jNext(q) : null;
+    }
+  });
+  return out;
+}
+// sposta le frecce che seguono come il loro giocatore; la curva: tutta la freccia sposta il punto di curva, solo la partenza lo sposta a meta (stessa pancia rispetto alla corda)
+function grpMoveArrows(list) {
+  list.forEach(w => {
+    const el = st.els.find(q => q.id === w.id), o0 = drag.orig.get(w.id); if (!el || !o0) return;
+    const r = rs(el, cur), dx = r.x - o0.x, dy = r.y - o0.y, a = w.a, o = w.o;
+    a.x = o.x + dx; a.y = o.y + dy;
+    if (w.all) { a.x2 = o.x2 + dx; a.y2 = o.y2 + dy; }
+    if (o.bx != null) { const k = w.all ? 1 : 0.5; a.bx = o.bx + dx * k; a.by = o.by + dy * k; }
+    st.arrows.forEach(m => { if (m.at === a.id && isMark(m)) placeEnd(m, a); });
+  });
+}
+function grpSay(touch) { say(msel.length + ' elementi insieme: trascinane uno per spostarli tutti. ' + (touch ? 'Tocco lungo su un altro per aggiungerlo o toglierlo.' : 'Maiusc+clic per aggiungerne o toglierne uno.')); }
+// aggiunge o toglie un elemento dal gruppo (o dalla selezione singola); con un solo elemento rimasto si torna alla selezione singola
+function grpToggle(id, touch) {
+  const base = msel.length > 1 ? msel.slice() : (sel && sel.k === 'el' ? [sel.id] : []);
+  const ids = base.includes(id) ? base.filter(q => q !== id) : base.concat(id);
+  if (ids.length > 1) { msel = ids; mselF = cur; sel = null; updateCtxMenus(); grpSay(touch); }
+  else { msel = []; sel = ids.length ? { k: 'el', id: ids[0] } : null; updateCtxMenus(); say(''); }
+  render();
+}
+// tocco lungo (mezzo secondo, dito fermo): aggiunge o toglie l elemento
+function grpHold(d0, id) { d0.holdT = setTimeout(() => { if (drag !== d0 || d0.moved) return; drag = null; buzz(); grpToggle(id, true); }, 500); }
+// suggerimento alla prima scelta di Sposta, una volta per sessione
+function grpTip() { let seen = true; try { seen = !!sessionStorage.getItem('bk_tip_gruppo'); if (!seen) sessionStorage.setItem('bk_tip_gruppo', '1'); } catch (e) { } return !seen; }
+function rrPath(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function grpBox() {   // cornice del gruppo in pixel del campo (prima della rotazione)
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  msel.forEach(id => { const el = st.els.find(q => q.id === id); if (!el) return; const r = rs(el, cur), x = px(r.x), y = px(r.y); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+  const P = 40; return { x: Math.max(2, x0 - P), y: Math.max(2, y0 - P), x2: Math.min(baseW() - 2, x1 + P), y2: Math.min(baseH() - 2, y1 + P) };
+}
+function grpFrame(B) { g.save(); g.fillStyle = 'rgba(194,65,12,.06)'; g.strokeStyle = '#c2410c'; g.lineWidth = 2; g.setLineDash([6, 4]); rrPath(B.x, B.y, B.x2 - B.x, B.y2 - B.y, 10); g.fill(); g.stroke(); g.restore(); }
+// etichetta N INSIEME con la X in alto a destra della cornice, sempre dritta (pixel del canvas dopo la rotazione); gX: centro e raggio di tocco della X (almeno 40 pixel dello schermo)
+function grpLabel(B) {
+  const c = [fwd(B.x, B.y), fwd(B.x2, B.y), fwd(B.x, B.y2), fwd(B.x2, B.y2)], right = Math.max(c[0].x, c[1].x, c[2].x, c[3].x), top = Math.min(c[0].y, c[1].y, c[2].y, c[3].y);
+  const k = Math.min(2.5, Math.max(1, 1 / kz()));
+  g.save(); g.font = '800 ' + Math.round(15 * k) + 'px "Barlow Condensed", "Arial Narrow", system-ui, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.setLineDash([]);
+  const n = String(msel.length), t = ' INSIEME', wn = g.measureText(n).width, wt = g.measureText(t).width;
+  const h = 26 * k, pd = 10 * k, xr = 9 * k, w = pd + wn + wt + 6 * k + 2 * xr + 4 * k;
+  const x = Math.max(2, Math.min(cv.width - 2 - w, right - w)), y = Math.max(2, Math.min(cv.height - 2 - h, top - h / 2));
+  g.fillStyle = '#1a1410'; rrPath(x, y, w, h, h / 2); g.fill();
+  g.fillStyle = '#fb923c'; g.fillText(n, x + pd, y + h / 2 + k);
+  g.fillStyle = '#fff'; g.fillText(t, x + pd + wn, y + h / 2 + k);
+  const cx = x + w - 4 * k - xr, cy = y + h / 2, s = 3.5 * k;
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.arc(cx, cy, xr, 0, 2 * PI); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 2 * k; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - s, cy - s); g.lineTo(cx + s, cy + s); g.moveTo(cx + s, cy - s); g.lineTo(cx - s, cy + s); g.stroke();
+  g.restore();
+  gX = { x: cx, y: cy, r: Math.max(20 / kz(), xr + 4 * k) };
+}
+// CAMBIO DI RUOLO E AGGANCI: un difensore marca solo un attaccante, la palla sta in mano solo a un attaccante (come oggi nel creatore).
+// Nei fotogrammi dove il portatore (o chi marca) ha l altro ruolo l elemento resta libero nella posizione calcolata, come releaseHolder. Senza cambi non fa nulla
+function swFixH(el, f0 = 0) {
+  if (!el || !(el.t === 'palla' || el.t === 'dif' || hasSw(el)) || !st.els.some(hasSw)) return;
+  for (let j = f0; j < el.p.length; j++) {
+    const p = el.p[j], H = p.h && st.els.find(e => e.id === p.h);
+    if (!H || (tAt(H, j) === 'att' && (el.t === 'palla' || tAt(el, j) === 'dif'))) continue;
+    const r = rs(el, j); p.h = 0; p.x = r.x; p.y = r.y; if (r.a !== undefined) p.a = r.a;   // o resta com era: se si aggancia di nuovo prima, la copia riparte e lo stacco si rifa solo dove serve
+  }
+}
+const swF0 = () => st.els.some(hasSw) ? cur : 0;   // elemento appena messo: fotogramma dove cerca chi marcare (0 come oggi; con un cambio presente quello visibile)
 const state = () => JSON.stringify({ st, cur, full, nid });
 const snap = () => { if (dAsk) dIgnore(true); else if (actK === 1) actEnd(); hist.push(state()); if (hist.length > 60) hist.shift(); redo = []; };
 function updateCtxMenus() {
@@ -4048,6 +4468,8 @@ function render(showSel = true, preview) {
   if (preview) drawArrow(preview, false);
   if (showSel && !play) { if (ghostP && cur > 0) ghostLayer(cur - 1, '#8e44ad'); if (ghostN && cur < st.nF - 1) ghostLayer(cur + 1, '#27ae60'); }
   msel = msel.filter(id => st.els.some(e => e.id === id));
+  if (showSel && msel.length > 1 && mselF !== cur) msel = [];   // cambio di frame: si esce dal gruppo
+  const gB = showSel && !play && msel.length > 1 ? grpBox() : null; if (gB) grpFrame(gB);
   st.els.forEach(el => drawItem(rs(el, cur), showSel && ((sel && sel.k === 'el' && sel.id === el.id) || msel.includes(el.id))));
   if (showSel && drag && drag.box) {
     g.save(); g.setLineDash([6, 4]); g.strokeStyle = '#1d4f8c'; g.fillStyle = 'rgba(29,79,140,.12)'; g.lineWidth = 2;
@@ -4056,12 +4478,12 @@ function render(showSel = true, preview) {
   }
   
   if (showSel && drag && drag.el && drag.el.t === 'palla' && drag.moved) {
-    const f0 = drag.fresh ? 0 : cur, c = nearestAtt(drag.el, f0);
+    const f0 = drag.fresh ? swF0() : cur, c = nearestAtt(drag.el, f0);
     if (c) { const q = rs(c, f0); g.save(); g.strokeStyle = '#b9772f'; g.lineWidth = 3; g.setLineDash([6, 4]); g.beginPath(); g.arc(px(q.x), px(q.y), 30, 0, 2 * PI); g.stroke(); g.restore(); }
   }
   
-  if (showSel && drag && drag.el && drag.el.t === 'dif' && drag.moved) {
-    const f0 = drag.fresh ? 0 : cur, c = nearestAtt(drag.el, f0, 1.6);
+  if (showSel && drag && drag.el && tAt(drag.el, drag.fresh ? 0 : cur) === 'dif' && drag.moved) {
+    const f0 = drag.fresh ? swF0() : cur, c = nearestAtt(drag.el, f0, 1.6);
     if (c) { const q = rs(c, f0); g.save(); g.strokeStyle = '#b9772f'; g.lineWidth = 3; g.setLineDash([6, 4]); g.beginPath(); g.arc(px(q.x), px(q.y), 30, 0, 2 * PI); g.stroke();
       const cur0 = sideOf(q, rs(drag.el, f0)); g.setLineDash([]);
       DSLOTS.forEach(k => { const d = difAt(q, 0, 1, k); g.fillStyle = k === cur0 ? '#e8892b' : 'rgba(185,119,47,.45)'; g.beginPath(); g.arc(px(d.x), px(d.y), k === cur0 ? 6 : 4, 0, 2 * PI); g.fill(); });
@@ -4070,7 +4492,7 @@ function render(showSel = true, preview) {
 
   if (showSel) drawHandles();
   if (pick && showSel) drawPick();
-  ve(); if (showSel) { updRadial(); updAuto(); dSched(); }
+  ve(); if (showSel) { gX = null; if (gB) grpLabel(gB); updRadial(); updAuto(); dSched(); }
 }
 function frameAt(i, moveProgress = 1) {
   i = Math.max(0, Math.min(i, st.nF - 2));
@@ -4086,19 +4508,49 @@ function frameAt(i, moveProgress = 1) {
       }
       const spn = el.p[i + 1].sp, pvt = el.p[i + 1].pv;
       if (pvt && spn !== undefined) { const q = spn * e, dx = A.x - pvt.x, dy = A.y - pvt.y; x = pvt.x + Math.cos(q) * dx - Math.sin(q) * dy; y = pvt.y + Math.sin(q) * dx + Math.cos(q) * dy; }
-      return { t: el.t, n: el.n, v: el.v, col: el.col, role: el.role, x, y, a: spn !== undefined ? A.a + spn * e : A.a + dA(B.a, A.a) * e }; 
+      const Q = u >= 1 ? B : A;   // ruolo, numero e colore del fotogramma di partenza fino all arrivo (cambio di ruolo)
+      return { t: Q.t, n: Q.n, v: el.v, col: Q.col, role: el.role, x, y, a: spn !== undefined ? A.a + spn * e : A.a + dA(B.a, A.a) * e }; 
   });
   st.els.forEach((el, k) => {
     const hA = el.t === 'palla' && el.p[i].h;
     if (hA && hA === el.p[i + 1].h) { const hi = st.els.findIndex(q => q.id === hA); if (hi >= 0) Object.assign(items[k], ballAt(items[hi], el.p[i].hs)); }
-    const hD = el.t === 'dif' && el.p[i].h;
+    const hD = tAt(el, i) === 'dif' && el.p[i].h;
     if (hD && hD === el.p[i + 1].h) { const hi = st.els.findIndex(q => q.id === hD); if (hi >= 0) { const defs = centerDefs(i, hD, -1, el.p[i].hs === 2 ? 2 : 0); Object.assign(items[k], difAt(items[hi], Math.max(0, defs.findIndex(e => e.id === el.id)), defs.length, el.p[i].hs || 0)); } }
-    else if (el.t === 'dif' && el.p[i + 1].h) { const hi = st.els.findIndex(q => q.id === el.p[i + 1].h); if (hi >= 0) items[k].a = Math.atan2(items[hi].y - items[k].y, items[hi].x - items[k].x); }
+    else if (tAt(el, i + 1) === 'dif' && el.p[i + 1].h) { const hi = st.els.findIndex(q => q.id === el.p[i + 1].h); if (hi >= 0) items[k].a = Math.atan2(items[hi].y - items[k].y, items[hi].x - items[k].x); }
   });
   return items;
 }
+// CAMBIO DI RUOLO NELL ANIMAZIONE: all arrivo nel frame del cambio anello arancio che si allarga e sparisce (SWR ms) con il simbolo del cambio;
+// a meta lampo scritta, forma e colore passano insieme al nuovo ruolo (colore da intermedio a pieno). Solo play, GIF e video: le immagini ferme mostrano lo stato del frame
+const SWR = 500, SWDC = t => t === 'att' ? '#1d4f8c' : '#c0392b';
+const mixC = (a, b, u) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - u) + parseInt(b.substr(i, 2), 16) * u).toString(16).padStart(2, '0')).join('');
+const swTail = ms => st.nF > 1 && st.els.some(el => swAt(el, st.nF - 1)) ? (SWR + 100) / ms : 0;   // tempo in piu alla fine (in frame) se il cambio e nell ultimo frame
+function swFx(items, rp, ms) {   // colore che sfuma; restituisce gli anelli da disegnare sopra i giocatori
+  const rings = [];
+  st.els.forEach((el, k) => {
+    for (let f = 1; f < st.nF; f++) {
+      if (!swAt(el, f)) continue;
+      const dt = (rp - f) * ms; if (dt < 0 || dt >= SWR || !items[k]) continue;
+      const A = swQ(el, f - 1), B = swQ(el, f), h = SWR / 2;
+      if (dt < h) Object.assign(items[k], { t: A.t, n: A.n, col: A.col });   // prima meta: ancora il vecchio ruolo
+      else Object.assign(items[k], { t: B.t, n: B.n, col: mixC(A.col || SWDC(A.t), B.col || SWDC(B.t), 0.7 + 0.3 * (dt - h) / h) });
+      rings.push({ it: items[k], u: dt / SWR });
+    }
+  });
+  return rings;
+}
+function swRing(it, u) {
+  const x = px(it.x), y = px(it.y), r = 22 + 26 * u, bx = x + r * 0.71, by = y - r * 0.71;
+  g.save(); g.setLineDash([]); g.globalAlpha = 1 - u; g.strokeStyle = '#c2410c'; g.lineWidth = 4;
+  g.beginPath(); g.arc(x, y, r, 0, 2 * PI); g.stroke();
+  g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r + 7, 0, 2 * PI); g.stroke();
+  g.fillStyle = '#c2410c'; g.beginPath(); g.arc(bx, by, 11, 0, 2 * PI); g.fill();
+  g.fillStyle = '#fff'; g.font = 'bold 14px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; utxt('\u21c4', bx, by + 1);
+  g.restore();
+}
 function renderPlay(pos, animSettings) { 
   const { animArrows = false, showDesc = false } = animSettings || {};
+  const rp = animSettings && animSettings.rp != null ? animSettings.rp : pos, ms = ((animArrows || showDesc) ? 4000 : STEP) / speed;   // rp: posizione vera, anche oltre l ultimo frame (lampo del cambio di ruolo)
   g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); vb(); court(); 
   
   const i = Math.min(Math.floor(pos), st.nF - 2 < 0 ? 0 : st.nF - 2);
@@ -4129,7 +4581,8 @@ function renderPlay(pos, animSettings) {
   st.arrows.filter(a => a.f === i).forEach(a => drawArrow(a, false, arrowProgress));
   
   if (st.nF >= 2) {
-      frameAt(i, moveProgress).forEach(it => drawItem(it, false));
+      const its = frameAt(i, moveProgress), rings = swFx(its, rp, ms);
+      its.forEach(it => drawItem(it, false)); rings.forEach(q => swRing(q.it, q.u));
   } else {
       st.els.forEach(el => drawItem(rs(el, 0), false));
   }
@@ -4141,7 +4594,7 @@ function renderPlay(pos, animSettings) {
 }
 
 function injectFrame() { 
-  st.els.forEach(el => { const n = Object.assign({}, el.p[el.p.length - 1], { o: false }); delete n.tj; delete n.sp; delete n.pv; el.p.push(n); }); 
+  st.els.forEach(el => { const n = Object.assign({}, el.p[el.p.length - 1], { o: false }); delete n.tj; delete n.sp; delete n.pv; delete n.t; delete n.n; delete n.col; el.p.push(n); }); 
   st.desc.push('');
   st.nF++; cur = st.nF - 1;
 }
@@ -4156,7 +4609,7 @@ function dupFrame() {
   cp.forEach(c => { if (c.at != null && idm.has(c.at)) c.at = idm.get(c.at); if (c.j != null) { if (idm.has(c.j)) c.j = idm.get(c.j); else delete c.j; } });   // frecce unite: la copia resta unita alle copie
   st.arrows.push(...cp);
   st.els.forEach(el => {
-    const n = Object.assign({}, el.p[i], { o: true }); delete n.tj; delete n.sp; delete n.pv; el.p.splice(j, 0, n);   // o true = posa propria: spostando un giocatore nel frame originale la copia non cambia (con il + invece resta collegata)
+    const n = Object.assign({}, el.p[i], { o: true }); delete n.tj; delete n.sp; delete n.pv; delete n.t; delete n.n; delete n.col; el.p.splice(j, 0, n);   // il cambio di ruolo resta nel frame originale, la copia lo eredita   // o true = posa propria: spostando un giocatore nel frame originale la copia non cambia (con il + invece resta collegata)
     const nx = el.p[j + 1]; if (nx && nx.tj != null && idm.has(nx.tj)) nx.tj = idm.get(nx.tj);
     norm(el);
   });
@@ -4186,7 +4639,7 @@ function moveFrame(i, j) {
   if (j < 0 || j >= st.nF) return; if (busy()) return; if (play) stopPlay(); snap();
   const T = [Math.min(i, j), Math.max(i, j), Math.max(i, j) + 1], oi = t => t === i ? j : t === j ? i : t;
   const A0 = T.map(t => { const f = oi(t) - 1; return f >= 0 && f < st.nF ? new Map(st.els.map(el => [el.id, rs(el, f)])) : null; });
-  st.els.forEach(el => { [el.p[i], el.p[j]] = [el.p[j], el.p[i]]; norm(el); });
+  st.els.forEach(el => { const R = hasSw(el) && swGet(el); [el.p[i], el.p[j]] = [el.p[j], el.p[i]]; norm(el); if (R) { [R[i], R[j]] = [R[j], R[i]]; swPut(el, R); } });   // cambio di ruolo: ogni frame porta con se ruolo e numero
   st.arrows.forEach(a => { if (a.f === i) a.f = j; else if (a.f === j) a.f = i; });
   T.forEach((t, n) => fixTr(t, null, A0[n])); st.els.forEach(el => { delete el.p[0].tj; delete el.p[0].sp; delete el.p[0].pv; });   // il primo frame non ha transizione
   let temp = st.desc[i]; st.desc[i] = st.desc[j]; st.desc[j] = temp;
@@ -4195,22 +4648,28 @@ function moveFrame(i, j) {
 function delFrame() {
   if (st.nF < 2) return; if (busy()) return; if (play) stopPlay(); snap(); const i = cur;
   const gone = st.arrows.filter(a => a.f === i), A0 = new Map(st.els.map(el => [el.id, rs(el, i)]));
-  st.els.forEach(el => { el.p.splice(i, 1); norm(el); });
+  st.els.forEach(el => { const R = hasSw(el) && swGet(el); el.p.splice(i, 1); norm(el); if (R) { R.splice(i, 1); swPut(el, R); } });   // cambio di ruolo: gli altri frame tengono ruolo e numero (il cambio del frame tolto passa al frame dopo)
   st.arrows = st.arrows.filter(a => a.f !== i); st.arrows.forEach(a => { if (a.f > i) a.f--; });
   st.desc.splice(i, 1);
   st.nF--; fixTr(i, gone, A0); st.els.forEach(el => { delete el.p[0].tj; delete el.p[0].sp; delete el.p[0].pv; }); cur = Math.min(cur, st.nF - 1); sel = null; updateCtxMenus(); afterEdit(); frFlash(); sayUndo('Frame eliminato');
 }
 const mkb = (txt, cls, fn, dis, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls || ''; b.textContent = txt; b.setAttribute('aria-label', label); b.disabled = !!dis; b.onclick = fn; return b; };
+// bollino arancio sul frame dove un giocatore cambia ruolo (classe swf) e title con chi cambia
+function swTl(b, i) {
+  const l = st.els.filter(el => isP(el) && swAt(el, i)).map(el => { const a = swQ(el, i - 1); return 'il ' + (a.t === 'att' ? '' : 'D') + a.n + ' passa ' + (el.p[i].t === 'dif' ? 'in difesa' : 'in attacco'); });
+  if (l.length) { b.classList.add('swf'); b.title = 'Fotogramma ' + (i + 1) + ': ' + l.join(', '); }
+  return b;
+}
 function buildTl() {
   tl.replaceChildren();
   for (let i = 0; i < st.nF; i++) {
     if (i === cur) {
       const wrap = document.createElement('div'); wrap.className = 'frs-wrap';
       const w = document.createElement('div'); w.className = 'frs';
-      w.append(mkb('\u2039', '', () => moveFrame(i, i - 1), i === 0, 'Sposta a sx'), mkb(String(i + 1), 'num', () => {}, false, 'Frame ' + (i + 1)), mkb('\u203a', '', () => moveFrame(i, i + 1), i === st.nF - 1, 'Sposta a dx'));
+      w.append(mkb('\u2039', '', () => moveFrame(i, i - 1), i === 0, 'Sposta a sx'), swTl(mkb(String(i + 1), 'num', () => {}, false, 'Frame ' + (i + 1)), i), mkb('\u203a', '', () => moveFrame(i, i + 1), i === st.nF - 1, 'Sposta a dx'));
       wrap.append(w);
       tl.append(wrap);
-    } else tl.append(mkb(String(i + 1), 'fr', () => { if (busy()) return; if (play) stopPlay(); cur = i; sel = null; updateCtxMenus(); afterEdit(); frFlash(); }, false, 'Vai al frame ' + (i + 1)));
+    } else tl.append(swTl(mkb(String(i + 1), 'fr', () => { if (busy()) return; if (play) stopPlay(); cur = i; sel = null; updateCtxMenus(); afterEdit(); frFlash(); }, false, 'Vai al frame ' + (i + 1)), i));
   }
   if (st.nF < MAXF) { tl.append(mkb('+', 'fr', addFrame, false, 'Aggiungi un frame')); const dp = mkb(String.fromCharCode(10697), 'fr', dupFrame, false, 'Duplica il frame'); dp.title = 'Duplica il frame'; tl.append(dp); }
   $('tdel').disabled = st.nF < 2;
@@ -4224,7 +4683,7 @@ function updPlay() { const b = $('play'); b.innerHTML = play ? PAUSE_I : PLAY_I;
 function togglePlay() {
   if (play) { if (play.rec) say('Sto creando il video: aspetta.'); else stopPlay(); return; }
   if (st.nF < 2) { say('Aggiungi almeno un secondo frame con il pulsante + per vedere l\u2019animazione.'); return; }
-  sel = null; updateCtxMenus(); let P = cur >= st.nF - 1 ? 0 : cur, lt = null, last = -1;
+  sel = null; updateCtxMenus(); let P = cur >= st.nF - 1 ? 0 : cur, lt = null, last = -1; const tl0 = swTail(STEP / speed);
   play = { raf: 0 }; updPlay(); say('Riproduzione\u2026');
   const tick = now => {
     if (!host.isConnected) return;
@@ -4232,11 +4691,12 @@ function togglePlay() {
     P += Math.min(100, Math.max(0, now - lt)) / STEP * speed; lt = now;
     let pos = P;
     if (pos >= st.nF - 1) {
-      if (!loop) { cur = st.nF - 1; stopPlay(); return; }
-      if (pos >= st.nF - 1 + 0.5) { P = 0; pos = 0; } else pos = st.nF - 1;
+      if (!loop && pos >= st.nF - 1 + tl0) { cur = st.nF - 1; stopPlay(); return; }   // tl0: lampo del cambio di ruolo nell ultimo frame
+      if (!loop) pos = st.nF - 1;
+      else if (pos >= st.nF - 1 + Math.max(0.5, tl0)) { P = 0; pos = 0; } else pos = st.nF - 1;   // ripetizione: pausa di mezzo frame, o il lampo intero
     }
     cur = Math.floor(pos); if (cur !== last) { last = cur; buildTl(); }
-    renderPlay(pos, { animArrows: false }); play.raf = requestAnimationFrame(tick);
+    renderPlay(pos, { animArrows: false, rp: P }); play.raf = requestAnimationFrame(tick);
   };
   play.raf = requestAnimationFrame(tick);
 }
@@ -4293,9 +4753,9 @@ function ovl(t1, a1, x1, y1, t2, a2, x2, y2) {
 function resolveEnd(f, arrs, baseCur) {
   const solid = e => e.t === 'att' || e.t === 'dif' || e.t === 'cono';
   const pose = e => { const r = rs(e, f); return { x: r.x, y: r.y, a: r.a || 0 }; };
-  const clash = (e, q) => st.els.some(o => o !== e && solid(o) && (() => { const r = pose(o); return Math.hypot(r.x - q.x, r.y - q.y) < 2.4 && ovl(e.t, q.a, q.x, q.y, o.t, r.a, r.x, r.y); })());
+  const clash = (e, q) => st.els.some(o => o !== e && solid(o) && (() => { const r = pose(o); return Math.hypot(r.x - q.x, r.y - q.y) < 2.4 && ovl(tAt(e, f), q.a, q.x, q.y, tAt(o, f), r.a, r.x, r.y); })());
   const moved = [];
-  st.els.forEach(e => { if (!solid(e) || e.t === 'cono') return; if (e.t === 'dif' && e.p[f].h) return; const A = rs(e, baseCur), B = rs(e, f); if (Math.hypot(A.x - B.x, A.y - B.y) > 0.01 || Math.abs(dA(B.a, A.a)) > 0.01) moved.push(e); });
+  st.els.forEach(e => { if (!solid(e) || e.t === 'cono') return; if (tAt(e, f) === 'dif' && e.p[f].h) return; const A = rs(e, baseCur), B = rs(e, f); if (Math.hypot(A.x - B.x, A.y - B.y) > 0.01 || Math.abs(dA(B.a, A.a)) > 0.01) moved.push(e); });
   moved.forEach(e => {
     const q0 = pose(e); if (!clash(e, q0)) return;
     let best = null;
@@ -4348,7 +4808,7 @@ $('autobtn').onclick = () => {
            } else {
                let rec = null, rDist = 2;
                st.els.forEach(e => {
-                 if (e.t !== 'att') return;
+                 if (tAt(e, baseCur) !== 'att') return;
                  const r = rs(e, baseCur);
                  const d = Math.hypot(r.x - x, r.y - y);
                  if (d < rDist) { rDist = d; rec = e; }
@@ -4370,7 +4830,7 @@ $('autobtn').onclick = () => {
       st.els.forEach(e => { if (e.t !== 'att' && e.t !== 'dif') return; const r = rs(e, baseCur), d = Math.hypot(r.x - pv0.x, r.y - pv0.y); if (d < bd) { bd = d; best = e; } });
       if (!best) return;
       const r0 = rs(best, baseCur), r1 = rs(best, newF), sp = (m.m ? -1 : 1) * PI;
-      if (best.t === 'dif' && best.p[newF].h) setPose(best, newF, { h: 0, hs: 0, x: r1.x, y: r1.y, a: r1.a });
+      if (tAt(best, newF) === 'dif' && best.p[newF].h) setPose(best, newF, { h: 0, hs: 0, x: r1.x, y: r1.y, a: r1.a });
       const dx = r0.x - pv0.x, dy = r0.y - pv0.y, rx = pv0.x + Math.cos(sp) * dx - Math.sin(sp) * dy, ry = pv0.y + Math.sin(sp) * dx + Math.cos(sp) * dy, nx = Math.min(W, Math.max(0, rx)), ny = Math.min(Hm(), Math.max(0, ry));
       // se il limite del campo sposta il punto di arrivo o se l arco esce dal campo, niente rotazione: movimento rettilineo fino al punto limitato (evita il salto a fine giro)
       let inC = Math.hypot(nx - rx, ny - ry) <= 0.05;
@@ -4381,14 +4841,14 @@ $('autobtn').onclick = () => {
       const hid = ball.p[baseCur].h, H = hid && st.els.find(e => e.id === hid); if (!H) return;
       const dm = r => Math.hypot(r.x - m.x, r.y - m.y), hA = rs(H, baseCur), hB = rs(H, newF);
       if (Math.min(dm(hA), dm(hB)) > 3.2) return;
-      const cand = st.els.filter(e => e.t === 'att' && e.id !== hid && Math.min(dm(rs(e, baseCur)), dm(rs(e, newF))) < 3.2);
+      const cand = st.els.filter(e => tAt(e, baseCur) === 'att' && e.id !== hid && Math.min(dm(rs(e, baseCur)), dm(rs(e, newF))) < 3.2);
       if (!cand.length) return;
       cand.sort((a, b2) => Math.min(dm(rs(a, baseCur)), dm(rs(a, newF))) - Math.min(dm(rs(b2, baseCur)), dm(rs(b2, newF))));
       const rec = cand[0], rr = rs(rec, newF), rel = Math.atan2(hB.y - rr.y, hB.x - rr.x) - rr.a;
       setPose(ball, newF, { h: rec.id, hs: Math.sin(rel) > 0 ? 1 : -1 }); notes.push('consegna');
     } else if (m.k === 'reb' && ball) {
       let rec = null, rd = 1.6;
-      st.els.forEach(e => { if (e.t !== 'att') return; const r = rs(e, newF), d = Math.hypot(r.x - m.x, r.y - m.y); if (d < rd) { rd = d; rec = e; } });
+      st.els.forEach(e => { if (tAt(e, newF) !== 'att') return; const r = rs(e, newF), d = Math.hypot(r.x - m.x, r.y - m.y); if (d < rd) { rd = d; rec = e; } });
       if (rec) { const rr = rs(rec, newF), rel = Math.atan2(m.y - rr.y, m.x - rr.x) - rr.a; setPose(ball, newF, { h: rec.id, hs: Math.sin(rel) > 0 ? 1 : -1 }); }
       else setPose(ball, newF, { h: 0, hs: 1, x: m.x, y: m.y });
       notes.push('rimbalzo');
@@ -4448,25 +4908,29 @@ function applyForm(def, reg) {
   const mir = !!(reg && reg.side === 'dx'), bot = !!(reg && reg.end === 'bottom');
   const P = pt => ({ x: mir ? W - pt[0] : pt[0], y: bot ? 28 - pt[1] : pt[1] });
   const mk = (t, n, q, a, h) => ({ id: nid++, t, n, p: Array.from({ length: st.nF }, (_, f) => ({ x: q.x, y: q.y, a, o: f === 0, h: h || 0, hs: t === 'palla' ? 1 : 0 })) });
+  // cambi di ruolo presenti: i giocatori con un cambio restano (non si tolgono ne si rifanno) e i numeri nuovi evitano i loro. Senza cambi: come prima
+  const sw = st.els.some(hasSw), keep = e => sw && hasSw(e);
+  const num = (t, n) => !sw || !st.els.some(e => e.t !== 'palla' && swGet(e).some(r => r.t === t && r.n === n)) ? n : nextN(t);
+  const an = e => sw ? (swGet(e).find(r => r.t === 'att') || e).n : e.n;   // numero da attaccante (con un cambio: del primo fotogramma in attacco)
   if (def.man) {
-    const atts = st.els.filter(e => e.t === 'att').sort((a, b) => a.n - b.n);
+    const atts = st.els.filter(e => e.t === 'att' || (keep(e) && swGet(e).some(r => r.t === 'att'))).sort((a, b) => an(a) - an(b));
     if (!atts.length) { say('Per la difesa a uomo servono gli attaccanti: scegli prima una formazione d\u2019attacco.'); return; }
-    snap(); st.els = st.els.filter(e => e.t !== 'dif');
-    atts.slice(0, MAXP).forEach(a => { const d = difAt(rs(a, 0), 0, 1, 0); st.els.push(mk('dif', a.n, d, d.a, a.id)); });
+    snap(); st.els = st.els.filter(e => e.t !== 'dif' || keep(e));
+    atts.slice(0, MAXP).forEach(a => { const d = difAt(rs(a, 0), 0, 1, 0), n = num('dif', an(a)); if (!n) return; const el = mk('dif', n, d, d.a, a.id); st.els.push(el); swFixH(el); });   // con un cambio: marca solo dove a e attaccante
   } else if (def.kind === 'att') {
     snap();
-    st.els.filter(e => e.t === 'att').forEach(e => releaseHolder(e.id));
-    st.els = st.els.filter(e => e.t !== 'att');
-    const made = def.pos.map((pt, i) => { const q = P(pt), B = BASK(q.y), el = mk('att', i + 1, q, Math.atan2(B.y - q.y, 7.5 - q.x)); st.els.push(el); return el; });
+    st.els.filter(e => e.t === 'att' && !keep(e)).forEach(e => releaseHolder(e.id));
+    st.els = st.els.filter(e => e.t !== 'att' || keep(e));
+    const made = def.pos.map((pt, i) => { const q = P(pt), B = BASK(q.y), n = num('att', i + 1); if (!n) return null; const el = mk('att', n, q, Math.atan2(B.y - q.y, 7.5 - q.x)); st.els.push(el); return el; }).filter(Boolean);
     let ball = st.els.find(e => e.t === 'palla');
     if (!ball) { ball = mk('palla', 1, { x: 7.5, y: 12 }, 0); st.els.push(ball); }
     ball.p.forEach(p => { p.h = made[0].id; p.hs = 1; });
   } else {
-    snap(); st.els = st.els.filter(e => e.t !== 'dif');
+    snap(); st.els = st.els.filter(e => e.t !== 'dif' || keep(e));
     if (def.press && !full) setFull(true);
-    def.pos.forEach((pt, i) => { const q = P(pt); st.els.push(mk('dif', i + 1, q, def.press ? (bot ? PI / 2 : -PI / 2) : backA(q.x, q.y))); });
+    def.pos.forEach((pt, i) => { const q = P(pt), n = num('dif', i + 1); if (n) st.els.push(mk('dif', n, q, def.press ? (bot ? PI / 2 : -PI / 2) : backA(q.x, q.y))); });
   }
-  sel = null; updateCtxMenus(); afterEdit(); say(def.name + ' applicata.');
+  sel = null; updateCtxMenus(); afterEdit(); say(def.name + ' applicata.' + (sw ? ' I giocatori con un cambio di ruolo restano come sono: controlla numeri e posizioni.' : ''));
 }
 host.querySelectorAll('[data-form]').forEach(b => b.addEventListener('click', () => {
   const def = FORMS[b.dataset.form]; closeMenu();
@@ -4485,8 +4949,9 @@ function hit(p, withArrows) {
   if (withArrows) for (let i = st.arrows.length - 1; i >= 0; i--) if (st.arrows[i].f === cur && arrowDist(p, st.arrows[i]) < Math.max(24, 26 / kz())) return { k: 'ar', id: st.arrows[i].id };
   return null;
 }
-function nextN(t) {
-  const used = st.els.filter(e => e.t === t).map(e => e.n);
+function nextN(t, f0 = 0, skip = null) {   // primo numero libero nel ruolo t, dal fotogramma f0 in poi (ruolo e numero di ogni fotogramma); skip: elemento da non contare
+  const used = [];
+  st.els.forEach(e => { if (e === skip) return; for (let f = f0; f < e.p.length; f++) { const q = swQ(e, f); if (q.t === t) used.push(q.n); } });
   for (let n = 1; n <= MAXP; n++) if (!used.includes(n)) return n;
   return 0;
 }
@@ -4505,7 +4970,7 @@ cv.addEventListener('pointerdown', e => {
     const hs = hit(p, false);
     if (hs && hs.k === 'el') {
       const el = st.els.find(q => q.id === hs.id);
-      if (el.t === 'att') {
+      if (tAt(el, cur) === 'att') {
         if (mac.step === 0) {
           mac.p1 = el; mac.step = 1;
           showMacroGuide('Passo 2: Clicca sul secondo giocatore');
@@ -4542,10 +5007,19 @@ cv.addEventListener('pointerdown', e => {
   }
   if (!tool) {
     const h0 = hit(p, true);
+    // X della etichetta del gruppo: lascia il gruppo
+    const rc = cv.getBoundingClientRect(), qx = (e.clientX - rc.left) * cv.width / rc.width, qy = (e.clientY - rc.top) * cv.height / rc.height;
+    if (msel.length > 1 && gX && Math.hypot(qx - gX.x, qy - gX.y) < gX.r) { msel = []; updateCtxMenus(); say(''); render(); return; }
+    // PC: Maiusc+clic su un elemento lo aggiunge o lo toglie dal gruppo
+    if (h0 && h0.k === 'el' && e.shiftKey && e.pointerType !== 'touch') { grpToggle(h0.id, false); return; }
+    const hold = h0 && h0.k === 'el' && msel.length > 1 && e.pointerType === 'touch';   // telefono: tocco lungo solo con un gruppo gia fatto
     if (h0 && h0.k === 'el' && msel.length > 1 && msel.includes(h0.id)) {
-      drag = { group: true, sx: p.x, sy: p.y, moved: false, orig: new Map(msel.map(id => { const el = st.els.find(q => q.id === id), r0 = rs(el, cur); return [id, { x: r0.x, y: r0.y }]; })) };
+      drag = { group: true, sx: p.x, sy: p.y, moved: false, orig: new Map(msel.map(id => { const el = st.els.find(q => q.id === id), r0 = rs(el, cur); return [id, { x: r0.x, y: r0.y }]; })), ar: grpArrows(), tx: e.clientX, ty: e.clientY };
+      if (hold) grpHold(drag, h0.id);
       cv.setPointerCapture(e.pointerId); return;
     }
+    // elemento fuori dal gruppo: tocco breve o trascinamento come prima (selezione singola), tocco lungo lo aggiunge
+    if (hold) { drag = { gadd: h0.id, px: p.x, py: p.y, tx: e.clientX, ty: e.clientY }; grpHold(drag, h0.id); cv.setPointerCapture(e.pointerId); return; }
     // doppio tocco su un punto vuoto (solo tocco con il dito): ingrandisce 2x sul punto, di nuovo torna a 1x; niente rettangolo di selezione
     if (!h0 && e.pointerType === 'touch' && lastTap && Date.now() - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { lastTap = null; sel = null; msel = []; updateCtxMenus(); zTap(e.clientX, e.clientY); render(); return; }
     if (!h0) { sel = null; msel = []; updateCtxMenus(); drag = { box: true, x0: p.x, y0: p.y, x1: p.x, y1: p.y, tx: e.clientX, ty: e.clientY, t0: Date.now(), touch: e.pointerType === 'touch' }; cv.setPointerCapture(e.pointerId); render(); return; }
@@ -4590,7 +5064,7 @@ cv.addEventListener('pointerdown', e => {
   
   if (s && s.k === 'el') { 
      const el = st.els.find(q => q.id === s.id), q = rs(el, cur); 
-     drag = { el, fresh, moved: false, dx: q.x - p.x, dy: q.y - p.y, snapA: el.t === 'dif' ? (el.p[fresh ? 0 : cur].h || 0) : 0 };
+     drag = { el, fresh, moved: false, dx: q.x - p.x, dy: q.y - p.y, snapA: tAt(el, cur) === 'dif' ? (el.p[fresh ? 0 : cur].h || 0) : 0 };
 
      cv.setPointerCapture(e.pointerId);
   } else if (s && s.k === 'ar') {
@@ -4604,19 +5078,27 @@ cv.addEventListener('pointermove', e => {
   if (!drag) return;
   const r = raw(e), p = clampP(r);
   if (drag.box) { drag.x1 = p.x; drag.y1 = p.y; render(); return; }
+  if (drag.gadd) {   // dito mosso oltre 10 pixel prima del tocco lungo: trascina solo quell elemento, come senza gruppo
+    if (Math.hypot(e.clientX - drag.tx, e.clientY - drag.ty) <= 10) return;
+    clearTimeout(drag.holdT); const el = st.els.find(q => q.id === drag.gadd), q = rs(el, cur);
+    msel = []; sel = { k: 'el', id: el.id }; updateCtxMenus();
+    drag = { el, fresh: false, moved: false, dx: q.x - drag.px, dy: q.y - drag.py, snapA: tAt(el, cur) === 'dif' ? (el.p[cur].h || 0) : 0 };
+  }
   if (drag.group) {
+    if (drag.holdT) { if (Math.hypot(e.clientX - drag.tx, e.clientY - drag.ty) <= 10) return; clearTimeout(drag.holdT); drag.holdT = 0; }
     const dx = p.x - drag.sx, dy = p.y - drag.sy;
     if (!drag.moved) {
       if (Math.hypot(dx, dy) < 0.15) return;
       snap(); drag.moved = true;
-      msel.forEach(id => { const el = st.els.find(q => q.id === id); if (el && (el.t === 'palla' || el.t === 'dif') && el.p[cur].h && !msel.includes(el.p[cur].h)) { const r0 = rs(el, cur); setPose(el, cur, { h: 0, hs: el.t === 'palla' ? 1 : 0, x: r0.x, y: r0.y, a: r0.a }); } });
+      msel.forEach(id => { const el = st.els.find(q => q.id === id); if (el && (el.t === 'palla' || tAt(el, cur) === 'dif') && el.p[cur].h && !msel.includes(el.p[cur].h)) { const r0 = rs(el, cur); setPose(el, cur, { h: 0, hs: el.t === 'palla' ? 1 : 0, x: r0.x, y: r0.y, a: r0.a }); } });
     }
     msel.forEach(id => {
-      const el = st.els.find(q => q.id === id); if (!el || ((el.t === 'palla' || el.t === 'dif') && el.p[cur].h)) return;
+      const el = st.els.find(q => q.id === id); if (!el || ((el.t === 'palla' || tAt(el, cur) === 'dif') && el.p[cur].h)) return;
       const o = drag.orig.get(id), nx = Math.min(W, Math.max(0, o.x + dx)), ny = Math.min(Hm(), Math.max(0, o.y + dy));
-      let na = rs(el, cur).a; if (hoopOn) na = hoopA(el.t, nx, ny, na);
+      let na = rs(el, cur).a; if (hoopOn) na = hoopA(tAt(el, cur), nx, ny, na);
       setPose(el, cur, { x: nx, y: ny, a: na });
     });
+    if (drag.ar) grpMoveArrows(drag.ar);
     render(); return;
   }
 
@@ -4642,7 +5124,7 @@ cv.addEventListener('pointermove', e => {
             setPose(drag.el, f0, { h: 0, hs: 1, x: r0.x, y: r0.y, a: r0.a }); 
         } 
     }
-    const dEl = drag.el && drag.el.t === 'dif' ? drag.el : (drag.tel && drag.tel.t === 'dif' ? drag.tel : null);
+    const dEl = drag.el && tAt(drag.el, cur) === 'dif' ? drag.el : (drag.tel && tAt(drag.tel, cur) === 'dif' ? drag.tel : null);
     if (dEl) { const f0 = (drag.el && drag.fresh) ? 0 : cur; if (dEl.p[f0].h) { const r0 = rs(dEl, f0); setPose(dEl, f0, { h: 0, hs: 0, x: r0.x, y: r0.y, a: r0.a }); } }
   }
   if (drag.h) {
@@ -4662,12 +5144,12 @@ cv.addEventListener('pointermove', e => {
     const turn = hoopOn || drag.fresh;   // interruttore Guarda il canestro; un giocatore appena messo nasce sempre orientato
     if (drag.a0 === undefined) drag.a0 = na;   // rotazione di partenza: un difensore che passa accanto a un attaccante poi la riprende
 
-    if (turn && drag.el && drag.el.t === 'att') {
+    if (turn && drag.el && tAt(drag.el, cur) === 'att') {
         let bx = 7.5, byy = (full && ny > 14) ? 26.425 : 1.575;
         na = Math.atan2(byy - ny, bx - nx);
     }
 
-    if (magnetOn && drag.el && drag.el.t === 'att') {
+    if (magnetOn && drag.el && tAt(drag.el, cur) === 'att') {
         let best = null, bd = 1.5;
         ZONES.forEach(z => {
             let zy = (full && ny > 14) ? 28 - z.y : z.y;
@@ -4684,10 +5166,10 @@ cv.addEventListener('pointermove', e => {
         if (drag.snapZ === undefined) drag.snapZ = mz; else if (mz !== drag.snapZ) { drag.snapZ = mz; if (mz) fbSnap(nx, ny); }
     }
 
-    if (drag.el && drag.el.t === 'dif') {
+    if (drag.el && tAt(drag.el, cur) === 'dif') {
       na = turn ? backA(nx, ny) : drag.a0;
-      const A = attNear(nx, ny, drag.fresh ? 0 : cur, 1.6);
-      if (A) { const q = difSlot(A, drag.fresh ? 0 : cur, { x: nx, y: ny }, drag.el.id); nx = q.x; ny = q.y; na = q.a; }
+      const A = attNear(nx, ny, drag.fresh ? swF0() : cur, 1.6);
+      if (A) { const q = difSlot(A, drag.fresh ? swF0() : cur, { x: nx, y: ny }, drag.el.id); nx = q.x; ny = q.y; na = q.a; }
       if ((A ? A.id : 0) !== drag.snapA) { drag.snapA = A ? A.id : 0; if (A) fbSnap(nx, ny); }   // conferma solo al cambio di attaccante
     }
     if (drag.mark) { const ms = markSnap(nx, ny, drag.mark.k); const k0 = drag.snapK; drag.snapK = ms ? ms.ar.id : 0; if (ms) { placeEnd(drag.mark, ms.ar); if (ms.ar.id !== k0) fbSnap(drag.mark.x, drag.mark.y); } else { const ts = drag.mark.k === 'turn' ? turnSnap(nx, ny) : null, q = ts || { x: nx, y: ny }; drag.mark.x = drag.mark.x2 = q.x; drag.mark.y = drag.mark.y2 = q.y; if (ts) { drag.mark.pv = ts.pv; drag.mark.a = ts.a; } else delete drag.mark.pv; delete drag.mark.at; } } 
@@ -4705,12 +5187,13 @@ cv.addEventListener('pointermove', e => {
     const x0 = Math.min(drag.x0, drag.x1), x1 = Math.max(drag.x0, drag.x1), y0 = Math.min(drag.y0, drag.y1), y1 = Math.max(drag.y0, drag.y1);
     const ids = (x1 - x0 < 0.3 && y1 - y0 < 0.3) ? [] : st.els.filter(el => { const r0 = rs(el, cur); return r0.x >= x0 && r0.x <= x1 && r0.y >= y0 && r0.y <= y1; }).map(e => e.id);
     if (ids.length === 1) { sel = { k: 'el', id: ids[0] }; msel = []; }
-    else if (ids.length > 1) { msel = ids; sel = null; say(ids.length + ' elementi selezionati: trascinali per spostarli, il cestino li elimina.'); }
+    else if (ids.length > 1) { msel = ids; mselF = cur; sel = null; grpSay(drag.touch); }
     else msel = [];
     lastTap = drag.touch && !ids.length && x1 - x0 < 0.3 && y1 - y0 < 0.3 && Date.now() - drag.t0 < 300 ? { t: Date.now(), x: drag.tx, y: drag.ty } : null;   // primo tocco breve su un punto vuoto: puo diventare doppio tocco
     updateCtxMenus(); drag = null; render(); return;
   }
-  if (drag && drag.group) { drag = null; render(); return; }
+  if (drag && drag.gadd) { clearTimeout(drag.holdT); msel = []; sel = { k: 'el', id: drag.gadd }; updateCtxMenus(); drag = null; render(); return; }   // tocco breve: selezione singola come senza gruppo
+  if (drag && drag.group) { clearTimeout(drag.holdT); drag = null; render(); return; }
   if (drag && drag.arrow) clearTimeout(drag.holdT);
   if (drag && drag.arrow && drag.pend && drag.k === 'shot' && drag.pend.k === 'el') {
     const o = snapArrow('shot', drag.rx, drag.ry, drag.rx, drag.ry, false);
@@ -4729,8 +5212,8 @@ cv.addEventListener('pointermove', e => {
       if (a.k === 'dribble' && !a.sh && nearHoop(a)) { snap(); a.sh = true; say('Palleggio e tiro: la freccia arriva al canestro. Annulla per togliere il tiro.'); } }
     else say('Trascina per disegnare la freccia.');
     render();
-  } else if (drag && drag.el && (drag.el.t === 'palla' || drag.el.t === 'dif') && (drag.moved || (drag.fresh && !(drag.el.t === 'dif' && drag.el.p[0].h)))) {
-    const f0 = drag.fresh ? 0 : cur, h0 = drag.el.p[f0].h; magnet(drag.el, f0);
+  } else if (drag && drag.el && (drag.el.t === 'palla' || tAt(drag.el, cur) === 'dif') && (drag.moved || (drag.fresh && !(tAt(drag.el, cur) === 'dif' && drag.el.p[0].h)))) {
+    const f0 = drag.fresh ? 0 : cur, h0 = drag.el.p[f0].h; magnet(drag.el, drag.fresh ? swF0() : cur, f0);
     if (drag.el.t === 'palla' && drag.el.p[f0].h && drag.el.p[f0].h !== h0) { const q = rs(drag.el, f0); fbSnap(q.x, q.y); }   // palla entrata in mano a un giocatore
     render();
   } else if (drag && drag.h === 'end' && drag.moved && drag.tar && drag.tar.k === 'dribble' && !drag.tar.shm && !jNext(drag.tar)) {
@@ -4738,6 +5221,7 @@ cv.addEventListener('pointermove', e => {
     const ar = drag.tar, on = nearHoop(ar);
     if (on !== !!ar.sh) { snap(); if (on) { ar.sh = true; say('Palleggio e tiro: la freccia arriva al canestro. Annulla per togliere il tiro.'); } else { delete ar.sh; say('Palleggio: la freccia non arriva al canestro, tiro tolto.'); } render(); }
   }
+  if (drag && drag.fresh && drag.el) swFixH(drag.el);   // elemento appena messo con un cambio presente: aggancio solo dove vale
   if (drag && drag.zl && msgEl.textContent === drag.zl) say('');   // al rilascio sparisce il nome della zona
   drag = null; updRadial();
 }));
@@ -4760,7 +5244,7 @@ host.querySelectorAll('[data-ctx]').forEach(b => {
        ny = (full && q.y > 14) ? 28 - z.y : z.y;
     }
     
-    let na = hoopOn ? hoopA(el.t, nx, ny, q.a) : q.a;
+    let na = hoopOn ? hoopA(tAt(el, cur), nx, ny, q.a) : q.a;
 
     setPose(el, cur, { x: nx, y: ny, a: na });
     $('pmenu').hidden = true;
@@ -4777,7 +5261,7 @@ function toggleHoop() {
   hoopOn = !hoopOn; hoopBtn.setAttribute('aria-checked', String(hoopOn));
   try { localStorage.setItem('bk_hoop', hoopOn ? '1' : '0'); } catch (e) { }
   if (hoopOn && !play) {
-    const q = el => hoopA(el.t, el.p[cur].x, el.p[cur].y, 0), todo = st.els.filter(el => (el.t === 'att' || (el.t === 'dif' && !el.p[cur].h)) && Math.abs(dA(q(el), el.p[cur].a || 0)) > 1e-3);
+    const q = el => hoopA(tAt(el, cur), el.p[cur].x, el.p[cur].y, 0), todo = st.els.filter(el => (tAt(el, cur) === 'att' || (tAt(el, cur) === 'dif' && !el.p[cur].h)) && Math.abs(dA(q(el), el.p[cur].a || 0)) > 1e-3);
     if (todo.length) { snap(); todo.forEach(el => setPose(el, cur, { a: q(el) })); render(); }
   }
   say(hoopOn ? 'Guarda il canestro acceso: gli attaccanti si girano verso il canestro, i difensori liberi gli danno le spalle.' : 'Guarda il canestro spento: i giocatori tengono la loro rotazione.');
@@ -4794,7 +5278,7 @@ const TUT = {
   staff: 'Staff: tocca il campo per aggiungere un allenatore [C], un assistente allenatore [AC] o un appoggio [A]. Con il menu accanto al pulsante scegli quale.',
   cono: 'Cono: tocca il campo per posizionarlo. Dal menu accanto al pulsante scegli cono, birillo o cinesino. Compare in tutti i frame.',
   palla: 'Palla: tocca il campo per posizionarla. Avvicinala a destra o sinistra di un attaccante per agganciarla alla mano corrispondente.',
-  '': 'Sposta: tocca un elemento per selezionarlo e trascinalo. Trascina su un punto vuoto per selezionare pi\u00f9 elementi con un rettangolo, poi spostali insieme o eliminali. Con un giocatore selezionato compare un menu a cerchio (colore, attacco/difesa, numero, ruolo) e il pulsante delle posizioni rapide.',
+  '': 'Sposta: tocca un elemento per selezionarlo e trascinalo. Trascina su un punto vuoto per selezionare pi\u00f9 elementi con un rettangolo, poi spostali insieme o eliminali: Maiusc+clic (sul telefono tocco lungo) su un elemento lo aggiunge o lo toglie, le frecce che partono dai giocatori presi li seguono. Con un giocatore selezionato compare un menu a cerchio (colore, attacco/difesa, numero, ruolo) e il pulsante delle posizioni rapide.',
   dribble: 'Palleggio: trascina dal punto di partenza a quello di arrivo, poi curva con il pallino arancione. Non si aggancia ai difensori. Se la punta arriva vicino al canestro diventa Palleggio e tiro: Annulla toglie solo il tiro.' + AT,
   dshot: 'Palleggio e tiro: si disegna come il palleggio; vicino alla punta compaiono due lineette, il tiro. Il tiro resta anche se sposti la punta lontano dal canestro.' + AT,
   pass: 'Passaggio: trascina da chi passa a chi riceve. La freccia parte dall\u2019elemento da cui inizi e si ferma sul bordo di quello di arrivo. Non si aggancia ai difensori.' + AT,
@@ -4842,13 +5326,13 @@ host.querySelectorAll('[data-tool]').forEach(b => {
     host.querySelectorAll('[data-tool]').forEach(x => {
         if (x.id !== 'del' && x.id !== 'mode') x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
     });
-    updArrowBtn(); closeMenu(); showTut(); say(''); render();
+    updArrowBtn(); closeMenu(); showTut(); say(tool === '' && grpTip() ? 'Trascina su un punto vuoto per prendere pi\u00f9 elementi insieme' : ''); render();
   });
 });
 
 host.querySelectorAll('[data-macro]').forEach(b => {
   b.addEventListener('click', () => {
-    let atts = st.els.filter(e => e.t === 'att');
+    let atts = st.els.filter(e => tAt(e, cur) === 'att');
     let ball = st.els.find(e => e.t === 'palla');
     let missing = false;
 
@@ -4869,7 +5353,7 @@ host.querySelectorAll('[data-macro]').forEach(b => {
     if (!ball) {
       const firstAttId = atts[0].id;
       const el = { id: nid++, t: 'palla', n: 1, p: Array.from({ length: st.nF }, (_, f) => ({ x: 7.5, y: 12, a: 0, o: f === 0, h: firstAttId, hs: 1 })) };
-      st.els.push(el);
+      st.els.push(el); swFixH(el);   // cambio di ruolo: la palla solo dove il primo attaccante e attaccante
       ball = el;
       missing = true;
     }
@@ -5263,10 +5747,10 @@ host.querySelectorAll('[data-court]').forEach(b => b.addEventListener('click', (
 function mirrorAll() {
   if (busy()) return; if (play) stopPlay(); snap();
   const na = a => { a = PI - a; return Math.atan2(Math.sin(a), Math.cos(a)); };
-  st.els.forEach(el => el.p.forEach(k => {
+  st.els.forEach(el => el.p.forEach((k, f) => {
     k.x = W - k.x; if (k.a != null) k.a = na(k.a);
     if (k.pv) k.pv = { x: W - k.pv.x, y: k.pv.y }; if (k.sp != null) k.sp = -k.sp;   // giro: perno ribaltato, verso della rotazione invertito
-    if (el.t === 'palla') k.hs = -(k.hs || 1); else if (el.t === 'dif' && DSLOT[Math.abs(k.hs || 0)]) k.hs = -k.hs;
+    if (el.t === 'palla') k.hs = -(k.hs || 1); else if (tAt(el, f) === 'dif' && DSLOT[Math.abs(k.hs || 0)]) k.hs = -k.hs;
   }));
   st.arrows.forEach(a => { a.x = W - a.x; a.x2 = W - a.x2; if (a.bx != null) a.bx = W - a.bx; if (a.a != null) a.a = na(a.a); if (a.pv) a.pv = { x: W - a.pv.x, y: a.pv.y }; if (isMark(a)) a.m = a.m ? 0 : 1; });
   sel = null; updateCtxMenus(); render(); say('Diagramma ribaltato da sinistra a destra.');
@@ -5275,15 +5759,53 @@ $('mirrorbtn').onclick = mirrorAll;
 
 const radial = $('radial'); let rmode = 'main', rsel = 0;
 const RSW = ['#1d4f8c', '#c0392b', '#2e7d32', '#e8892b', '#6d4c9f', '#13202c'], RROLES = ['PG', 'SG', 'SF', 'PF', 'C', '#'], RNAME = { PG: 'Point Guard', SG: 'Shooting Guard', SF: 'Small Forward (ala piccola)', PF: 'Power Forward (ala grande)', C: 'Center (centro)' };
-function swapAD(el) {
-  const to = el.t === 'att' ? 'dif' : 'att', n = nextN(to);
+function swapAD(el) {   // in tutto l esercizio: toglie anche i cambi da un fotogramma in poi
+  const to = tAt(el, cur) === 'att' ? 'dif' : 'att', n = nextN(to, 0, el);
   if (!n) { say('Massimo ' + MAXP + ' giocatori per squadra.'); return; }
   snap();
   const fr = el.p.map((k, f) => rs(el, f));
   releaseHolder(el.id);
   el.t = to; el.n = n; delete el.col;
-  el.p.forEach((k, f) => { k.x = fr[f].x; k.y = fr[f].y; k.h = 0; k.hs = 0; k.a = to === 'att' ? Math.atan2(BASK(k.y).y - k.y, 7.5 - k.x) : backA(k.x, k.y); delete k.tj; });
+  el.p.forEach((k, f) => { k.x = fr[f].x; k.y = fr[f].y; k.h = 0; k.hs = 0; k.a = to === 'att' ? Math.atan2(BASK(k.y).y - k.y, 7.5 - k.x) : backA(k.x, k.y); delete k.tj; delete k.t; delete k.n; delete k.col; });
   sel = { k: 'el', id: el.id }; render(); say(to === 'att' ? 'Ora \u00e8 un attaccante.' : 'Ora \u00e8 un difensore.');
+}
+const swLab = (t, n) => (t === 'att' ? '' : 'D') + n;
+const swRole = t => t === 'att' ? 'attaccante' : 'difensore';
+function fTxt(a, b) {   // frame da a a b - 1 (da 0) in parole: nel fotogramma 2, nei fotogrammi 2 e 3, nei fotogrammi 2-5
+  return b - a < 2 ? 'nel fotogramma ' + (a + 1) : 'nei fotogrammi ' + (a + 1) + (b - a === 2 ? ' e ' : '\u2013') + b;
+}
+const capF = s => s.charAt(0).toUpperCase() + s.slice(1);
+// CAMBIO DA UN FOTOGRAMMA IN POI (f > 0): ruolo opposto da f fino alla fine, numero tenuto se libero nell altra squadra, chi marca e colore tolti. Un solo Annulla
+function swapFrom(el, f) {
+  const R = swGet(el), was = R[f], to = was.t === 'att' ? 'dif' : 'att';
+  const taken = m => st.els.some(e => e !== el && e.p.some((k, j) => j >= f && swQ(e, j).t === to && swQ(e, j).n === m));
+  const n = taken(was.n) ? nextN(to, f, el) : was.n;
+  if (!n) { say('Massimo ' + MAXP + ' giocatori per squadra.'); return; }
+  snap();
+  const fr = el.p.map((k, j) => rs(el, j));
+  releaseHolder(el.id, f);
+  for (let j = f; j < R.length; j++) R[j] = { t: to, n, col: undefined };
+  swPut(el, R);
+  el.p.forEach((k, j) => { if (j < f) return; k.x = fr[j].x; k.y = fr[j].y; k.h = 0; k.hs = 0; k.a = to === 'att' ? Math.atan2(BASK(k.y).y - k.y, 7.5 - k.x) : backA(k.x, k.y); if (j > f) delete k.tj; });
+  el.p[f].o = true;
+  sel = { k: 'el', id: el.id }; buildTl();   // bollino sul frame del cambio
+  if (!swAt(el, f)) { say(capF(fTxt(f, st.nF)) + ' torna ' + swRole(to) + ': ' + swLab(to, swQ(el, f).n) + '.'); return; }   // stesso ruolo di prima: fuso, numero di prima
+  const a = swK(el, f - 1);
+  say('Dal fotogramma ' + (f + 1) + ' il ' + swLab(was.t, was.n) + ' \u00e8 un ' + swRole(to) + ': ' + swLab(to, n) + '. ' + capF(fTxt(a, f)) + ' resta ' + swRole(R[f - 1].t) + '.');
+}
+// TOGLI IL CAMBIO del fotogramma k: da k al cambio successivo il giocatore torna come nel fotogramma prima
+function swapDel(el, k) {
+  const R = swGet(el), prev = R[k - 1]; let b = k + 1;
+  while (b < st.nF && !el.p[b].t) b++;
+  snap();
+  if (prev.t === 'dif') releaseHolder(el.id, k, b - 1);
+  for (let j = k; j < b; j++) R[j] = prev;
+  swPut(el, R);
+  for (let j = k; j < b; j++) { const q = el.p[j]; q.h = 0; q.hs = 0; q.a = prev.t === 'att' ? Math.atan2(BASK(q.y).y - q.y, 7.5 - q.x) : backA(q.x, q.y); }
+  let b2 = k + 1; while (b2 < st.nF && !el.p[b2].t) b2++;   // swPut fonde anche il tratto dopo, se ha lo stesso ruolo
+  const dup = st.els.some(e => e !== el && e.p.some((q, j) => j >= k && j < b2 && swQ(e, j).t === prev.t && swQ(e, j).n === prev.n));
+  sel = { k: 'el', id: el.id }; buildTl();
+  say('Cambio del fotogramma ' + (k + 1) + ' tolto: ' + fTxt(k, b2) + ' torna ' + swRole(prev.t) + ': ' + swLab(prev.t, prev.n) + '.' + (dup ? ' Attenzione: anche un altro giocatore ha questo numero.' : ''));
 }
 function autoCheck() {
   const arrs = st.arrows.filter(a => a.f === cur && !isMark(a) && !jPrev(a)), turns = st.arrows.filter(a => a.f === cur && a.k === 'turn');   // frecce unite: conta solo la prima freccia della catena
@@ -5308,11 +5830,22 @@ function updAuto() {
   b.title = c.ok ? 'Auto-Anima' : c.why;
 }
 function setNum(el, k) {
-  if (el.n === k) return; snap();
+  if (hasSw(el)) { setNumF(el, k); return; }   // giocatore con un cambio di ruolo: il numero vale per tratti di fotogrammi
+  if (el.n === k) return;
+  const sf = st.els.find(e => e !== el && hasSw(e) && swGet(e).some(r => r.t === el.t && r.n === k));   // numero usato da un giocatore con un cambio: niente scambio
+  if (sf) { say('Il numero ' + k + ' \u00e8 gi\u00e0 di un giocatore con un cambio di ruolo.'); return; }
+  snap();
   const old = el.n, o = st.els.find(e => e !== el && e.t === el.t && e.n === k);
   el.n = k;
-  if (o) { const used = new Set(st.els.filter(e => e.t === el.t).map(e => e.n)); let m = 1; while (used.has(m)) m++; o.n = m > MAXP ? old : m; say('Numero ' + k + ' assegnato; l\u2019altro elemento \u00e8 diventato ' + o.n + '.'); }
+  if (o) { const used = new Set(st.els.filter(e => e.t === el.t).map(e => e.n)); st.els.forEach(e => { if (hasSw(e)) swGet(e).forEach(r => { if (r.t === el.t) used.add(r.n); }); }); let m = 1; while (used.has(m)) m++; o.n = m > MAXP ? old : m; say('Numero ' + k + ' assegnato; l\u2019altro elemento \u00e8 diventato ' + o.n + '.'); }
   else say('Numero cambiato in ' + k + '.');
+}
+function setNumF(el, k) {   // numero del tratto del frame corrente (dal cambio di ruolo al successivo); se un altro lo usa gia nel tratto non si cambia
+  const a = swK(el, cur), q = a ? el.p[a] : el, t = q.t; if (q.n === k) return;
+  let b = a + 1; while (b < st.nF && !el.p[b].t) b++;
+  for (let f = a; f < b; f++) if (st.els.some(e => e !== el && swQ(e, f).t === t && swQ(e, f).n === k)) { say('Il numero ' + k + ' \u00e8 gi\u00e0 di un altro giocatore ' + fTxt(f, f + 1) + '.'); return; }
+  snap(); q.n = k; buildTl();   // il title del bollino nomina il numero
+  say('Numero cambiato in ' + k + (a || b < st.nF ? ' ' + fTxt(a, b) : '') + '.');
 }
 function updRadial() {
   const el = sel && sel.k === 'el' ? st.els.find(e => e.id === sel.id) : null;
@@ -5324,7 +5857,7 @@ function updRadial() {
   if (rmode === 'num') {
     radial.replaceChildren();
     const gd = document.createElement('div'); gd.className = 'numgrid';
-    for (let i = 1; i <= MAXP; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i); b.setAttribute('aria-label', 'Numero ' + i); if (i === el.n) b.setAttribute('aria-pressed', 'true'); b.onclick = ev => { ev.stopPropagation(); setNum(el, i); rmode = 'main'; render(); }; gd.append(b); }
+    for (let i = 1; i <= MAXP; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i); b.setAttribute('aria-label', 'Numero ' + i); if (i === swQ(el, cur).n) b.setAttribute('aria-pressed', 'true'); b.onclick = ev => { ev.stopPropagation(); setNum(el, i); rmode = 'main'; render(); }; gd.append(b); }
     const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'back'; bk.textContent = '\u2039 Indietro'; bk.onclick = ev => { ev.stopPropagation(); rmode = 'main'; render(); }; gd.append(bk);
     radial.append(gd); radial.hidden = false;
     const gw = gd.offsetWidth, gh = gd.offsetHeight, wr2 = $('cvwrap').getBoundingClientRect();
@@ -5332,16 +5865,38 @@ function updRadial() {
     gd.style.top = Math.max(4, Math.min(wr2.height - gh - 4, oy > wr2.height / 2 ? oy - 34 - gh : oy + 34)) + 'px';
     return;
   }
-  const items = [];
+  if (rmode === 'swap' && !cur) rmode = 'main';   // nel primo frame niente pannellino
+  if (rmode === 'swap') {   // pannellino del pulsante cambio attacco/difesa (frame dopo il primo): da questo frame in poi, in tutto l esercizio, togli il cambio
+    radial.replaceChildren();
+    const to = tAt(el, cur) === 'att' ? 'dif' : 'att', pn = document.createElement('div'); pn.className = 'swp';
+    const hd = document.createElement('b'); hd.className = 'h'; hd.textContent = to === 'dif' ? 'Passa a difesa' : 'Passa ad attacco'; pn.append(hd);
+    const opt = (ic, txt, sm, cls, fn) => {
+      const b = document.createElement('button'); b.type = 'button'; if (cls) b.className = cls;
+      const i = document.createElement('span'); i.className = 'ic'; i.setAttribute('aria-hidden', 'true'); i.textContent = ic;
+      const s = document.createElement('span'); s.textContent = txt; if (sm) { const m = document.createElement('small'); m.textContent = sm; s.append(m); }
+      b.append(i, s); b.onclick = ev => { ev.stopPropagation(); rmode = 'main'; fn(); render(); }; pn.append(b);
+    };
+    opt('\u21c4\u2192', 'Da questo fotogramma in poi', 'cambia ' + fTxt(cur, st.nF), 'main', () => swapFrom(el, cur));
+    opt('\u21c4', 'In tutto l\u2019esercizio', 'cambia in tutti i fotogrammi', '', () => swapAD(el));
+    let kk = swK(el, cur); if (!kk) for (let j = cur + 1; j < st.nF && !kk; j++) if (el.p[j].t) kk = j;
+    if (kk) opt('\u21ba', 'Togli il cambio del fotogramma ' + (kk + 1), 'torna come prima', '', () => swapDel(el, kk));
+    const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'back'; bk.textContent = '\u2039 Indietro'; bk.onclick = ev => { ev.stopPropagation(); rmode = 'main'; render(); }; pn.append(bk);
+    radial.append(pn); radial.hidden = false;
+    const gw = pn.offsetWidth, gh = pn.offsetHeight, wr2 = $('cvwrap').getBoundingClientRect();
+    pn.style.left = Math.min(wr2.width - gw - 4, Math.max(4, ox - gw / 2)) + 'px';
+    pn.style.top = Math.max(4, Math.min(wr2.height - gh - 4, oy > wr2.height / 2 ? oy - 34 - gh : oy + 34)) + 'px';
+    return;
+  }
+  const items = [], rq = swQ(el, cur);
   if (rmode === 'main') {
-    items.push({ t: '\u25cf', tip: 'Colore', st: 'background:' + (el.col || (el.t === 'att' ? '#1d4f8c' : '#c0392b')) + ';color:#fff;border-color:#fff', fn: () => { rmode = 'col'; } });
-    items.push({ t: '\u21c4', tip: el.t === 'att' ? 'Passa a difesa' : 'Passa ad attacco', fn: () => swapAD(el) });
-    items.push({ t: String(el.n), tip: 'Cambia numero', fn: () => { rmode = 'num'; } });
+    items.push({ t: '\u25cf', tip: 'Colore', st: 'background:' + (rq.col || (rq.t === 'att' ? '#1d4f8c' : '#c0392b')) + ';color:#fff;border-color:#fff', fn: () => { rmode = 'col'; } });
+    items.push({ t: '\u21c4', tip: rq.t === 'att' ? 'Passa a difesa' : 'Passa ad attacco', fn: () => { if (cur > 0 && st.nF > 1) rmode = 'swap'; else swapAD(el); } });   // dal secondo frame si sceglie: da qui in poi o in tutto l esercizio
+    items.push({ t: String(rq.n), tip: 'Cambia numero', fn: () => { rmode = 'num'; } });
     items.push({ t: el.role || 'R', tip: 'Ruolo al posto del numero', fn: () => { rmode = 'role'; } });
     items.push({ svg: HOOPSVG(hoopOn), cls: 'hoop', pr: hoopOn, tip: 'Guarda il canestro: ' + (hoopOn ? 'acceso' : 'spento'), fn: toggleHoop });   // quinto: dopo i 4 di sempre
   } else if (rmode === 'col') {
-    RSW.forEach(cc => items.push({ sw: 1, t: '', tip: 'Colore', st: 'background:' + cc, fn: () => { snap(); el.col = cc; rmode = 'main'; } }));
-    items.push({ sw: 1, t: '\u21ba', tip: 'Colore di squadra', st: 'background:#fff;color:#13202c', fn: () => { snap(); delete el.col; rmode = 'main'; } });
+    RSW.forEach(cc => items.push({ sw: 1, t: '', tip: 'Colore', st: 'background:' + cc, fn: () => { snap(); rq.col = cc; rmode = 'main'; } }));
+    items.push({ sw: 1, t: '\u21ba', tip: 'Colore di squadra', st: 'background:#fff;color:#13202c', fn: () => { snap(); delete rq.col; rmode = 'main'; } });
     items.push({ t: '\u2039', tip: 'Indietro', fn: () => { rmode = 'main'; } });
   } else {
     RROLES.forEach(rr => items.push({ t: rr, tip: rr === '#' ? 'Torna al numero' : RNAME[rr], fn: () => { snap(); if (rr === '#') delete el.role; else el.role = rr; rmode = 'main'; } }));
@@ -5417,7 +5972,7 @@ const TOUR = [
   { sel: '#pharr', t: 'Frecce, simboli, arresti', x: 'Tocca per aprire la scelta: in alto le linguette Frecce, Simboli e Arresti. Il pulsante mostra la freccia o il simbolo scelto per ultimo.' },
   { sel: '#symbtn', t: 'Simboli', x: 'Un solo pulsante con pi\u00f9 scelte: rimbalzo [R], consegnato (tre segmenti affiancati) e giro frontale/dorsale (freccia curva). Funzionano come gli arresti: restano nel frame in cui li metti e si ruotano col pallino arancione.' },
   { sel: '#stopsbtn', t: 'Arresti', x: 'Scegli Arresto a 1 o 2 tempi. Cliccando vicino alla punta di una freccia l\u2019arresto si aggancia da solo. Il pallino ruota l\u2019arresto; il pallino con le frecce cambia piede perno.' },
-  { sel: '[data-tool=""]', t: 'Sposta', x: 'Seleziona e sposta gli elementi senza aggiungerne di nuovi. Trascina su un punto vuoto per selezionarne pi\u00f9 di uno con un rettangolo. Con un giocatore selezionato compare un menu a cerchio: colore, passa da attacco a difesa, ruolo al posto del numero.' },
+  { sel: '[data-tool=""]', t: 'Sposta', x: 'Seleziona e sposta gli elementi senza aggiungerne di nuovi. Trascina su un punto vuoto per selezionarne pi\u00f9 di uno con un rettangolo e spostarli insieme; Maiusc+clic (sul telefono tocco lungo) aggiunge o toglie un elemento. Con un giocatore selezionato compare un menu a cerchio: colore, passa da attacco a difesa, ruolo al posto del numero.' },
   { sel: '#magnetbtn', t: 'Magnete', x: 'Serve solo a posizionare: con il magnete acceso gli attaccanti si fissano alle zone colorate del campo. Le frecce, la difesa e gli arresti si agganciano sempre da soli (le frecce non a coni e attrezzatura).' },
   { sel: '#del', t: 'Cestino', x: 'Elimina l\u2019elemento selezionato: un giocatore o la palla da tutti i frame, una freccia o un arresto solo dal loro frame. Vale anche il tasto Canc.' },
   { sel: '#mode', t: 'Tutto campo / met\u00e0 campo', x: 'Cambia il campo per tutto il diagramma. L\u2019icona mostra il campo a cui passerai.' },
@@ -5601,14 +6156,14 @@ async function makeGif(opt) {
   const animArrows = opt.animArrows, showDesc = opt.showDesc;
   const stepTime = ((animArrows || showDesc) ? 4000 : STEP) / speed;
   
-  const W2 = 480, H2 = Math.round(cv.height * W2 / cv.width), FPS = 12.5, total = st.nF - 1, n = Math.round(total * FPS * stepTime / 1000);
+  const W2 = 480, H2 = Math.round(cv.height * W2 / cv.width), FPS = 12.5, total = st.nF - 1, n = Math.round((total + swTail(stepTime)) * FPS * stepTime / 1000);   // swTail: lampo del cambio di ruolo nell ultimo frame
   const FB = document.createElement('canvas'), SC = document.createElement('canvas'); SC.width = W2; SC.height = H2;
   const sg = SC.getContext('2d'), main = g, keep = cur, frames = [];
   sel = null; updateCtxMenus(); play = { raf: 0, rec: true };
   try {
     for (let i = 0; i <= n; i++) {
       const pos = Math.min(total, i / FPS * 1000 / stepTime);
-      FB.width = cv.width; FB.height = cv.height; g = FB.getContext('2d'); renderPlay(pos, { animArrows, showDesc }); g = main;
+      FB.width = cv.width; FB.height = cv.height; g = FB.getContext('2d'); renderPlay(pos, { animArrows, showDesc, rp: i / FPS * 1000 / stepTime }); g = main;
       sg.fillStyle = '#fff'; sg.fillRect(0, 0, W2, H2); sg.drawImage(FB, 0, 0, W2, H2);
       const d = sg.getImageData(0, 0, W2, H2).data, idx = new Uint8Array(W2 * H2);
       for (let p = 0, q = 0; q < idx.length; p += 4, q++) idx[q] = Math.round(d[p] / 51) * 36 + Math.round(d[p + 1] / 51) * 6 + Math.round(d[p + 2] / 51);
@@ -5660,7 +6215,7 @@ const doVid = (opt) => {
     if (t0 === null) t0 = now;
     const e = now - t0;
     if (e >= HOLD * 2 + total) { rec.stop(); play = null; updPlay(); cur = st.nF - 1; buildTl(); render(); return; }
-    renderPlay(Math.min(st.nF - 1, Math.max(0, (e - HOLD) / stepTime)), { animArrows, showDesc }); play.raf = requestAnimationFrame(tick);
+    renderPlay(Math.min(st.nF - 1, Math.max(0, (e - HOLD) / stepTime)), { animArrows, showDesc, rp: (e - HOLD) / stepTime }); play.raf = requestAnimationFrame(tick);
   };
   play.raf = requestAnimationFrame(tick);
 };
@@ -7507,7 +8062,9 @@ async function trainView(d, o) {
   });
   const fine = (+p.fine.min || p.fine.testo) ? h('section', { class: 'trow2 tprint tfine' }, h('div', { class: 'tcol' }, h('b', {}, tLabel(t, s0)), h('small', {}, (+p.fine.min || 0) + '′')),
     h('div', { class: 'tbody' }, h('h3', {}, 'Fine allenamento'), p.fine.testo ? h('p', { class: 'tsvo' }, p.fine.testo) : '')) : '';
-  const reprint = () => askSession(s => trainView(d, Object.assign({}, o, { sess: s, print: true, notice: '' })));
+  // sessPre (dal diario): la finestra della stampa parte dai dati di questa apertura; SESSION torna subito com era (cambia solo confermando la stampa, come sempre)
+  const ask = (go, lab) => { if (!(o.sessPre && sess)) { askSession(go, lab); return; } const s1 = SESSION; SESSION = sess; try { askSession(go, lab); } finally { SESSION = s1; } };
+  const reprint = () => ask(s => trainView(d, Object.assign({}, o, { sess: s, print: true, notice: '' })));
   const bzOld = d.ID && !o.back ? bzRead(d.ID) : null;   // modifiche non salvate di questo allenamento (bozza nel dispositivo)
   const td = trainData(d, sess), pages = sheetPages(td), warn = sheetWarn(td);
   const itTxt = it => [it.svo].concat(it.vars.map(n => n[0] + ' ' + n[1])).filter(Boolean).join('\n');   // svolgimento e variabili, come in stampa
@@ -7517,13 +8074,15 @@ async function trainView(d, o) {
     warn.length ? h('b', {}, ' ' + warn.join(' ')) : '',
     longs.length ? h('span', { class: 'hint' }, ' Svolgimento troppo lungo per la striscia, verrà tagliato: ' + longs.join(', ') + '. Accorcialo da Modifica (vale solo per questo allenamento).') : '');
   show(h('div', { class: 'noprint row2', style: 'justify-content:space-between;margin-bottom:12px' },
-      h('button', { class: 'back', style: 'margin:0', onclick: o.back || (() => archive('allenamenti')) }, o.backLabel || '← Archivio allenamenti'),
+      h('button', { class: 'back', style: 'margin:0', onclick: o.back || o.backTo || (() => archive('allenamenti')) }, o.backLabel || '← Archivio allenamenti'),   // backTo: altra pagina di ritorno senza nascondere i pulsanti (o.back li nasconde)
       h('div', { class: 'row', style: 'margin:0' },
         h('button', { type: 'button', class: 'gob', onclick: reprint }, ico('i-print'), 'Stampa'),   // come nella scheda: un solo pulsante con la scritta, gli altri a icona
-        h('button', { type: 'button', class: 'tb', 'aria-label': 'Scarica PDF', title: 'Scarica PDF', onclick: () => askSession(s => downloadTraining(d, s), 'Scarica PDF') }, ico('i-down')),
+        h('button', { type: 'button', class: 'tb', 'aria-label': 'Scarica PDF', title: 'Scarica PDF', onclick: () => ask(s => downloadTraining(d, s), 'Scarica PDF') }, ico('i-down')),
         d.ID && !o.back ? h('button', { type: 'button', class: 'tb', 'aria-label': 'Duplica', title: 'Duplica', onclick: e => askDuplicate(d, e.currentTarget) }, ico('i-copy')) : '',
         d.ID && !o.back ? h('button', { type: 'button', class: 'tb', 'aria-label': 'Modifica', title: 'Modifica', onclick: () => newTraining(d) }, ico('i-pen')) : '',
-        d.ID && !o.back ? h('button', { type: 'button', class: 'delbtn tb', 'aria-label': 'Elimina', title: 'Elimina', onclick: () => askDelete(d) }, ico('i-trash')) : '')),
+        d.ID && !o.back ? h('button', { type: 'button', class: 'delbtn tb', 'aria-label': 'Elimina', title: 'Elimina', onclick: () => askDelete(d) }, ico('i-trash')) : ''),
+      d.ID && !o.back ? fattoBox(d) : ''),   // I MIEI ALLENAMENTI: sedute fatte e Segna come fatto
+    d.ID && !o.back && o.print ? fattoAsk(d, sess) : '',   // dopo Stampa: domanda piccola, non entra nella stampa
     o.notice ? h('p', { class: 'msg noprint' }, o.notice) : '',
     bzOld ? h('div', { class: 'msg noprint row', role: 'status', style: 'justify-content:space-between;align-items:center;flex-wrap:wrap' }, h('span', {}, 'Hai modifiche non salvate di questo allenamento (bozza del ' + bzWhen(bzOld.t) + ').'),
       h('button', { type: 'button', class: 'go', onclick: () => { const b = bzRead(d.ID); if (b) newTraining(d, bzDraft(b)); else newTraining(d); } }, 'Riprendile')) : '', sheetNote, sheetView(td),
@@ -7532,6 +8091,217 @@ async function trainView(d, o) {
       String(d['Note dopo la seduta'] || '').trim() ? h('div', { class: 'tnote noprint' }, h('b', {}, 'Note dopo la seduta'), h('p', {}, String(d['Note dopo la seduta']).trim())) : '',   // solo a schermo: non va in stampa ne nel PDF
       att, rows.length ? rows : h('p', { class: 'msg' }, 'Nessun esercizio.'), fine));
   if (o.print) printWhenReady();
+}
+
+/* =====================================================================
+   I MIEI ALLENAMENTI: diario delle sedute fatte (tab Sedute del foglio: segnaSeduta, getSedute, eliminaSeduta) e statistiche.
+   Tutti i calcoli si fanno qui, con gli elenchi gia caricati (allenamenti ed esercizi) e le sedute. Luoghi, note e titoli sono sempre testo (h)
+   ===================================================================== */
+let SEDUTE = null;   // promessa dell elenco delle sedute (dalla piu recente); null = da scaricare
+function getSeduteList() {
+  if (!SEDUTE) { const p = server('getSedute'); SEDUTE = p; p.catch(() => { if (SEDUTE === p) SEDUTE = null; }); }   // dopo un errore si riprova alla volta successiva
+  return SEDUTE;
+}
+const sedOrd = l => l.slice().sort((a, b) => a.data < b.data ? 1 : a.data > b.data ? -1 : String(b.registrata).localeCompare(String(a.registrata)));   // come getSedute
+// dopo una scrittura riuscita si aggiorna l elenco in memoria senza riscaricarlo (se non era ancora arrivato, si scarica la volta dopo)
+async function sedCambia(fn) {
+  let l = null; try { l = SEDUTE ? await SEDUTE : null; } catch (e) { }
+  SEDUTE = Array.isArray(l) ? Promise.resolve(sedOrd(fn(l))) : null;
+}
+// VERSIONI: ogni modifica di un allenamento crea un ID nuovo (Sostituisce, Precedenti), come per gli esercizi in loadEx.
+// Restituisce la funzione: ID di una versione qualsiasi -> allenamento attuale, null se eliminato
+function trChain(list) {
+  const by = {}, repl = {}, near = {};
+  list.forEach(t => { by[String(t.ID)] = t; const s = String(t['Sostituisce'] || ''); if (s) { repl[s] = String(t.ID); near[s] = 0; } });
+  list.forEach(t => (Array.isArray(t.Precedenti) ? t.Precedenti : []).forEach((x, i) => { if (near[x] === undefined || i < near[x]) { repl[x] = String(t.ID); near[x] = i; } }));
+  return id => { let k = String(id), n = 0; while (!by[k] && repl[k] && n++ < 30) k = repl[k]; return by[k] || null; };
+}
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const ymd = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+const dParts = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; };
+const dIt = (v, corto) => { const p = dParts(v); if (!p) return String(v || ''); const n = MESI[p.m - 1] || ''; return p.d + ' ' + (corto ? n.slice(0, 3) : n) + (p.y !== new Date().getFullYear() ? ' ' + p.y : ''); };
+// PERIODO: mese = ultimi 30 giorni; stagione = dal 1 settembre al 31 agosto; sempre = tutte le sedute
+function sedPeriodo(k) {
+  const t = new Date();
+  if (k === 'mese') return { da: ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() - 30)), a: '9999', frase: 'nell\u2019ultimo mese' };
+  if (k === 'stagione') { const y = t.getMonth() >= 8 ? t.getFullYear() : t.getFullYear() - 1; return { da: y + '-09-01', a: (y + 1) + '-08-31', frase: 'in tutta la stagione' }; }
+  return { da: '', a: '9999', frase: 'in tutto' };
+}
+const stagioneLab = () => { const t = new Date(), y = t.getMonth() >= 8 ? t.getFullYear() : t.getFullYear() - 1; return 'Stagione ' + y + '/' + String(y + 1).slice(2); };
+// STATISTICHE delle sedute sed. Minuti per fondamentale: minuti di ogni esercizio del programma (versione attuale) divisi tra i suoi fondamentali,
+// riproporzionati se i minuti fatti sono diversi dal totale previsto. Esercizi usati: voci del programma e attivazione, una volta per seduta
+function sedStats(sed, of) {
+  const fond = {}, exs = new Map(), usoTr = new Map();
+  let min = 0;
+  sed.forEach(s => {
+    min += +s.minuti || 0;
+    const t = of(s.idAllenamento);
+    if (!t) return;   // allenamento eliminato: conta solo nelle sedute e nelle ore
+    const u = usoTr.get(String(t.ID)) || { n: 0, last: '' }; u.n++; if (s.data > u.last) u.last = s.data; usoTr.set(String(t.ID), u);
+    const p = parseProg(t['Programma']), tot = progMin(p), k = tot ? (+s.minuti || 0) / tot : 0, visti = new Set();
+    p.items.forEach(it => {
+      const e = exOf(it.id); if (!e) return;
+      visti.add(e); const fs = split(e['Fondamentale']);
+      fs.forEach(f => { fond[f] = (fond[f] || 0) + itMin(it) * k / fs.length; });
+    });
+    (p.inizio.mini ? [] : attEx(p)).forEach(it => { const e = exOf(it.id); if (e) visti.add(e); });
+    visti.forEach(e => { const x = exs.get(String(e.ID)) || { e, n: 0, last: '' }; x.n++; if (s.data > x.last) x.last = s.data; exs.set(String(e.ID), x); });
+  });
+  return { min, fond, exs, usoTr };
+}
+let MIAPER = 'stagione';
+async function mieiAllenamenti() {
+  setRoute('miei-allenamenti');
+  PICKRET = null; EDITRET = null;
+  const r0 = ROUTE, titolo = () => h('h2', {}, 'I miei allenamenti');
+  show(back(), titolo(), h('p', {}, 'Caricamento…'));
+  let tr, sed;
+  try { [tr, sed] = await Promise.all([getList('allenamenti'), getSeduteList(), loadEx().catch(() => null)]); }
+  catch (e) { if (ROUTE === r0) show(back(), titolo(), h('p', { class: 'msg err' }, 'Non riesco a caricare il diario: ' + e.message)); return; }
+  if (ROUTE !== r0) return;   // nel frattempo si e cambiata pagina
+  tr.forEach(d => { d.__kind = 'allenamenti'; });
+  const of = trChain(tr), box = h('div', { class: 'mia' });
+  let quante = 30;   // righe del diario mostrate (Mostra altre)
+  const draw = () => {
+    const P = sedPeriodo(MIAPER), S = sed.filter(s => s.data >= P.da && s.data <= P.a), st = sedStats(S, of);
+    const per = h('div', { class: 'mper pills', role: 'group', 'aria-label': 'Periodo' }, [['mese', 'Ultimo mese'], ['stagione', stagioneLab()], ['sempre', 'Sempre']].map(([k, lab]) =>
+      h('button', { type: 'button', class: 'pill' + (k === MIAPER ? ' on' : ''), 'aria-pressed': String(k === MIAPER), onclick: () => { MIAPER = k; quante = 30; draw(); } }, lab)));
+    const sc = (lab, n, tip) => { const el = h('div', { class: 'seg7', role: 'img', 'aria-label': String(n) }); seg7(el, n); return h('div', { class: 'sc', title: tip }, h('small', {}, lab), el); };
+    const mtab = h('div', { class: 'mtab', role: 'group', 'aria-label': 'Numeri del periodo' },
+      sc('SEDUTE', S.length, 'Sedute fatte'), sc('ORE', Math.round(st.min / 60), 'Ore in campo: ' + Math.floor(st.min / 60) + ' h ' + (st.min % 60) + '′'),
+      sc('CREATI', tr.length, 'Allenamenti creati (nell\u2019archivio oggi)'), sc('ESERCIZI', st.exs.size, 'Esercizi diversi usati'));
+    // minuti per fondamentale
+    const F = Object.keys(st.fond).filter(f => st.fond[f] > 0).map(f => [f, Math.round(st.fond[f])]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'it')), max = F.length ? F[0][1] || 1 : 1;
+    const mai = (OPT['Fondamentale'] || []).filter(f => !st.fond[f]);
+    const nota = [F.length > 1 ? 'Meno allenato: ' + F[F.length - 1][0] + ', ' + F[F.length - 1][1] + '′ ' + P.frase + '.' : '', F.length && mai.length ? 'Mai allenati nel periodo: ' + mai.join(', ') + '.' : ''].filter(Boolean).join(' ');
+    const fbox = h('section', { class: 'mbox' }, h('h3', {}, 'Minuti per fondamentale', h('small', {}, 'nelle sedute fatte')),
+      F.length ? F.map(([f, m]) => h('div', { class: 'fbar', style: '--c:' + (FCOL[f] || '#6b5d4f') }, h('span', { title: f }, f), h('i', { style: 'width:' + Math.round(m / max * 100) + '%' }), h('b', {}, m + '′')))
+        : h('p', { class: 'mvuoto' }, 'Nessun minuto in questo periodo.'),
+      nota ? h('p', { class: 'mnote' }, nota) : '');
+    // esercizi piu usati: numero di sedute, poi ultima volta, poi titolo
+    const T = [...st.exs.values()].sort((a, b) => b.n - a.n || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0) || title(a.e).localeCompare(title(b.e), 'it')).slice(0, 5);
+    const tbox = h('section', { class: 'mbox' }, h('h3', {}, 'Esercizi più usati', h('small', {}, 'quante sedute')),
+      T.length ? h('ol', { class: 'top' }, T.map((x, i) => h('li', { style: '--c:' + fcol(x.e) }, h('span', { class: 'n' }, String(i + 1)),
+        imgTokens(x.e['Immagine']).length ? h('img', { src: thumb(x.e['Immagine'], 88), alt: '', loading: 'lazy' }) : h('span', { class: 'noimg' }),
+        h('span', {}, h('b', {}, title(x.e)), h('small', {}, [split(x.e['Fondamentale']).join(', '), 'ultima volta ' + dIt(x.last, true)].filter(Boolean).join(' · '))),
+        h('span', { class: 'x', title: x.n + (x.n === 1 ? ' seduta' : ' sedute') }, '×' + x.n))))
+        : h('p', { class: 'mvuoto' }, 'Nessun esercizio in questo periodo.'));
+    // diario: una intestazione per mese
+    const dia = h('ul', { class: 'dia' });
+    let mese = '';
+    S.slice(0, quante).forEach(s => {
+      const p = dParts(s.data), t = of(s.idAllenamento), tit = t ? trainTitle(t) : 'Allenamento eliminato', mk = p ? p.y + '-' + p.m : '';
+      if (mk !== mese) { mese = mk; if (p) dia.append(h('li', { class: 'mon' }, MESI[p.m - 1].charAt(0).toUpperCase() + MESI[p.m - 1].slice(1) + ' ' + p.y)); }
+      const info = [s.luogo, s.ora, (+s.minuti || 0) + '′', t ? split(t['Età/Categoria'])[0] : '', s.esito].filter(Boolean).join(' · ');   // categoria: la prima dell allenamento, se c e
+      dia.append(h('li', {},
+        h('button', { type: 'button', class: 'dopen', title: t ? 'Apri l\u2019allenamento con i dati di questa seduta' : 'Allenamento eliminato', onclick: () => sedApri(s, t) },
+          h('span', { class: 'dday' }, h('b', {}, p ? String(p.d) : '?'), h('small', {}, p ? MESI[p.m - 1].slice(0, 3) : '')),
+          h('span', { class: 'dt' }, h('b', {}, tit), h('small', {}, info), s.note ? h('q', {}, s.note) : '')),
+        h('button', { type: 'button', class: 'dtogli', title: 'Togli dal diario', 'aria-label': 'Togli dal diario: ' + tit + ', ' + dIt(s.data), onclick: () => sedTogli(s, tit, () => { sed = sed.filter(x => x.id !== s.id); draw(); }) }, ico('i-trash'))));
+    });
+    const vuoto = !sed.length ? 'Nessuna seduta nel diario. Segna la prima seduta dalla pagina di un allenamento, con il pulsante \u00abSegna come fatto\u00bb.' : !S.length ? 'Nessuna seduta in questo periodo.' : '';
+    const dbox = h('section', { class: 'mbox' }, h('h3', {}, 'Diario delle sedute', h('small', {}, S.length + (S.length === 1 ? ' seduta' : ' sedute'))),
+      vuoto ? h('p', { class: 'mvuoto' }, vuoto) : dia,
+      S.length > quante ? h('button', { type: 'button', class: 'dbtn dmore', onclick: () => { quante += 30; draw(); } }, 'Mostra altre ' + Math.min(30, S.length - quante)) : '');
+    // creati da me: le schede allenamento con quante volte sono state usate nel periodo
+    const C = tr.slice().sort((x, y) => String(y['Data']).localeCompare(String(x['Data'])));
+    const cbox = h('section', { class: 'mbox' }, h('h3', {}, 'Creati da me', h('small', {}, tr.length + (tr.length === 1 ? ' allenamento' : ' allenamenti'))),
+      C.length ? h('div', { class: 'crea' }, C.map((d, i) => { const c = trCard(d, i), u = st.usoTr.get(String(d.ID)), b = c.querySelector('.tt b');
+        if (b) b.after(h('span', { class: 'use' }, u ? [h('b', {}, 'Usato ' + u.n + (u.n === 1 ? ' volta' : ' volte')), 'ultima ' + dIt(u.last, true)] : h('b', {}, 'Mai usato')));
+        return c; })) : h('p', { class: 'mvuoto' }, 'Nessun allenamento, per ora.'),
+      h('div', { class: 'row', style: 'margin:12px 0 0' }, h('button', { type: 'button', class: 'dbtn mlink', onclick: () => archive('allenamenti') }, 'Archivio allenamenti \u2192')));
+    box.replaceChildren(per, h('div', { class: 'colL' }, mtab, fbox, tbox), h('div', { class: 'colR' }, dbox, cbox));
+  };
+  draw();
+  show(back(), titolo(), box);
+}
+// Riga del diario: apre la versione attuale dell allenamento con data, ora e luogo della seduta (pronti per la stampa).
+// I dati della seduta valgono solo per questa apertura (sessPre): SESSION, usata dalla stampa negli altri allenamenti, non cambia. Il pulsante in alto torna al diario
+function sedApri(s, t) {
+  if (!t) { toast('Questo allenamento \u00e8 stato eliminato: la seduta resta nel diario.'); return; }
+  trainView(t, { sess: { day: s.data, time: s.ora, place: s.luogo }, sessPre: true, backTo: mieiAllenamenti, backLabel: '\u2190 I miei allenamenti' });
+}
+async function sedTogli(s, tit, after) {
+  if (!CONFIG_OK) await configReady();   // serve sapere se chiedere il codice di accesso
+  const msg = h('p', { 'aria-live': 'polite' });
+  const code = CONFIG.needsCode ? h('input', { type: 'password', placeholder: 'Codice di accesso', 'aria-label': 'Codice di accesso' }) : '';
+  const go = h('button', { class: 'danger', onclick: async () => {
+    if (code && !code.value) { msg.textContent = 'Inserisci il codice di accesso.'; msg.className = 'msg err'; return; }
+    go.disabled = true; msg.className = ''; msg.textContent = 'Un momento\u2026';
+    try { await server('eliminaSeduta', s.id, code ? code.value : ''); await sedCambia(l => l.filter(x => x.id !== s.id)); cfm.close(); toast('Seduta tolta dal diario.'); after(); }
+    catch (e) { go.disabled = false; msg.textContent = 'Non tolta: ' + e.message; msg.className = 'msg err'; }
+  } }, 'S\u00ec, togli');
+  cfm.replaceChildren(h('div', { class: 'dinner' }, h('h2', {}, 'Togliere questa seduta dal diario?'),
+    h('p', {}, '\u00ab' + tit + '\u00bb del ' + dIt(s.data) + (s.luogo ? ', ' + s.luogo : '') + '. Non conter\u00e0 pi\u00f9 nelle statistiche.'),
+    code, msg, h('div', { class: 'row' }, h('button', { onclick: () => cfm.close() }, 'Annulla'), go)));
+  cfm.showModal();
+}
+// Pagina dell allenamento: riquadro nero "N sedute fatte" con il pulsante Segna come fatto. ridisegna() lo aggiorna dopo un salvataggio
+function fattoBox(d) {
+  const k = h('b', { class: 'k' }), lab = document.createTextNode('sedute fatte con questo allenamento'), sub = h('small', {}, 'Caricamento\u2026');
+  const box = h('div', { class: 'tfatto noprint', role: 'group', 'aria-label': 'Sedute fatte' }, k, h('span', {}, lab, sub),
+    h('button', { type: 'button', class: 'gob', onclick: () => sedutaDlg(d, null, () => box.ridisegna()) }, ico('i-plus'), 'Segna come fatto'));
+  box.ridisegna = () => Promise.all([getSeduteList(), getList('allenamenti')]).then(([sed, tr]) => {
+    const of = trChain(tr), mie = sed.filter(s => { const t = of(s.idAllenamento); return t ? String(t.ID) === String(d.ID) : String(s.idAllenamento) === String(d.ID); });
+    k.textContent = String(mie.length);
+    lab.textContent = mie.length === 1 ? 'seduta fatta con questo allenamento' : 'sedute fatte con questo allenamento';
+    sub.textContent = mie.length ? 'Ultima: ' + dIt(mie[0].data) + (mie[0].luogo ? ', ' + mie[0].luogo : '') : 'Dopo l\u2019allenamento segnalo qui: finisce nel diario.';
+  }, () => { k.textContent = '\u2013'; sub.textContent = 'Diario non disponibile in questo momento.'; });
+  box.ridisegna();
+  return box;
+}
+// Dopo Stampa: domanda piccola, si puo ignorare (non entra nella stampa: noprint)
+function fattoAsk(d, sess) {
+  const box = h('div', { class: 'msg noprint tchiedi', role: 'status' }, h('span', {}, 'Vuoi segnarla nel diario? Cos\u00ec conta nelle statistiche.'),
+    h('button', { type: 'button', class: 'dbtn', onclick: () => sedutaDlg(d, sess, () => { box.remove(); const f = app.querySelector('.tfatto'); if (f && f.ridisegna) f.ridisegna(); }) }, 'Segna nel diario'),
+    h('button', { type: 'button', class: 'tcx', 'aria-label': 'Chiudi', title: 'Non ora', onclick: () => box.remove() }, '\u00d7'));
+  return box;
+}
+// FINESTRA "Seduta fatta". pre = { day, time, place } dalla stampa (facoltativo); done(seduta) dopo il salvataggio
+async function sedutaDlg(d, pre, done) {
+  if (!CONFIG_OK) await configReady();   // luoghi e codice di accesso
+  const p = parseProg(d['Programma']), tot = progMin(p) || +d['Durata'] || 0;
+  const day = h('input', { type: 'date', 'aria-label': 'Data' }); day.value = (pre && pre.day) || ymd(new Date());
+  const ora = pre && /^\d{2}:\d{2}$/.test(String(pre.time || '')) ? pre.time : '';
+  // LUOGO: gli stessi luoghi salvati della stampa (si cambiano dalla finestra della stampa), oppure un altro scritto qui
+  const list = (CONFIG.luoghi || []).slice(), p0 = String((pre ? pre.place : SESSION.place) || '').trim();
+  let sel = list.includes(p0) ? p0 : '';
+  const altro = h('input', { type: 'text', placeholder: 'Altro luogo\u2026', 'aria-label': 'Altro luogo', maxlength: '80' }); altro.value = sel ? '' : p0;
+  const lbox = h('div', { class: 'lchips' });
+  const drawL = () => lbox.replaceChildren(...list.map(x => h('span', { class: 'lchip' + (x === sel ? ' on' : '') },
+    h('button', { type: 'button', 'aria-pressed': x === sel ? 'true' : 'false', onclick: () => { sel = sel === x ? '' : x; if (sel) altro.value = ''; drawL(); } }, x))));
+  altro.addEventListener('input', () => { if (altro.value.trim() && sel) { sel = ''; drawL(); } });
+  drawL();
+  const min = h('input', { type: 'number', min: '0', max: '600', step: '1', inputmode: 'numeric', 'aria-label': 'Minuti fatti davvero' }); min.value = String(Math.min(600, tot));
+  let esito = '';
+  const stars = h('div', { class: 'stars' }, ['Male', 'Così così', 'Bene'].map(x => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => {
+    esito = esito === x ? '' : x; [...stars.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === esito))); } }, x)));
+  const note = h('textarea', { rows: '2', maxlength: '2000', placeholder: 'Presenti, cosa ha funzionato, cosa rifare\u2026', 'aria-label': 'Note (solo per te)' });
+  const code = CONFIG.needsCode ? h('input', { type: 'password', placeholder: 'Codice di accesso', 'aria-label': 'Codice di accesso' }) : '';
+  const msg = h('p', { 'aria-live': 'polite' }), err = t => { msg.textContent = t; msg.className = 'msg err'; };
+  const save = h('button', { type: 'button', class: 'go', onclick: async () => {
+    const m = String(min.value).trim();
+    if (!dParts(day.value)) { err('Scegli la data.'); return; }
+    if (!/^\d+$/.test(m) || +m > 600) { err('Minuti fatti: scrivi un numero intero da 0 a 600.'); return; }
+    if (code && !code.value) { err('Inserisci il codice di accesso.'); return; }
+    const dati = { idAllenamento: String(d.ID), data: day.value, ora: ora, luogo: (altro.value.replace(/\s+/g, ' ').trim() || sel).slice(0, 80), minuti: +m, esito: esito, note: note.value.trim() };
+    save.disabled = true; msg.className = ''; msg.textContent = 'Salvo nel diario\u2026';
+    try { const s = await server('segnaSeduta', dati, code ? code.value : ''); await sedCambia(l => l.concat([s])); cfm.close(); swish('Seduta nel diario'); if (done) done(s); }
+    catch (e) { save.disabled = false; err('Non salvata: ' + e.message); }
+  } }, 'Salva nel diario');
+  const grp = (lab, ...el) => h('div', { class: 'sfield', role: 'group', 'aria-label': lab }, h('span', {}, lab), ...el);
+  // telefono: il focus va sul titolo e non sulla data, che aprirebbe subito il selettore. Sul PC resta sulla data (primo campo)
+  const touch = !!(window.matchMedia && matchMedia('(pointer:coarse), (hover:none)').matches);
+  cfm.replaceChildren(h('div', { class: 'sfatta' }, h('div', { class: 'dinner sdlg' }, h('h2', { tabindex: touch ? '-1' : null, autofocus: touch ? '' : null }, 'Seduta fatta'),
+    h('p', { class: 'snote' }, trainTitle(d) + (ora ? ' · ore ' + ora : '') + ' · finisce nel diario e nelle statistiche.'),
+    h('label', { class: 'sfield' }, h('span', {}, 'Data'), h('div', { class: 'sinput' }, day, h('span', { class: 'pickico', 'aria-hidden': 'true' }, ico('i-cal')))),
+    grp('Luogo', lbox, altro),
+    h('label', { class: 'sfield' }, h('span', {}, 'Minuti fatti davvero'), min),
+    grp('Com\u2019\u00e8 andata?', stars),
+    h('label', { class: 'sfield' }, h('span', {}, 'Note (solo per te)'), note),
+    code, msg, h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => cfm.close() }, 'Annulla'), save))));
+  cfm.classList.add('small'); cfm.addEventListener('close', () => cfm.classList.remove('small'), { once: true });
+  cfm.showModal();
 }
 
 function resize(f) {
@@ -7572,7 +8342,8 @@ function seg7(el, n, col) {   // cifre a 7 segmenti, come sul tabellone
 var BOARD = {};   // var: server() puo chiamare busyOn prima di questa riga (configurazione all avvio)
 function boardInit() {
   const sc = (k, lab, cls) => { const n = h('div', { class: 'seg7' }); BOARD[k] = n; seg7(n, '--');
-    return h('button', { type: 'button', class: 'sc' + (cls ? ' ' + cls : ''), title: 'Archivio ' + k, 'aria-label': 'Archivio ' + k, onclick: () => archive(k) }, h('small', {}, lab), n); };
+    const mia = k === 'allenamenti', t = mia ? 'I miei allenamenti' : 'Archivio ' + k;   // ALLEN. apre I miei allenamenti (dentro c e il collegamento all archivio)
+    return h('button', { type: 'button', class: 'sc' + (cls ? ' ' + cls : ''), title: t, 'aria-label': t, onclick: () => mia ? mieiAllenamenti() : archive(k) }, h('small', {}, lab), n); };
   const clk = h('div', { class: 'seg7' }); BOARD.crono = clk; seg7(clk, 24, '#ff5a1f');
   const b = h('header', { class: 'board noprint', id: 'board' },
     h('button', { type: 'button', class: 'brand', 'aria-label': 'Home', title: 'Home', onclick: () => home() }, 'Basket', h('span', {}, 'Archive')),

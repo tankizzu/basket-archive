@@ -56,7 +56,7 @@
   // La copia salvata si usa solo senza rete (navigator.onLine falso, oppure MSG_RETE / MSG_TEMPO).
   // Scritture: senza rete nessuna chiamata (la coda delle modifiche offline non c'e' ancora).
   // Nomi delle cache uguali a quelli di sw.js, che non le cancella agli aggiornamenti.
-  const LETTURE = new Set(['getConfig', 'getExercises', 'getDiagram', 'getVarDiagram']);
+  const LETTURE = new Set(['getConfig', 'getExercises', 'getDiagram', 'getVarDiagram', 'getSedute']);
   const SOLO_RETE = new Set(['ping', 'checkSimilar', 'findDuplicates', 'trainingPdf', 'esportaPerApp']);   // letture non salvate
   const CACHE_DATI = 'basket-archive-dati', CACHE_IMG = 'basket-archive-img-v1';
   const MSG_NON_SALVATI = 'Sei offline e questi dati non sono ancora stati salvati su questo dispositivo: aprili una volta con la rete.';
