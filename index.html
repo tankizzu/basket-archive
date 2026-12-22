@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 90762c98f929...). -->
+<!-- FILE GENERATO da costruisci_web.py da Index.html: non modificare a mano. Origine: Index.html (sha256 2cc14cfb511a...). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1052,6 +1052,10 @@ body.crmode .tabbar{display:none}
 .tchiedi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .tchiedi span{flex:1;min-width:180px}
 .tchiedi .tcx{min-width:44px;min-height:44px;border:0;background:none;color:var(--mute);font-size:1.2rem;cursor:pointer}
+.tauto:empty{display:none}.tauto .tchiedi span{min-width:120px}   /* telefono: testo, Annulla e X sulla stessa riga */
+.sdno{align-items:center}
+.mia .fbar.fbw{grid-template-columns:130px minmax(0,1fr) 44px}.mia .fbar.fbw span:first-child{white-space:normal;line-height:1.1}   /* nomi lunghi (Transizione difensiva) su due righe */
+.mia .fbar.fno span:first-child{color:var(--mute)}
 .sfatta .sdlg h2{font-family:var(--fcond);font-size:1.5rem;text-transform:uppercase}
 .sfatta .stars{display:flex;gap:6px}
 .sfatta .stars button{flex:1;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:var(--fcond);font-weight:700;text-transform:uppercase;cursor:pointer}
@@ -1162,6 +1166,10 @@ main .fig[aria-pressed=true]::after{background:var(--wood) url("data:image/svg+x
 @keyframes ftick{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){main .fig[aria-pressed=true]::after{animation:none}}
 main .fig .pickmark{display:none}
+main .tr[aria-pressed]{position:relative;padding-right:56px}   /* allenamenti in selezione (Segna come fatti): stesso gettone con la spunta, a destra */
+main .tr[aria-pressed]::after{content:"";position:absolute;right:14px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);pointer-events:none}
+main .tr[aria-pressed=true]{outline:3px solid var(--wood);outline-offset:-3px}
+main .tr[aria-pressed=true]::after{background:var(--wood) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 main .fig[aria-pressed]{container-type:inline-size}   /* figurine strette (zoom al minimo): angolo e gettone piu piccoli, sotto 110 px resta solo il numero */
 @container (max-width:139.98px){main .fig[aria-pressed]::before{left:-8px;top:-8px;width:40px;height:40px}main .fig[aria-pressed]::after{left:3px;top:3px;width:22px;height:22px;background-size:14px}main .fig[aria-pressed] .band{padding-left:34px}}
 @container (max-width:109.98px){main .fig[aria-pressed] .band>span:first-child{visibility:hidden}}
@@ -3094,9 +3102,10 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
   // ricerca libera: si escludono le colonne tecniche (link, ID, JSON delle variabili); delle variabili si cercano solo i nomi
   const NOSRC = new Set(['Variabili', 'Immagine', 'Video', 'Diagramma', 'ID', 'Sostituisce', 'Precedenti', 'Stato', 'Approvato', 'ImmagineId', 'HaDiagramma', 'Data', '__kind', 'Programma']);
   const srcText = d => Object.keys(d).filter(k => !NOSRC.has(k)).map(k => d[k]).concat(parseVars(d['Variabili']).map(v => [v.nome, v.testo].filter(Boolean).join(' '))).join(' ');
-  // SELEZIONE MULTIPLA (solo Esercizi e Schemi, non nella scelta degli esercizi): selp fa da pick per card(), cosi le figurine hanno l angolo con la spunta e non si girano.
+  // SELEZIONE MULTIPLA (non nella scelta degli esercizi): selp fa da pick per card(), cosi le figurine hanno l angolo con la spunta e non si girano.
+  // Allenamenti (dal 21/12/2026): solo Segna come fatti, niente Elimina (eliminaInsieme vale per esercizi e schemi).
   // FIGD: figurina -> scheda; shown: schede visibili con i filtri di quel momento (Tutti)
-  const SELOK = !pick && kind !== 'allenamenti', SELMAX = 50, selp = { sel: new Map(), redraw: () => draw() }, FIGD = new WeakMap();
+  const SELOK = !pick, SELMAX = 50, selp = { sel: new Map(), redraw: () => draw() }, FIGD = new WeakMap();
   let selOn = false, shown = [], selbar = null, selacts = null;
   const draw = () => {
     const t = norm(q.value), r = range(), sg = ord.value === 'asc' ? 1 : -1;
@@ -3184,9 +3193,10 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
       h('button', { type: 'button', class: 'selx', title: 'Esci dalla selezione (Esc)', 'aria-label': 'Esci dalla selezione', onclick: selExit }, ico('i-x')), max);
     selbar.parts = { n, t: tt, all, max };
     const ed = kind === 'esercizi' ? h('button', { type: 'button', class: 'gob', onclick: () => selGo(l => bulkEdit(l, (r, er) => selFine(r, l, 'aggiornat', er))) }, ico('i-pen'), 'Modifica insieme') : null;
-    const del = h('button', { type: 'button', class: 'tb delbtn', onclick: () => selGo(l => bulkDelete(kind, l, (r, er) => selFine(r, l, 'eliminat', er))) }, ico('i-trash'), 'Elimina');
-    selacts = h('div', { class: 'selacts', role: 'group', 'aria-label': 'Azioni sulle schede selezionate' }, ed || '', del);
-    selacts.parts = [ed, del].filter(Boolean);
+    const fatti = kind === 'allenamenti' ? h('button', { type: 'button', class: 'gob', onclick: () => selGo(l => bulkSegna(l, (r, er) => selFine(r, l, 'segnat', er))) }, ico('i-plus'), 'Segna come fatti') : null;
+    const del = kind === 'allenamenti' ? null : h('button', { type: 'button', class: 'tb delbtn', onclick: () => selGo(l => bulkDelete(kind, l, (r, er) => selFine(r, l, 'eliminat', er))) }, ico('i-trash'), 'Elimina');
+    selacts = h('div', { class: 'selacts', role: 'group', 'aria-label': 'Azioni sulle schede selezionate' }, ed || '', fatti || '', del || '');
+    selacts.parts = [ed, fatti, del].filter(Boolean);
     pills.before(selbar); app.append(selacts);
     selbtn.setAttribute('aria-pressed', 'true');
     draw();
@@ -3219,7 +3229,7 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     grid.addEventListener('click', e => {
       const eat = lpEat && Date.now() - lpEat < 400; lpEat = 0;
       if (eat) { e.preventDefault(); e.stopPropagation(); return; }   // il clic che arriva quando si alza il dito dopo il tocco lungo
-      const el = selOn && e.target.closest ? e.target.closest('.fig') : null, d = el ? FIGD.get(el) : null;
+      const el = selOn && e.target.closest ? e.target.closest('.fig,.tr') : null, d = el ? FIGD.get(el) : null;
       if (!d) return;
       e.preventDefault(); e.stopPropagation();
       const on = !selp.sel.has(d.ID);
@@ -3230,7 +3240,7 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
     const lpStop = () => { clearTimeout(lpT); lpT = 0; };   // lpOn: tocco lungo scattato, dito ancora giu
     grid.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'touch' || selOn) return;
-      const el = e.target.closest ? e.target.closest('.fig') : null;
+      const el = e.target.closest ? e.target.closest('.fig,.tr') : null;
       if (!el || !FIGD.has(el)) return;
       lpStop(); lpOn = false; lpX = e.clientX; lpY = e.clientY;
       lpT = setTimeout(() => { lpT = 0; if (!el.isConnected || selOn) return; lpOn = true; selEnter(FIGD.get(el)); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (x) { /* vibrazione non disponibile */ } } }, 500);
@@ -3246,7 +3256,7 @@ async function archive(kind0, pick) {   // pick: { sel: Map, done, cancel } = sc
 }
 
 function card(d, pick, num, n) {   // figurina (esercizi e schemi) o allenamento in breve
-  if (d.__kind === 'allenamenti') return trCard(d, n);
+  if (d.__kind === 'allenamenti') { const t = trCard(d, n); if (pick) t.setAttribute('aria-pressed', String(pick.sel.has(d.ID))); return t; }   // in selezione: gettone con la spunta
   const on = !!(pick && pick.sel.has(d.ID)), nv = parseVars(d['Variabili']).length, ni = imgTokens(d['Immagine']).length;
   const marks = [d.__kind === 'schemi' && String(d['Stato'] || '').trim() === 'Copia' ? 'Copia' : '', d['Video'] ? '▶ animata' : '', ni > 1 ? ni + ' immagini' : '', nv ? nv + (nv > 1 ? ' variabili' : ' variabile') : ''].filter(Boolean);
   const el = fig(d, { num, n, cls: on ? 'picked' : '', attrs: { 'aria-pressed': pick ? String(on) : null },
@@ -3346,6 +3356,41 @@ async function bulkDelete(kind, list, after) {
     h('ul', {}, list.map(d => h('li', {}, title(d)))),
     h('p', {}, (uno ? 'Verr\u00e0 nascosto' : 'Verranno nascosti') + ' dall\u2019archivio, come oggi con ' + (kind === 'schemi' ? 'uno schema solo' : 'un esercizio solo') + '. Solo l\u2019amministratore potr\u00e0 ' + (uno ? 'eliminarlo definitivamente o ripristinarlo.' : 'eliminarli definitivamente o ripristinarli.')),
     code, msg, h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => cfm.close() }, 'Annulla'), go)));
+  cfm.showModal();
+}
+// SEGNA COME FATTI (selezione multipla degli allenamenti): una seduta per allenamento nel diario, data facoltativa (vuota = senza data),
+// luogo facoltativo, minuti = durata prevista di ciascuno. Server: segnaSedute. after(r) con r nel formato di selEsito
+async function bulkSegna(list, after) {
+  if (!CONFIG_OK) await configReady();   // luoghi e codice di accesso
+  const n = list.length, D = sedData(''), L = sedLuogo(''), msg = h('p', { 'aria-live': 'polite' }), err = t => { msg.textContent = t; msg.className = 'msg err'; };
+  const code = CONFIG.needsCode ? h('input', { type: 'password', placeholder: 'Codice di accesso', 'aria-label': 'Codice di accesso' }) : '';
+  const minOf = d => Math.max(0, Math.min(600, Math.round(progMin(parseProg(d['Programma'])) || +d['Durata'] || 0) || 0));
+  const go = h('button', { type: 'button', class: 'go', onclick: async () => {
+    const day = D.day;
+    if ((day.value && !dParts(day.value)) || (day.validity && day.validity.badInput)) { err('Data non valida: sceglila dal calendario o tocca Senza data.'); return; }
+    if (code && !code.value) { err('Inserisci il codice di accesso.'); return; }
+    const luogo = L.val(), lista = list.map(d => ({ idAllenamento: String(d.ID), data: day.value, ora: '', luogo: luogo, minuti: minOf(d), esito: '', note: '' }));
+    go.disabled = true; msg.className = 'msg'; msg.textContent = 'Salvo nel diario\u2026';
+    let r;
+    try { r = await server('segnaSedute', lista, code ? code.value : ''); }
+    catch (e) {
+      const em = String(e && e.message ? e.message : e);
+      if (em.includes('Codice di accesso errato') || em.includes('Data non valida')) { go.disabled = false; err('Non salvate: ' + em); return; }   // il server si ferma prima di scrivere
+      SEDUTE = null;   // il diario si riscarica alla prossima apertura
+      if (cfm.open) cfm.close();
+      after(null, 'Le sedute potrebbero essere gi\u00e0 state salvate: controlla il diario prima di riprovare. (Errore: ' + em + ')');
+      return;
+    }
+    const fatte = Array.isArray(r && r.fatte) ? r.fatte : [];
+    await sedCambia(l => l.concat(fatte));
+    if (cfm.open) cfm.close();
+    after({ fatti: fatte, saltati: (Array.isArray(r && r.saltate) ? r.saltate : []).map(x => ({ id: x && x.idAllenamento, motivo: x && x.motivo })) });
+  } }, 'Salva nel diario');
+  cfm.replaceChildren(h('div', { class: 'sfatta' }, h('div', { class: 'dinner sdlg' }, h('h2', {}, 'Segna come fatti'),
+    h('p', { class: 'snote' }, n + (n === 1 ? ' allenamento: una seduta' : ' allenamenti: una seduta ciascuno') + ' nel diario, con i minuti previsti.'),
+    D.el, h('div', { class: 'sfield', role: 'group', 'aria-label': 'Luogo' }, h('span', {}, 'Luogo'), L.lbox, L.altro),
+    code, msg, h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => cfm.close() }, 'Annulla'), go))));
+  cfm.classList.add('small'); cfm.addEventListener('close', () => cfm.classList.remove('small'), { once: true });
   cfm.showModal();
 }
 // Messaggio dopo Modifica insieme o Elimina: quante fatte e, se ci sono, le saltate con il motivo (titoli come testo). radice = aggiornat / eliminat
@@ -8065,6 +8110,7 @@ async function trainView(d, o) {
   // sessPre (dal diario): la finestra della stampa parte dai dati di questa apertura; SESSION torna subito com era (cambia solo confermando la stampa, come sempre)
   const ask = (go, lab) => { if (!(o.sessPre && sess)) { askSession(go, lab); return; } const s1 = SESSION; SESSION = sess; try { askSession(go, lab); } finally { SESSION = s1; } };
   const reprint = () => ask(s => trainView(d, Object.assign({}, o, { sess: s, print: true, notice: '' })));
+  const auto = d.ID && !o.back ? h('div', { class: 'tauto noprint' }) : null;   // STAMPA = SEDUTA SEGNATA: qui l avviso "Segnato nel diario" (o la domanda di prima)
   const bzOld = d.ID && !o.back ? bzRead(d.ID) : null;   // modifiche non salvate di questo allenamento (bozza nel dispositivo)
   const td = trainData(d, sess), pages = sheetPages(td), warn = sheetWarn(td);
   const itTxt = it => [it.svo].concat(it.vars.map(n => n[0] + ' ' + n[1])).filter(Boolean).join('\n');   // svolgimento e variabili, come in stampa
@@ -8077,12 +8123,12 @@ async function trainView(d, o) {
       h('button', { class: 'back', style: 'margin:0', onclick: o.back || o.backTo || (() => archive('allenamenti')) }, o.backLabel || '← Archivio allenamenti'),   // backTo: altra pagina di ritorno senza nascondere i pulsanti (o.back li nasconde)
       h('div', { class: 'row', style: 'margin:0' },
         h('button', { type: 'button', class: 'gob', onclick: reprint }, ico('i-print'), 'Stampa'),   // come nella scheda: un solo pulsante con la scritta, gli altri a icona
-        h('button', { type: 'button', class: 'tb', 'aria-label': 'Scarica PDF', title: 'Scarica PDF', onclick: () => ask(s => downloadTraining(d, s), 'Scarica PDF') }, ico('i-down')),
+        h('button', { type: 'button', class: 'tb', 'aria-label': 'Scarica PDF', title: 'Scarica PDF', onclick: () => ask(s => { downloadTraining(d, s); if (auto) sedAuto(d, s, auto, false); }, 'Scarica PDF') }, ico('i-down')),
         d.ID && !o.back ? h('button', { type: 'button', class: 'tb', 'aria-label': 'Duplica', title: 'Duplica', onclick: e => askDuplicate(d, e.currentTarget) }, ico('i-copy')) : '',
         d.ID && !o.back ? h('button', { type: 'button', class: 'tb', 'aria-label': 'Modifica', title: 'Modifica', onclick: () => newTraining(d) }, ico('i-pen')) : '',
         d.ID && !o.back ? h('button', { type: 'button', class: 'delbtn tb', 'aria-label': 'Elimina', title: 'Elimina', onclick: () => askDelete(d) }, ico('i-trash')) : ''),
       d.ID && !o.back ? fattoBox(d) : ''),   // I MIEI ALLENAMENTI: sedute fatte e Segna come fatto
-    d.ID && !o.back && o.print ? fattoAsk(d, sess) : '',   // dopo Stampa: domanda piccola, non entra nella stampa
+    auto || '',   // dopo Stampa o Scarica PDF: seduta segnata da sola o domanda piccola (sedAuto), non entra nella stampa
     o.notice ? h('p', { class: 'msg noprint' }, o.notice) : '',
     bzOld ? h('div', { class: 'msg noprint row', role: 'status', style: 'justify-content:space-between;align-items:center;flex-wrap:wrap' }, h('span', {}, 'Hai modifiche non salvate di questo allenamento (bozza del ' + bzWhen(bzOld.t) + ').'),
       h('button', { type: 'button', class: 'go', onclick: () => { const b = bzRead(d.ID); if (b) newTraining(d, bzDraft(b)); else newTraining(d); } }, 'Riprendile')) : '', sheetNote, sheetView(td),
@@ -8091,6 +8137,7 @@ async function trainView(d, o) {
       String(d['Note dopo la seduta'] || '').trim() ? h('div', { class: 'tnote noprint' }, h('b', {}, 'Note dopo la seduta'), h('p', {}, String(d['Note dopo la seduta']).trim())) : '',   // solo a schermo: non va in stampa ne nel PDF
       att, rows.length ? rows : h('p', { class: 'msg' }, 'Nessun esercizio.'), fine));
   if (o.print) printWhenReady();
+  if (o.print && auto) sedAuto(d, sess, auto, true);
 }
 
 /* =====================================================================
@@ -8102,7 +8149,9 @@ function getSeduteList() {
   if (!SEDUTE) { const p = server('getSedute'); SEDUTE = p; p.catch(() => { if (SEDUTE === p) SEDUTE = null; }); }   // dopo un errore si riprova alla volta successiva
   return SEDUTE;
 }
-const sedOrd = l => l.slice().sort((a, b) => a.data < b.data ? 1 : a.data > b.data ? -1 : String(b.registrata).localeCompare(String(a.registrata)));   // come getSedute
+// SEDUTA SENZA DATA: per l ordine, i periodi e "ultima volta" conta il giorno in cui e stata segnata (Registrata il)
+const sedGiorno = s => { if (s.data) return String(s.data); const t = new Date(s.registrata || ''); return isNaN(t) ? '' : ymd(t); };
+const sedOrd = l => l.slice().sort((a, b) => { const x = sedGiorno(a), y = sedGiorno(b); return x < y ? 1 : x > y ? -1 : String(b.registrata).localeCompare(String(a.registrata)); });   // come getSedute
 // dopo una scrittura riuscita si aggiorna l elenco in memoria senza riscaricarlo (se non era ancora arrivato, si scarica la volta dopo)
 async function sedCambia(fn) {
   let l = null; try { l = SEDUTE ? await SEDUTE : null; } catch (e) { }
@@ -8129,25 +8178,29 @@ function sedPeriodo(k) {
 }
 const stagioneLab = () => { const t = new Date(), y = t.getMonth() >= 8 ? t.getFullYear() : t.getFullYear() - 1; return 'Stagione ' + y + '/' + String(y + 1).slice(2); };
 // STATISTICHE delle sedute sed. Minuti per fondamentale: minuti di ogni esercizio del programma (versione attuale) divisi tra i suoi fondamentali,
-// riproporzionati se i minuti fatti sono diversi dal totale previsto. Esercizi usati: voci del programma e attivazione, una volta per seduta
+// riproporzionati se i minuti fatti sono diversi dal totale previsto. Esercizi usati: voci del programma e attivazione, una volta per seduta.
+// per[campo]: minuti per ogni valore dei campi di SEDCAMPI, divisi allo stesso modo; chiave '' = esercizi senza quel campo
+const SEDCAMPI = ['Fase di gioco', 'Situazione di gioco'];
 function sedStats(sed, of) {
-  const fond = {}, exs = new Map(), usoTr = new Map();
+  const fond = {}, exs = new Map(), usoTr = new Map(), per = {};
+  SEDCAMPI.forEach(c => { per[c] = {}; });
   let min = 0;
   sed.forEach(s => {
     min += +s.minuti || 0;
-    const t = of(s.idAllenamento);
+    const t = of(s.idAllenamento), g = sedGiorno(s);
     if (!t) return;   // allenamento eliminato: conta solo nelle sedute e nelle ore
-    const u = usoTr.get(String(t.ID)) || { n: 0, last: '' }; u.n++; if (s.data > u.last) u.last = s.data; usoTr.set(String(t.ID), u);
+    const u = usoTr.get(String(t.ID)) || { n: 0, last: '' }; u.n++; if (g > u.last) u.last = g; usoTr.set(String(t.ID), u);
     const p = parseProg(t['Programma']), tot = progMin(p), k = tot ? (+s.minuti || 0) / tot : 0, visti = new Set();
     p.items.forEach(it => {
       const e = exOf(it.id); if (!e) return;
       visti.add(e); const fs = split(e['Fondamentale']);
       fs.forEach(f => { fond[f] = (fond[f] || 0) + itMin(it) * k / fs.length; });
+      SEDCAMPI.forEach(c => { const o = per[c], vs = split(e[c]), m = itMin(it) * k; if (!vs.length) o[''] = (o[''] || 0) + m; else vs.forEach(v => { o[v] = (o[v] || 0) + m / vs.length; }); });
     });
     (p.inizio.mini ? [] : attEx(p)).forEach(it => { const e = exOf(it.id); if (e) visti.add(e); });
-    visti.forEach(e => { const x = exs.get(String(e.ID)) || { e, n: 0, last: '' }; x.n++; if (s.data > x.last) x.last = s.data; exs.set(String(e.ID), x); });
+    visti.forEach(e => { const x = exs.get(String(e.ID)) || { e, n: 0, last: '' }; x.n++; if (g > x.last) x.last = g; exs.set(String(e.ID), x); });
   });
-  return { min, fond, exs, usoTr };
+  return { min, fond, exs, usoTr, per };
 }
 let MIAPER = 'stagione';
 async function mieiAllenamenti() {
@@ -8163,7 +8216,7 @@ async function mieiAllenamenti() {
   const of = trChain(tr), box = h('div', { class: 'mia' });
   let quante = 30;   // righe del diario mostrate (Mostra altre)
   const draw = () => {
-    const P = sedPeriodo(MIAPER), S = sed.filter(s => s.data >= P.da && s.data <= P.a), st = sedStats(S, of);
+    const P = sedPeriodo(MIAPER), S = sed.filter(s => { const g = sedGiorno(s); return g >= P.da && g <= P.a; }), st = sedStats(S, of);
     const per = h('div', { class: 'mper pills', role: 'group', 'aria-label': 'Periodo' }, [['mese', 'Ultimo mese'], ['stagione', stagioneLab()], ['sempre', 'Sempre']].map(([k, lab]) =>
       h('button', { type: 'button', class: 'pill' + (k === MIAPER ? ' on' : ''), 'aria-pressed': String(k === MIAPER), onclick: () => { MIAPER = k; quante = 30; draw(); } }, lab)));
     const sc = (lab, n, tip) => { const el = h('div', { class: 'seg7', role: 'img', 'aria-label': String(n) }); seg7(el, n); return h('div', { class: 'sc', title: tip }, h('small', {}, lab), el); };
@@ -8178,26 +8231,39 @@ async function mieiAllenamenti() {
       F.length ? F.map(([f, m]) => h('div', { class: 'fbar', style: '--c:' + (FCOL[f] || '#6b5d4f') }, h('span', { title: f }, f), h('i', { style: 'width:' + Math.round(m / max * 100) + '%' }), h('b', {}, m + '′')))
         : h('p', { class: 'mvuoto' }, 'Nessun minuto in questo periodo.'),
       nota ? h('p', { class: 'mnote' }, nota) : '');
+    // minuti per fase di gioco e per situazione di gioco (come i fondamentali): voci nell ordine di OPT, poi le altre; in grigio i minuti degli esercizi senza il campo
+    const perBox = (c, tit, sot, senza, col) => {
+      const o = st.per[c], ord = OPT[c] || [], at = v => { const i = ord.indexOf(v); return i < 0 ? ord.length : i; };
+      const V = Object.keys(o).filter(v => v && Math.round(o[v]) > 0).sort((a, b) => at(a) - at(b) || o[b] - o[a] || a.localeCompare(b, 'it')).map(v => [v, Math.round(o[v]), col(v), '']);
+      if (Math.round(o[''] || 0) > 0) V.push([senza, Math.round(o['']), '#9c8b78', ' fno']);
+      const mx = Math.max(1, ...V.map(x => x[1]));
+      return h('section', { class: 'mbox' }, h('h3', {}, tit, h('small', {}, sot)),
+        V.length ? V.map(([v, m, cl, x]) => h('div', { class: 'fbar fbw' + x, style: '--c:' + cl }, h('span', { title: v }, v), h('i', { style: 'width:' + Math.round(m / mx * 100) + '%' }), h('b', {}, m + '′')))
+          : h('p', { class: 'mvuoto' }, 'Nessun minuto in questo periodo.'));
+    };
+    const FASECOL = { 'Attacco': '#c2410c', 'Difesa': '#1e3a5f', 'Transizione offensiva': '#6b5d4f', 'Transizione difensiva': '#475569' };   // arancio e blu della maglia; transizioni in toni neutri
+    const abox = perBox('Fase di gioco', 'Attacco o difesa', 'fase di gioco', 'Senza fase', v => FASECOL[v] || '#6b5d4f');
+    const sbox = perBox('Situazione di gioco', 'Situazioni di gioco', '1 contro 1, 2 contro 2\u2026', 'Senza situazione', () => 'var(--lane)');
     // esercizi piu usati: numero di sedute, poi ultima volta, poi titolo
     const T = [...st.exs.values()].sort((a, b) => b.n - a.n || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0) || title(a.e).localeCompare(title(b.e), 'it')).slice(0, 5);
     const tbox = h('section', { class: 'mbox' }, h('h3', {}, 'Esercizi più usati', h('small', {}, 'quante sedute')),
       T.length ? h('ol', { class: 'top' }, T.map((x, i) => h('li', { style: '--c:' + fcol(x.e) }, h('span', { class: 'n' }, String(i + 1)),
         imgTokens(x.e['Immagine']).length ? h('img', { src: thumb(x.e['Immagine'], 88), alt: '', loading: 'lazy' }) : h('span', { class: 'noimg' }),
-        h('span', {}, h('b', {}, title(x.e)), h('small', {}, [split(x.e['Fondamentale']).join(', '), 'ultima volta ' + dIt(x.last, true)].filter(Boolean).join(' · '))),
+        h('span', {}, h('b', {}, title(x.e)), h('small', {}, [split(x.e['Fondamentale']).join(', '), x.last ? 'ultima volta ' + dIt(x.last, true) : 'senza data'].filter(Boolean).join(' · '))),
         h('span', { class: 'x', title: x.n + (x.n === 1 ? ' seduta' : ' sedute') }, '×' + x.n))))
         : h('p', { class: 'mvuoto' }, 'Nessun esercizio in questo periodo.'));
     // diario: una intestazione per mese
     const dia = h('ul', { class: 'dia' });
     let mese = '';
     S.slice(0, quante).forEach(s => {
-      const p = dParts(s.data), t = of(s.idAllenamento), tit = t ? trainTitle(t) : 'Allenamento eliminato', mk = p ? p.y + '-' + p.m : '';
-      if (mk !== mese) { mese = mk; if (p) dia.append(h('li', { class: 'mon' }, MESI[p.m - 1].charAt(0).toUpperCase() + MESI[p.m - 1].slice(1) + ' ' + p.y)); }
-      const info = [s.luogo, s.ora, (+s.minuti || 0) + '′', t ? split(t['Età/Categoria'])[0] : '', s.esito].filter(Boolean).join(' · ');   // categoria: la prima dell allenamento, se c e
+      const p = dParts(s.data), p1 = p || dParts(sedGiorno(s)), t = of(s.idAllenamento), tit = t ? trainTitle(t) : 'Allenamento eliminato', mk = p1 ? p1.y + '-' + p1.m : '';   // senza data: nel mese in cui e stata segnata
+      if (mk !== mese) { mese = mk; if (p1) dia.append(h('li', { class: 'mon' }, MESI[p1.m - 1].charAt(0).toUpperCase() + MESI[p1.m - 1].slice(1) + ' ' + p1.y)); }
+      const info = [p ? '' : 'Senza data', s.luogo, s.ora, (+s.minuti || 0) + '′', t ? split(t['Età/Categoria'])[0] : '', s.esito].filter(Boolean).join(' · ');   // categoria: la prima dell allenamento, se c e
       dia.append(h('li', {},
         h('button', { type: 'button', class: 'dopen', title: t ? 'Apri l\u2019allenamento con i dati di questa seduta' : 'Allenamento eliminato', onclick: () => sedApri(s, t) },
-          h('span', { class: 'dday' }, h('b', {}, p ? String(p.d) : '?'), h('small', {}, p ? MESI[p.m - 1].slice(0, 3) : '')),
+          h('span', { class: 'dday' }, h('b', {}, p ? String(p.d) : '\u2013'), h('small', {}, p ? MESI[p.m - 1].slice(0, 3) : '')),
           h('span', { class: 'dt' }, h('b', {}, tit), h('small', {}, info), s.note ? h('q', {}, s.note) : '')),
-        h('button', { type: 'button', class: 'dtogli', title: 'Togli dal diario', 'aria-label': 'Togli dal diario: ' + tit + ', ' + dIt(s.data), onclick: () => sedTogli(s, tit, () => { sed = sed.filter(x => x.id !== s.id); draw(); }) }, ico('i-trash'))));
+        h('button', { type: 'button', class: 'dtogli', title: 'Togli dal diario', 'aria-label': 'Togli dal diario: ' + tit + ', ' + (s.data ? dIt(s.data) : 'senza data'), onclick: () => sedTogli(s, tit, () => { sed = sed.filter(x => x.id !== s.id); draw(); }) }, ico('i-trash'))));
     });
     const vuoto = !sed.length ? 'Nessuna seduta nel diario. Segna la prima seduta dalla pagina di un allenamento, con il pulsante \u00abSegna come fatto\u00bb.' : !S.length ? 'Nessuna seduta in questo periodo.' : '';
     const dbox = h('section', { class: 'mbox' }, h('h3', {}, 'Diario delle sedute', h('small', {}, S.length + (S.length === 1 ? ' seduta' : ' sedute'))),
@@ -8207,10 +8273,10 @@ async function mieiAllenamenti() {
     const C = tr.slice().sort((x, y) => String(y['Data']).localeCompare(String(x['Data'])));
     const cbox = h('section', { class: 'mbox' }, h('h3', {}, 'Creati da me', h('small', {}, tr.length + (tr.length === 1 ? ' allenamento' : ' allenamenti'))),
       C.length ? h('div', { class: 'crea' }, C.map((d, i) => { const c = trCard(d, i), u = st.usoTr.get(String(d.ID)), b = c.querySelector('.tt b');
-        if (b) b.after(h('span', { class: 'use' }, u ? [h('b', {}, 'Usato ' + u.n + (u.n === 1 ? ' volta' : ' volte')), 'ultima ' + dIt(u.last, true)] : h('b', {}, 'Mai usato')));
+        if (b) b.after(h('span', { class: 'use' }, u ? [h('b', {}, 'Usato ' + u.n + (u.n === 1 ? ' volta' : ' volte')), u.last ? 'ultima ' + dIt(u.last, true) : 'senza data'] : h('b', {}, 'Mai usato')));
         return c; })) : h('p', { class: 'mvuoto' }, 'Nessun allenamento, per ora.'),
       h('div', { class: 'row', style: 'margin:12px 0 0' }, h('button', { type: 'button', class: 'dbtn mlink', onclick: () => archive('allenamenti') }, 'Archivio allenamenti \u2192')));
-    box.replaceChildren(per, h('div', { class: 'colL' }, mtab, fbox, tbox), h('div', { class: 'colR' }, dbox, cbox));
+    box.replaceChildren(per, h('div', { class: 'colL' }, mtab, fbox, abox, sbox, tbox), h('div', { class: 'colR' }, dbox, cbox));
   };
   draw();
   show(back(), titolo(), box);
@@ -8232,7 +8298,7 @@ async function sedTogli(s, tit, after) {
     catch (e) { go.disabled = false; msg.textContent = 'Non tolta: ' + e.message; msg.className = 'msg err'; }
   } }, 'S\u00ec, togli');
   cfm.replaceChildren(h('div', { class: 'dinner' }, h('h2', {}, 'Togliere questa seduta dal diario?'),
-    h('p', {}, '\u00ab' + tit + '\u00bb del ' + dIt(s.data) + (s.luogo ? ', ' + s.luogo : '') + '. Non conter\u00e0 pi\u00f9 nelle statistiche.'),
+    h('p', {}, '\u00ab' + tit + '\u00bb' + (s.data ? ' del ' + dIt(s.data) : ', senza data') + (s.luogo ? ', ' + s.luogo : '') + '. Non conter\u00e0 pi\u00f9 nelle statistiche.'),
     code, msg, h('div', { class: 'row' }, h('button', { onclick: () => cfm.close() }, 'Annulla'), go)));
   cfm.showModal();
 }
@@ -8245,7 +8311,7 @@ function fattoBox(d) {
     const of = trChain(tr), mie = sed.filter(s => { const t = of(s.idAllenamento); return t ? String(t.ID) === String(d.ID) : String(s.idAllenamento) === String(d.ID); });
     k.textContent = String(mie.length);
     lab.textContent = mie.length === 1 ? 'seduta fatta con questo allenamento' : 'sedute fatte con questo allenamento';
-    sub.textContent = mie.length ? 'Ultima: ' + dIt(mie[0].data) + (mie[0].luogo ? ', ' + mie[0].luogo : '') : 'Dopo l\u2019allenamento segnalo qui: finisce nel diario.';
+    sub.textContent = mie.length ? 'Ultima: ' + (mie[0].data ? dIt(mie[0].data) : 'senza data') + (mie[0].luogo ? ', ' + mie[0].luogo : '') : 'Dopo l\u2019allenamento segnalo qui: finisce nel diario.';
   }, () => { k.textContent = '\u2013'; sub.textContent = 'Diario non disponibile in questo momento.'; });
   box.ridisegna();
   return box;
@@ -8257,14 +8323,10 @@ function fattoAsk(d, sess) {
     h('button', { type: 'button', class: 'tcx', 'aria-label': 'Chiudi', title: 'Non ora', onclick: () => box.remove() }, '\u00d7'));
   return box;
 }
-// FINESTRA "Seduta fatta". pre = { day, time, place } dalla stampa (facoltativo); done(seduta) dopo il salvataggio
-async function sedutaDlg(d, pre, done) {
-  if (!CONFIG_OK) await configReady();   // luoghi e codice di accesso
-  const p = parseProg(d['Programma']), tot = progMin(p) || +d['Durata'] || 0;
-  const day = h('input', { type: 'date', 'aria-label': 'Data' }); day.value = (pre && pre.day) || ymd(new Date());
-  const ora = pre && /^\d{2}:\d{2}$/.test(String(pre.time || '')) ? pre.time : '';
-  // LUOGO: gli stessi luoghi salvati della stampa (si cambiano dalla finestra della stampa), oppure un altro scritto qui
-  const list = (CONFIG.luoghi || []).slice(), p0 = String((pre ? pre.place : SESSION.place) || '').trim();
+// LUOGO delle finestre del diario: gli stessi luoghi salvati della stampa (si cambiano dalla finestra della stampa), oppure un altro scritto qui.
+// Restituisce { lbox, altro, val() } con val() = luogo scelto, spazi ripuliti, massimo 80 caratteri
+function sedLuogo(p0) {
+  const list = (CONFIG.luoghi || []).slice();
   let sel = list.includes(p0) ? p0 : '';
   const altro = h('input', { type: 'text', placeholder: 'Altro luogo\u2026', 'aria-label': 'Altro luogo', maxlength: '80' }); altro.value = sel ? '' : p0;
   const lbox = h('div', { class: 'lchips' });
@@ -8272,19 +8334,72 @@ async function sedutaDlg(d, pre, done) {
     h('button', { type: 'button', 'aria-pressed': x === sel ? 'true' : 'false', onclick: () => { sel = sel === x ? '' : x; if (sel) altro.value = ''; drawL(); } }, x))));
   altro.addEventListener('input', () => { if (altro.value.trim() && sel) { sel = ''; drawL(); } });
   drawL();
+  return { lbox, altro, val: () => (altro.value.replace(/\s+/g, ' ').trim() || sel).slice(0, 80) };
+}
+// DATA delle finestre del diario: campo data con il gettone "Senza data" (seduta senza data: nelle statistiche conta il giorno in cui la segni).
+// Il gettone svuota la data; toccato di nuovo rimette quella di prima (o oggi). Restituisce { el, day }
+function sedData(v0) {
+  const day = h('input', { type: 'date', 'aria-label': 'Data' }); day.value = v0;
+  let prima = v0 || ymd(new Date());
+  const nb = h('button', { type: 'button' }, 'Senza data'), chip = h('span', { class: 'lchip' }, nb), info = h('small', { class: 'snote' });
+  const upd = () => { const no = !day.value && !(day.validity && day.validity.badInput); chip.classList.toggle('on', no); nb.setAttribute('aria-pressed', String(no)); info.textContent = no ? 'Conta dal giorno in cui la segni.' : ''; };
+  nb.onclick = () => { if (nb.getAttribute('aria-pressed') !== 'true') { if (day.value) prima = day.value; day.value = ''; } else day.value = prima; upd(); };
+  day.addEventListener('input', upd); day.addEventListener('change', upd);
+  upd();
+  return { day, el: h('div', { class: 'sfield', role: 'group', 'aria-label': 'Data' }, h('span', {}, 'Data'),
+    h('div', { class: 'sinput' }, day, h('span', { class: 'pickico', 'aria-hidden': 'true' }, ico('i-cal'))), h('div', { class: 'lchips sdno' }, chip, info)) };
+}
+// STAMPA = SEDUTA SEGNATA (dal 21/12/2026): dopo Stampa (stampa = vero) o Scarica PDF di un allenamento salvato, con una data valida,
+// la seduta va nel diario da sola (data, ora e luogo della stampa, minuti previsti) e l avviso offre Annulla. Nessun doppione: stesso allenamento
+// (anche una versione precedente) e stessa data = non si segna. Senza data valida o con il codice di accesso (qui non c e): dopo Stampa la domanda
+// di prima (fattoAsk), dopo Scarica PDF niente, come prima. slot = riquadro noprint della pagina dell allenamento
+const SEDAUTO = new Set();   // allenamento e data in corso di salvataggio: due conferme ravvicinate non fanno doppioni
+async function sedAuto(d, sess, slot, stampa) {
+  const day = String((sess && sess.day) || ''), dp = dParts(day), ok = !!dp && ymd(new Date(dp.y, dp.m - 1, dp.d)) === day;
+  if (!CONFIG_OK) await configReady();
+  const riga = (t, ...b) => { const box = h('div', { class: 'msg noprint tchiedi', role: 'status' }, h('span', {}, t), ...b,
+    h('button', { type: 'button', class: 'tcx', 'aria-label': 'Chiudi', title: 'Chiudi', onclick: () => box.remove() }, '\u00d7'));
+    if (slot.isConnected) slot.replaceChildren(box); else toast(t); };
+  if (!ok || !CONFIG_OK || CONFIG.needsCode) { slot.replaceChildren(stampa ? fattoAsk(d, sess) : ''); return; }
+  const key = String(d.ID) + '|' + day, quando = dIt(day);
+  if (SEDAUTO.has(key)) { riga('Gi\u00e0 nel diario per il ' + quando + '.'); return; }
+  SEDAUTO.add(key);
+  const fbox = () => { const f = app.querySelector('.tfatto'); if (f && f.ridisegna) f.ridisegna(); };
+  try {
+    const [sed, tr] = await Promise.all([getSeduteList(), getList('allenamenti')]);
+    const of = trChain(tr), me = of(d.ID);
+    if (sed.some(s => s.data === day && (me && of(s.idAllenamento) ? of(s.idAllenamento) === me : String(s.idAllenamento) === String(d.ID)))) { riga('Gi\u00e0 nel diario per il ' + quando + '.'); return; }
+    const min = Math.max(0, Math.min(600, Math.round(progMin(parseProg(d['Programma'])) || +d['Durata'] || 0) || 0));
+    const dati = { idAllenamento: String(d.ID), data: day, ora: /^\d{2}:\d{2}$/.test(String(sess.time || '')) ? sess.time : '', luogo: String(sess.place || '').replace(/\s+/g, ' ').trim().slice(0, 80), minuti: min, esito: '', note: '' };
+    const s = await server('segnaSeduta', dati, '');
+    await sedCambia(l => l.concat([s])); fbox();
+    const ann = h('button', { type: 'button', class: 'dbtn', onclick: async () => {
+      ann.disabled = true;
+      try { await server('eliminaSeduta', s.id, ''); await sedCambia(l => l.filter(x => x.id !== s.id)); fbox(); riga('Tolto dal diario.'); }
+      catch (e) { ann.disabled = false; toast('Non tolto dal diario: ' + e.message, true); }
+    } }, 'Annulla');
+    riga('Segnato nel diario \u00b7 ' + quando, ann);
+  } catch (e) {
+    riga('Non segnato nel diario: ' + e.message, h('button', { type: 'button', class: 'dbtn', onclick: () => { slot.replaceChildren(); sedAuto(d, sess, slot, stampa); } }, 'Riprova'));
+  } finally { SEDAUTO.delete(key); }
+}
+// FINESTRA "Seduta fatta". pre = { day, time, place } dalla stampa (facoltativo); done(seduta) dopo il salvataggio
+async function sedutaDlg(d, pre, done) {
+  if (!CONFIG_OK) await configReady();   // luoghi e codice di accesso
+  const p = parseProg(d['Programma']), tot = progMin(p) || +d['Durata'] || 0;
+  const D = sedData((pre && pre.day) || ymd(new Date())), day = D.day;
+  const ora = pre && /^\d{2}:\d{2}$/.test(String(pre.time || '')) ? pre.time : '';
+  const L = sedLuogo(String((pre ? pre.place : SESSION.place) || '').trim());
   const min = h('input', { type: 'number', min: '0', max: '600', step: '1', inputmode: 'numeric', 'aria-label': 'Minuti fatti davvero' }); min.value = String(Math.min(600, tot));
-  let esito = '';
-  const stars = h('div', { class: 'stars' }, ['Male', 'Così così', 'Bene'].map(x => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => {
-    esito = esito === x ? '' : x; [...stars.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === esito))); } }, x)));
   const note = h('textarea', { rows: '2', maxlength: '2000', placeholder: 'Presenti, cosa ha funzionato, cosa rifare\u2026', 'aria-label': 'Note (solo per te)' });
   const code = CONFIG.needsCode ? h('input', { type: 'password', placeholder: 'Codice di accesso', 'aria-label': 'Codice di accesso' }) : '';
   const msg = h('p', { 'aria-live': 'polite' }), err = t => { msg.textContent = t; msg.className = 'msg err'; };
   const save = h('button', { type: 'button', class: 'go', onclick: async () => {
     const m = String(min.value).trim();
-    if (!dParts(day.value)) { err('Scegli la data.'); return; }
+    if ((day.value && !dParts(day.value)) || (day.validity && day.validity.badInput)) { err('Data non valida: sceglila dal calendario o tocca Senza data.'); return; }
     if (!/^\d+$/.test(m) || +m > 600) { err('Minuti fatti: scrivi un numero intero da 0 a 600.'); return; }
     if (code && !code.value) { err('Inserisci il codice di accesso.'); return; }
-    const dati = { idAllenamento: String(d.ID), data: day.value, ora: ora, luogo: (altro.value.replace(/\s+/g, ' ').trim() || sel).slice(0, 80), minuti: +m, esito: esito, note: note.value.trim() };
+    const dati = { idAllenamento: String(d.ID), data: day.value, ora: ora, luogo: L.val(), minuti: +m, esito: '', note: note.value.trim() };   // Com e andata: tolto dalla finestra il 21/12/2026, la colonna resta
     save.disabled = true; msg.className = ''; msg.textContent = 'Salvo nel diario\u2026';
     try { const s = await server('segnaSeduta', dati, code ? code.value : ''); await sedCambia(l => l.concat([s])); cfm.close(); swish('Seduta nel diario'); if (done) done(s); }
     catch (e) { save.disabled = false; err('Non salvata: ' + e.message); }
@@ -8294,10 +8409,9 @@ async function sedutaDlg(d, pre, done) {
   const touch = !!(window.matchMedia && matchMedia('(pointer:coarse), (hover:none)').matches);
   cfm.replaceChildren(h('div', { class: 'sfatta' }, h('div', { class: 'dinner sdlg' }, h('h2', { tabindex: touch ? '-1' : null, autofocus: touch ? '' : null }, 'Seduta fatta'),
     h('p', { class: 'snote' }, trainTitle(d) + (ora ? ' · ore ' + ora : '') + ' · finisce nel diario e nelle statistiche.'),
-    h('label', { class: 'sfield' }, h('span', {}, 'Data'), h('div', { class: 'sinput' }, day, h('span', { class: 'pickico', 'aria-hidden': 'true' }, ico('i-cal')))),
-    grp('Luogo', lbox, altro),
+    D.el,
+    grp('Luogo', L.lbox, L.altro),
     h('label', { class: 'sfield' }, h('span', {}, 'Minuti fatti davvero'), min),
-    grp('Com\u2019\u00e8 andata?', stars),
     h('label', { class: 'sfield' }, h('span', {}, 'Note (solo per te)'), note),
     code, msg, h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => cfm.close() }, 'Annulla'), save))));
   cfm.classList.add('small'); cfm.addEventListener('close', () => cfm.classList.remove('small'), { once: true });
